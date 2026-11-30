@@ -2,7 +2,7 @@
 !> This is an examples of simplest use of the LinearEquations framework for iterative
 !> solution of linear equations
 PROGRAM Linear_Equations_Example
-  USE Iterative_Solver, only : mpi_init, mpi_finalize, mpi_rank_global, &
+  USE Iterative_Solver, only : mpi_finalize, mpi_rank_global, &
       Solve_Linear_Equations, Iterative_Solver_Print_Statistics, Iterative_Solver_Finalize, Iterative_Solver_Converged
   USE Iterative_Solver_Matrix_Problem, only : Matrix_Problem
   IMPLICIT NONE
@@ -13,8 +13,7 @@ PROGRAM Linear_Equations_Example
   DOUBLE PRECISION, DIMENSION (n, nroot) :: c, g
   TYPE(Matrix_Problem) :: problem
   DOUBLE PRECISION :: error
-  INTEGER :: k
-  CALL mpi_init
+  INTEGER :: k, ierr
   PRINT *, 'Fortran binding of IterativeSolver'
   IF (mpi_rank_global() .gt. 0) CLOSE(6)
   CALL initialise_matrices
@@ -32,7 +31,8 @@ PROGRAM Linear_Equations_Example
   !    print *,g
   CALL Iterative_Solver_Print_Statistics
   CALL Iterative_Solver_Finalize
-  CALL mpi_finalize
+  CALL mpi_finalize(ierr)
+  IF (ierr .NE. 0) STOP 1
 CONTAINS
   SUBROUTINE initialise_matrices
     INTEGER :: i, j

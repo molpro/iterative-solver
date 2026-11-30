@@ -81,7 +81,6 @@ PROGRAM QuasiNewton_Example
   DOUBLE PRECISION, DIMENSION (n) :: c, g
   ! quadratic_t is the alternative problem: a normalised quadratic form, equivalent to finding an eigenvector
   type(forced_t) :: problem
-  call mpi_init
   ! The same problem is solved by minimisation (BFGS) and as non-linear equations (DIIS)
   call Solve_Optimization(c, g, problem, thresh = 1d-6, verbosity = verbosity)
   call report_and_check('Solve_Optimization')

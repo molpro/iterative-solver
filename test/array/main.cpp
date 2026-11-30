@@ -14,8 +14,8 @@ MPI_Comm molpro::linalg::test::mpi_comm;
 
 int main(int argc, char **argv) {
   ::testing::InitGoogleTest(&argc, argv);
-  MPI_Init(&argc, &argv);
-  molpro::linalg::test::mpi_comm = MPI_COMM_WORLD;
+  molpro::mpi::init();
+  molpro::linalg::test::mpi_comm = molpro::mpi::comm_global();
   int result{0};
   if (molpro::mpi::size_global() > 0) {
 #ifdef TEST_WITH_GA
@@ -32,6 +32,6 @@ int main(int argc, char **argv) {
     GA_Terminate();
 #endif
   }
-  MPI_Finalize();
+  molpro::mpi::finalize();
   return result;
 }

@@ -3,7 +3,7 @@
 !> finding of the lowest few eigensolutions of a large matrix.
 !> Comparison is made of explicitly declaring a (bad) P-space, generating one automatically, or not using one
 PROGRAM Linear_Eigensystem_Example
-  USE Iterative_Solver, only : mpi_init, mpi_finalize, mpi_rank_global, &
+  USE Iterative_Solver, only : mpi_finalize, mpi_rank_global, &
       Solve_Linear_Eigensystem, Iterative_Solver_Print_Statistics, Iterative_Solver_Finalize, &
       Iterative_Solver_Eigenvalues, Iterative_Solver_Converged
   USE Iterative_Solver_Matrix_Problem, only : matrix_problem
@@ -14,7 +14,6 @@ PROGRAM Linear_Eigensystem_Example
   INTEGER :: i
   DOUBLE PRECISION, DIMENSION(nroot) :: reference_eigenvalues
   LOGICAL :: have_reference = .false.
-  CALL MPI_INIT
   IF (mpi_rank_global() .gt. 0) close(output_unit)
   ALLOCATE(m(n, n))
   m = 1
