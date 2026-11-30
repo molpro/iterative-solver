@@ -8985,28 +8985,6 @@
     </member>
   </compound>
   <compound kind="interface">
-    <name>iterative_solver::mpi_finalize</name>
-    <filename>interfaceiterative__solver_1_1mpi__finalize.html</filename>
-    <member kind="function">
-      <type>subroutine</type>
-      <name>mpi_finalize</name>
-      <anchorfile>interfaceiterative__solver_1_1mpi__finalize.html</anchorfile>
-      <anchor>a9cdb2a5b2be845f893b61955c87746ac</anchor>
-      <arglist>()</arglist>
-    </member>
-  </compound>
-  <compound kind="interface">
-    <name>iterative_solver::mpi_init</name>
-    <filename>interfaceiterative__solver_1_1mpi__init.html</filename>
-    <member kind="function">
-      <type>subroutine</type>
-      <name>mpi_init</name>
-      <anchorfile>interfaceiterative__solver_1_1mpi__init.html</anchorfile>
-      <anchor>ae2288903028bd8bd70dc671946edaee8</anchor>
-      <arglist>()</arglist>
-    </member>
-  </compound>
-  <compound kind="interface">
     <name>iterative_solver::mpi_rank_global</name>
     <filename>interfaceiterative__solver_1_1mpi__rank__global.html</filename>
     <member kind="function">
@@ -13078,12 +13056,24 @@
     <class kind="interface">iterative_solver::iterative_solver_print_statistics</class>
     <class kind="interface">iterative_solver::iterative_solver_value</class>
     <class kind="interface">iterative_solver::iterative_solver_verbosity</class>
-    <class kind="interface">iterative_solver::mpi_finalize</class>
-    <class kind="interface">iterative_solver::mpi_init</class>
     <class kind="interface">iterative_solver::mpi_rank_global</class>
     <class kind="interface">iterative_solver::mpi_size_global</class>
     <class kind="interface">iterative_solver::mpicomm_global</class>
     <class kind="interface">iterative_solver::mpicomm_self</class>
+    <member kind="function">
+      <type>subroutine, public</type>
+      <name>mpi_init</name>
+      <anchorfile>namespaceiterative__solver.html</anchorfile>
+      <anchor>a43175fea7adfbbb9c1a10de1e8d32841</anchor>
+      <arglist>(ierr)</arglist>
+    </member>
+    <member kind="function">
+      <type>subroutine, public</type>
+      <name>mpi_finalize</name>
+      <anchorfile>namespaceiterative__solver.html</anchorfile>
+      <anchor>a73b4f96a27687012f17a82b4c2460689</anchor>
+      <arglist>(ierr)</arglist>
+    </member>
     <member kind="function">
       <type>integer(kind=mpicomm_kind) function, public</type>
       <name>mpicomm_compute</name>

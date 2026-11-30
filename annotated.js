@@ -4,8 +4,6 @@ var annotated =
       [ "iterative_solver_print_statistics", "interfaceiterative__solver_1_1iterative__solver__print__statistics.html", "interfaceiterative__solver_1_1iterative__solver__print__statistics" ],
       [ "iterative_solver_value", "interfaceiterative__solver_1_1iterative__solver__value.html", "interfaceiterative__solver_1_1iterative__solver__value" ],
       [ "iterative_solver_verbosity", "interfaceiterative__solver_1_1iterative__solver__verbosity.html", "interfaceiterative__solver_1_1iterative__solver__verbosity" ],
-      [ "mpi_finalize", "interfaceiterative__solver_1_1mpi__finalize.html", "interfaceiterative__solver_1_1mpi__finalize" ],
-      [ "mpi_init", "interfaceiterative__solver_1_1mpi__init.html", "interfaceiterative__solver_1_1mpi__init" ],
       [ "mpi_rank_global", "interfaceiterative__solver_1_1mpi__rank__global.html", "interfaceiterative__solver_1_1mpi__rank__global" ],
       [ "mpi_size_global", "interfaceiterative__solver_1_1mpi__size__global.html", "interfaceiterative__solver_1_1mpi__size__global" ],
       [ "mpicomm_global", "interfaceiterative__solver_1_1mpicomm__global.html", "interfaceiterative__solver_1_1mpicomm__global" ],

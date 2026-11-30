@@ -114,10 +114,6 @@ Data Types</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceiterative__solver_1_1iterative__solver__verbosity.html">iterative_solver_verbosity</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceiterative__solver_1_1mpi__finalize.html">mpi_finalize</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceiterative__solver_1_1mpi__init.html">mpi_init</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceiterative__solver_1_1mpi__size__global.html">mpi_size_global</a></td></tr>
@@ -129,6 +125,12 @@ Data Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
+<tr class="memitem:a43175fea7adfbbb9c1a10de1e8d32841" id="r_a43175fea7adfbbb9c1a10de1e8d32841"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a43175fea7adfbbb9c1a10de1e8d32841">mpi_init</a> (ierr)</td></tr>
+<tr class="memdesc:a43175fea7adfbbb9c1a10de1e8d32841"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise MPI if it is not yet initialised; mimics the MPI Fortran binding.  <br /></td></tr>
+<tr class="separator:a43175fea7adfbbb9c1a10de1e8d32841"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73b4f96a27687012f17a82b4c2460689" id="r_a73b4f96a27687012f17a82b4c2460689"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a73b4f96a27687012f17a82b4c2460689">mpi_finalize</a> (ierr)</td></tr>
+<tr class="memdesc:a73b4f96a27687012f17a82b4c2460689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finalise MPI; mimics the MPI Fortran binding.  <br /></td></tr>
+<tr class="separator:a73b4f96a27687012f17a82b4c2460689"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2890fe920d167483bcac382af12afe5d" id="r_a2890fe920d167483bcac382af12afe5d"><td class="memItemLeft" align="right" valign="top">integer(kind=<a class="el" href="namespaceiterative__solver.html#a8e7b0afa0169579bd571c1aac764d4e8">mpicomm_kind</a>) function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a2890fe920d167483bcac382af12afe5d">mpicomm_compute</a> ()</td></tr>
 <tr class="separator:a2890fe920d167483bcac382af12afe5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a508258aa021cc2d872fba06bd1cff849" id="r_a508258aa021cc2d872fba06bd1cff849"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a508258aa021cc2d872fba06bd1cff849">set_mpicomm_compute</a> (comm)</td></tr>
@@ -639,7 +641,7 @@ Variables</h2></td></tr>
 <p>Finds the lowest eigensolutions of a matrix. The default algorithm is Davidson's method, i.e. preconditioned Lanczos. Example of simplest use: </p>
 <div class="fragment"><div class="line"> </div>
 <div class="line"><span class="keyword">PROGRAM</span> linear_eigensystem_example</div>
-<div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a>, <span class="keywordtype">only</span> : <a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__init.html">mpi_init</a>, <a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__finalize.html">mpi_finalize</a>, <a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>, &amp;</div>
+<div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a>, <span class="keywordtype">only</span> : mpi_finalize, <a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>, &amp;</div>
 <div class="line">      solve_linear_eigensystem, <a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a>, iterative_solver_finalize, &amp;</div>
 <div class="line">      iterative_solver_eigenvalues, iterative_solver_converged</div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__matrix__problem.html">iterative_solver_matrix_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structiterative__solver__matrix__problem_1_1matrix__problem.html">matrix_problem</a></div>
@@ -650,7 +652,6 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordtype">INTEGER</span> :: i</div>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(nroot)</span> :: reference_eigenvalues</div>
 <div class="line">  <span class="keywordtype">LOGICAL</span> :: have_reference = .false.</div>
-<div class="line">  <span class="keyword">CALL </span><a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__init.html">mpi_init</a></div>
 <div class="line">  <span class="keywordflow">IF</span> (<a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>() .gt. 0) <span class="keyword">close</span>(output_unit)</div>
 <div class="line">  <span class="keyword">ALLOCATE</span>(m(n, n))</div>
 <div class="line">  m = 1</div>
@@ -665,7 +666,7 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordflow">    end do</span></div>
 <div class="line"><span class="keywordflow">  end do</span></div>
 <div class="line">  <span class="keyword">DEALLOCATE</span>(m)</div>
-<div class="line">  <span class="keyword">CALL </span><a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__finalize.html">mpi_finalize</a></div>
+<div class="line">  <span class="keyword">CALL </span>mpi_finalize</div>
 <div class="line"><span class="keyword">CONTAINS</span></div>
 <div class="line">  <span class="keyword">subroutine </span>solve(m, nP, max_P)</div>
 <div class="line">    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION (:, :)</span>, <span class="keywordtype">INTENT(IN)</span>, <span class="keywordtype">target</span> :: m</div>
@@ -696,9 +697,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">end subroutine </span>solve</div>
 <div class="line"><span class="keyword">END PROGRAM </span>linear_eigensystem_example</div>
 <div class="ttc" id="ainterfaceiterative__solver_1_1iterative__solver__print__statistics_html"><div class="ttname"><a href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver::iterative_solver_print_statistics</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:36</div></div>
-<div class="ttc" id="ainterfaceiterative__solver_1_1mpi__finalize_html"><div class="ttname"><a href="interfaceiterative__solver_1_1mpi__finalize.html">iterative_solver::mpi_finalize</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:55</div></div>
-<div class="ttc" id="ainterfaceiterative__solver_1_1mpi__init_html"><div class="ttname"><a href="interfaceiterative__solver_1_1mpi__init.html">iterative_solver::mpi_init</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:53</div></div>
-<div class="ttc" id="ainterfaceiterative__solver_1_1mpi__rank__global_html"><div class="ttname"><a href="interfaceiterative__solver_1_1mpi__rank__global.html">iterative_solver::mpi_rank_global</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:61</div></div>
+<div class="ttc" id="ainterfaceiterative__solver_1_1mpi__rank__global_html"><div class="ttname"><a href="interfaceiterative__solver_1_1mpi__rank__global.html">iterative_solver::mpi_rank_global</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:65</div></div>
 <div class="ttc" id="anamespaceiterative__solver__matrix__problem_html"><div class="ttname"><a href="namespaceiterative__solver__matrix__problem.html">iterative_solver_matrix_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Matrix_Problem.F90:1</div></div>
 <div class="ttc" id="anamespaceiterative__solver_html"><div class="ttname"><a href="namespaceiterative__solver.html">iterative_solver</a></div><div class="ttdoc">IterativeSolver Fortran binding.</div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:2</div></div>
 <div class="ttc" id="astructiterative__solver__matrix__problem_1_1matrix__problem_html"><div class="ttname"><a href="structiterative__solver__matrix__problem_1_1matrix__problem.html">iterative_solver_matrix_problem::matrix_problem</a></div><div class="ttdoc">A specialisation of the Problem class for linear problems in which the kernel matrix is stored in ful...</div><div class="ttdef"><b>Definition</b> Iterative_Solver_Matrix_Problem.F90:6</div></div>
@@ -876,7 +875,6 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION (n)</span> :: b</div>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span> :: error</div>
 <div class="line">  <span class="keywordtype">INTEGER</span> :: k</div>
-<div class="line">  <span class="keyword">call </span><a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__init.html">mpi_init</a></div>
 <div class="line">  <span class="keywordflow">IF</span> (<a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>() .gt. 0) <span class="keyword">close</span>(6)</div>
 <div class="line">  print *, <span class="stringliteral">&#39;Fortran binding of IterativeSolver&#39;</span></div>
 <div class="line">  problem%n = n</div>
@@ -894,7 +892,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordflow">IF</span> (.NOT. iterative_solver_converged() .OR. error .GT. 1d-8) error stop <span class="stringliteral">&#39;LinearEquationsExampleF: wrong solution&#39;</span></div>
 <div class="line">  <span class="keyword">CALL </span><a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a></div>
 <div class="line">  <span class="keyword">CALL </span>iterative_solver_finalize</div>
-<div class="line">  <span class="keyword">CALL </span><a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__finalize.html">mpi_finalize</a></div>
+<div class="line">  <span class="keyword">CALL </span>mpi_finalize</div>
 <div class="line"><span class="keyword">END PROGRAM </span>linear_equations_example</div>
 <div class="ttc" id="anamespaceiterative__solver__problem_html"><div class="ttname"><a href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:1</div></div>
 <div class="ttc" id="astructiterative__solver__problem_1_1problem_html"><div class="ttname"><a href="structiterative__solver__problem_1_1problem.html">iterative_solver_problem::problem</a></div><div class="ttdoc">Abstract class defining the problem-specific interface for the simplified solver interface to Iterati...</div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:8</div></div>
@@ -1070,13 +1068,12 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION (n)</span> :: c, g</div>
 <div class="line">  <span class="comment">! quadratic_t is the alternative problem: a normalised quadratic form, equivalent to finding an eigenvector</span></div>
 <div class="line">  <span class="keywordtype">type</span>(forced_t) :: problem</div>
-<div class="line">  <span class="keyword">call </span><a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__init.html">mpi_init</a></div>
 <div class="line">  <span class="comment">! The same problem is solved by minimisation (BFGS) and as non-linear equations (DIIS)</span></div>
 <div class="line">  <span class="keyword">call </span>solve_optimization(c, g, problem, thresh = 1d-6, verbosity = verbosity)</div>
 <div class="line">  <span class="keyword">call </span>report_and_check(<span class="stringliteral">&#39;Solve_Optimization&#39;</span>)</div>
 <div class="line">  <span class="keyword">call </span>solve_nonlinear_equations(c, g, problem, thresh = 1d-6, verbosity = verbosity)</div>
 <div class="line">  <span class="keyword">call </span>report_and_check(<span class="stringliteral">&#39;Solve_Nonlinear_Equations&#39;</span>)</div>
-<div class="line">  <span class="keyword">call </span><a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__finalize.html">mpi_finalize</a></div>
+<div class="line">  <span class="keyword">call </span>mpi_finalize</div>
 <div class="line"><span class="keyword">contains</span></div>
 <div class="line">  <span class="keyword">subroutine </span>report_and_check(driver)</div>
 <div class="line">    <span class="keywordtype">character(*)</span>, <span class="keywordtype">intent(in)</span> :: driver</div>
@@ -1283,6 +1280,58 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>the eigenvalues of the reduced problem, for the number of roots in working set (not yet converged). </p>
+
+</div>
+</div>
+<a id="a73b4f96a27687012f17a82b4c2460689" name="a73b4f96a27687012f17a82b4c2460689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73b4f96a27687012f17a82b4c2460689">&#9670;&#160;</a></span>mpi_finalize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine, public iterative_solver::mpi_finalize </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(out), optional&#160;</td>
+          <td class="paramname"><em>ierr</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finalise MPI; mimics the MPI Fortran binding. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ierr</td><td>the MPI error code </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a43175fea7adfbbb9c1a10de1e8d32841" name="a43175fea7adfbbb9c1a10de1e8d32841"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43175fea7adfbbb9c1a10de1e8d32841">&#9670;&#160;</a></span>mpi_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine, public iterative_solver::mpi_init </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(out), optional&#160;</td>
+          <td class="paramname"><em>ierr</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initialise MPI if it is not yet initialised; mimics the MPI Fortran binding. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ierr</td><td>the MPI error code </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
