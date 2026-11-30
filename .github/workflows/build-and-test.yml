@@ -167,7 +167,7 @@ jobs:
       matrix:
         include:
           - name: "macOS arm64 (AppleClang, Accelerate)"
-            runs-on: macos-14
+            runs-on: macos-15
           - name: "Linux aarch64 (gcc)"
             runs-on: ubuntu-24.04-arm
     steps:
