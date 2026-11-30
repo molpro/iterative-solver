@@ -1,5 +1,5 @@
 PROGRAM Linear_Eigensystem_Benchmark
-  USE Iterative_Solver, only : mpi_init, mpi_finalize, mpi_rank_global, &
+  USE Iterative_Solver, only : mpi_finalize, mpi_rank_global, &
       Iterative_Solver_Linear_Eigensystem_Initialize, Iterative_Solver_Finalize, &
       Iterative_Solver_Add_Vector, Iterative_Solver_End_Iteration, &
       Iterative_Solver_Working_Set_Eigenvalues, Iterative_Solver_Eigenvalues, Iterative_Solver_Errors
@@ -12,7 +12,6 @@ PROGRAM Linear_Eigensystem_Benchmark
   DOUBLE PRECISION, DIMENSION(:), ALLOCATABLE :: eigs
   DOUBLE PRECISION :: su
   INTEGER :: iter, j, root, nwork
-  CALL mpi_init
   IF (mpi_rank_global() .EQ. 0) PRINT *, 'Fortran binding of IterativeSolver'
   CALL p%construct('Benchmark driver')
   ALLOCATE(c(n, nroot), g(n, nroot))

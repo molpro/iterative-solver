@@ -50,10 +50,14 @@ MODULE Iterative_Solver
       USE iso_c_binding, only : c_int
       INTEGER(c_int) :: Iterative_Solver_Verbosity
     END FUNCTION Iterative_Solver_Verbosity
-    subroutine mpi_init() BIND (C, name = 'IterativeSolver_mpi_init')
-    end subroutine mpi_init
-    subroutine mpi_finalize() BIND (C, name = 'IterativeSolver_mpi_finalize')
-    end subroutine mpi_finalize
+    function c_mpi_init() BIND (C, name = 'IterativeSolver_mpi_init')
+      use iso_c_binding, only : c_int
+      integer(c_int) :: c_mpi_init
+    end function c_mpi_init
+    function c_mpi_finalize() BIND (C, name = 'IterativeSolver_mpi_finalize')
+      use iso_c_binding, only : c_int
+      integer(c_int) :: c_mpi_finalize
+    end function c_mpi_finalize
     function mpi_size_global() BIND (C, name = 'IterativeSolver_mpi_size_global')
       use iso_c_binding, only : c_int64_t
       integer(c_int64_t) mpi_size_global
@@ -65,6 +69,24 @@ MODULE Iterative_Solver
   END INTERFACE
 
 CONTAINS
+  !> @brief Initialise MPI if it is not yet initialised; mimics the MPI Fortran binding
+  !> @param ierr the MPI error code
+  SUBROUTINE mpi_init(ierr)
+    INTEGER, OPTIONAL, INTENT(OUT) :: ierr
+    INTEGER :: ierr_
+    ierr_ = c_mpi_init()
+    IF (PRESENT(ierr)) ierr = ierr_
+  END SUBROUTINE mpi_init
+
+  !> @brief Finalise MPI; mimics the MPI Fortran binding
+  !> @param ierr the MPI error code
+  SUBROUTINE mpi_finalize(ierr)
+    INTEGER, OPTIONAL, INTENT(OUT) :: ierr
+    INTEGER :: ierr_
+    ierr_ = c_mpi_finalize()
+    IF (PRESENT(ierr)) ierr = ierr_
+  END SUBROUTINE mpi_finalize
+
   FUNCTION mpicomm_compute()
     INTEGER(KIND = mpicomm_kind) :: mpicomm_compute
     if (s_mpicomm_compute .EQ. -9999999) s_mpicomm_compute = mpicomm_global()

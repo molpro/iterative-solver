@@ -62,7 +62,6 @@ PROGRAM Linear_Equations_Example
   DOUBLE PRECISION, DIMENSION (n) :: b
   DOUBLE PRECISION :: error
   INTEGER :: k
-  call mpi_init
   IF (mpi_rank_global() .gt. 0) close(6)
   PRINT *, 'Fortran binding of IterativeSolver'
   problem%n = n
