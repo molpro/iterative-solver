@@ -67,6 +67,8 @@ public:
 #ifndef NOFORTRAN
 extern "C" int test_linearequationsf(const double* matrix, const double* rhs, size_t n, size_t np, size_t nroot,
                                      int hermitian, double augmented_hessian, int pcg);
+extern "C" int test_linearequationsguessf(const double* matrix, const double* rhs, const double* solution, size_t n,
+                                          size_t nroot);
 #endif
 
 TEST(LinearEquation, symmetric_system) {
@@ -599,6 +601,25 @@ TEST(LinearEquationsPCG, fortran_interface) {
           rhs(i, k) = 1. / (1. + i + k);
       }
       EXPECT_TRUE(test_linearequationsf(matrix.data(), rhs.data(), n, 0, nroot, true, 0.0, true) != 0)
+          << "n=" << n << ", nroot=" << nroot;
+    }
+  }
+}
+
+//! Solve_Linear_Equations uses the initial guess it is given, instead of overwriting it with a right-hand side
+TEST(LinearEquations, fortran_initial_guess) {
+  for (const int n : {12, 30}) {
+    for (const int nroot : {1, 3}) {
+      Eigen::MatrixXd matrix(n, n);
+      Eigen::MatrixXd rhs(n, nroot);
+      for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j)
+          matrix(i, j) = i == j ? 1. + i : 0.1 / (1. + std::abs(i - j));
+        for (int k = 0; k < nroot; ++k)
+          rhs(i, k) = 1. / (1. + i + k);
+      }
+      const Eigen::MatrixXd solution = matrix.partialPivLu().solve(rhs);
+      EXPECT_TRUE(test_linearequationsguessf(matrix.data(), rhs.data(), solution.data(), n, nroot) != 0)
           << "n=" << n << ", nroot=" << nroot;
     }
   }

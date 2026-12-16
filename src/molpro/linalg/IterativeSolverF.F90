@@ -178,7 +178,7 @@ end select
     m_nroot = 0
     call Iterative_Solver_Linear_Equations_Initialize(nq, int(m_nroot), rhs, augmented_hessian, thresh, thresh_value, &
         hermitian, verbosity, pname, mpicomm, algorithm, range, options)
-    call c_f_pointer(c_loc(parameters), buffer_1, [nq])
+    call c_f_pointer(c_loc(actions), buffer_1, [nq]) ! not parameters, which may hold the initial guess
     do while (problem%RHS(buffer_1, int(m_nroot) + 1, range = Iterative_Solver_Range()))
       m_nroot = m_nroot + 1
       call Iterative_Solver_Add_Equations(buffer_1)
