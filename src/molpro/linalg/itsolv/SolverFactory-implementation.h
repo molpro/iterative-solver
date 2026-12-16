@@ -5,6 +5,7 @@
 #include <molpro/linalg/itsolv/LinearEigensystemDavidson.h>
 #include <molpro/linalg/itsolv/LinearEigensystemRSPT.h>
 #include <molpro/linalg/itsolv/LinearEquationsDavidson.h>
+#include <molpro/linalg/itsolv/LinearEquationsPCG.h>
 #include <molpro/linalg/itsolv/NonLinearEquationsDIIS.h>
 #include <molpro/linalg/itsolv/OptimizeBFGS.h>
 #include <molpro/linalg/itsolv/SolverFactory.h>
@@ -53,6 +54,11 @@ template <class R, class Q, class P>
 std::unique_ptr<LinearEquations<R, Q, P>>
 SolverFactory<R, Q, P>::create(const LinearEquationsOptions& options,
                                const std::shared_ptr<ArrayHandlers<R, Q, P>>& handlers) {
+  if (dynamic_cast<const LinearEquationsPCGOptions*>(&options)) {
+    auto solver = std::make_unique<LinearEquationsPCG<R, Q, P>>(handlers);
+    solver->set_options(options);
+    return solver;
+  }
   auto solver = std::make_unique<LinearEquationsDavidson<R, Q, P>>(handlers);
   solver->set_options(options);
   return solver;

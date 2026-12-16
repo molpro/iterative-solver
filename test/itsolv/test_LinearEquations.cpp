@@ -11,6 +11,7 @@
 
 #include "vector_types.h"
 #include <molpro/linalg/itsolv/CastOptions.h>
+#include <molpro/linalg/itsolv/LinearEquationsPCG.h>
 #include "SolverFactory_value_types.h"
 #include <molpro/linalg/itsolv/SolverFactory-implementation.h>
 #include <molpro/linalg/itsolv/helper.h>
@@ -407,4 +408,178 @@ TEST(LinearEquation, report_keeps_stream_format) {
   solver->report(stream);
   EXPECT_EQ(stream.flags(), flags);
   EXPECT_EQ(stream.precision(), 3);
+}
+
+//! The matrix of HermitianEquations with the sign of the given entries of the diagonal reversed, but with the positive
+//! diagonal elements provided for the preconditioner, so that the matrix is not positive definite
+template <typename scalar>
+class IndefiniteEquations : public HermitianEquations<scalar> {
+public:
+  using R = std::vector<scalar>;
+  IndefiniteEquations(size_t nrhs, bool negate_all) : HermitianEquations<scalar>(nrhs), negate_all(negate_all) {}
+  bool negate_all;
+  bool diagonals(R& d) const override { return HermitianEquations<scalar>::diagonals(d); }
+  void action(const molpro::linalg::itsolv::CVecRef<R>& parameters,
+              const molpro::linalg::itsolv::VecRef<R>& actions) const override {
+    HermitianEquations<scalar>::action(parameters, actions);
+    for (size_t k = 0; k < parameters.size(); ++k)
+      for (size_t i = 0; i < this->n; ++i)
+        if (negate_all or i % 2 == 0)
+          actions[k].get()[i] -= scalar(2) * this->element(i, i) * parameters[k].get()[i];
+  }
+};
+
+template <typename scalar>
+class LinearEquationsPCG : public ::testing::Test {
+public:
+  using R = std::vector<scalar>;
+  using Q = std::deque<scalar>;
+  using P = std::map<size_t, scalar>;
+  static auto create(const std::string& options = "") {
+    return molpro::linalg::itsolv::create_LinearEquations<R, Q, P>("PCG", options);
+  }
+  //! The relative residual norm and the length of the solution of equation k
+  static double relative_residual(const HermitianEquations<scalar>& problem, const R& x, size_t k) {
+    using molpro::linalg::itsolv::cwrap;
+    using molpro::linalg::itsolv::wrap;
+    R rhs(problem.n);
+    problem.RHS(rhs, k);
+    const auto xs = std::vector<R>{x};
+    auto axs = std::vector<R>(1, R(problem.n));
+    problem.action(cwrap(xs), wrap(axs));
+    const auto& ax = axs[0];
+    double r2 = 0, b2 = 0;
+    for (size_t i = 0; i < problem.n; ++i) {
+      r2 += std::norm(ax[i] - rhs[i]);
+      b2 += std::norm(rhs[i]);
+    }
+    return std::sqrt(r2 / b2);
+  }
+};
+TYPED_TEST_SUITE(LinearEquationsPCG, value_types);
+
+//! For a single equation, in exact arithmetic PCG takes the iterates of Davidson without a limit on its subspace
+TYPED_TEST(LinearEquationsPCG, solves_like_unlimited_Davidson) {
+  using R = std::vector<TypeParam>;
+  for (size_t nrhs = 1; nrhs <= 3; ++nrhs) {
+    HermitianEquations<TypeParam> problem(nrhs);
+    auto run = [&](const std::string& method) {
+      auto solver =
+          molpro::linalg::itsolv::create_LinearEquations<R, std::deque<TypeParam>, std::map<size_t, TypeParam>>(method);
+      solver->set_convergence_threshold(1e-9);
+      solver->set_verbosity(0);
+      auto params = std::vector<R>(nrhs, R(problem.n));
+      for (size_t i = 0; i < nrhs; ++i)
+        params[i][i] = 1;
+      auto actions = params;
+      EXPECT_TRUE(solver->solve(params, actions, problem)) << method;
+      auto roots = std::vector<int>(nrhs);
+      std::iota(roots.begin(), roots.end(), 0);
+      solver->solution(roots, params, actions);
+      return std::make_tuple(std::move(solver), params, actions);
+    };
+    const auto [pcg, x_pcg, g_pcg] = run("PCG");
+    const auto [davidson, x_davidson, g_davidson] = run("Davidson");
+    // Davidson shares its subspace between equations, so it can need fewer iterations for several
+    if (nrhs == 1)
+      EXPECT_NEAR(pcg->statistics().iterations, davidson->statistics().iterations, 1);
+    for (size_t k = 0; k < nrhs; ++k) {
+      EXPECT_LT(TestFixture::relative_residual(problem, x_pcg[k], k), 1e-8) << "nrhs " << nrhs << ", equation " << k;
+      // the residual returned is A x - b divided by the norm of b
+      double g2 = 0;
+      for (const auto& gi : g_pcg[k])
+        g2 += std::norm(gi);
+      EXPECT_NEAR(std::sqrt(g2), pcg->errors()[k], 1e-12);
+      for (size_t i = 0; i < problem.n; ++i)
+        EXPECT_NEAR(std::abs(x_pcg[k][i] - x_davidson[k][i]), 0, 1e-7);
+    }
+    // only the solution, residual and search direction are kept
+    EXPECT_EQ(pcg->dimensions().nX(), 0);
+    EXPECT_EQ(pcg->rhs().size(), nrhs);
+  }
+}
+
+//! Equations for which no initial guess is given start from zero, and an exact initial guess converges at once
+TYPED_TEST(LinearEquationsPCG, initial_guess) {
+  using R = std::vector<TypeParam>;
+  using molpro::linalg::itsolv::cwrap;
+  using molpro::linalg::itsolv::wrap;
+  const size_t nrhs = 3;
+  HermitianEquations<TypeParam> problem(nrhs);
+  // fewer buffers than equations
+  auto solver = TestFixture::create("convergence_threshold=1e-9,verbosity=0");
+  auto params = std::vector<R>(2, R(problem.n));
+  params[0][0] = 1;
+  params[1][1] = 1;
+  auto actions = params;
+  EXPECT_TRUE(solver->solve(params, actions, problem));
+  auto roots = std::vector<int>{0, 1, 2};
+  auto x = std::vector<R>(nrhs, R(problem.n));
+  auto residual = x;
+  solver->solution(roots, x, residual);
+  for (size_t k = 0; k < nrhs; ++k)
+    EXPECT_LT(TestFixture::relative_residual(problem, x[k], k), 1e-8) << "equation " << k;
+  // starting from the solution
+  auto solver2 = TestFixture::create("convergence_threshold=1e-6,verbosity=0");
+  auto params2 = std::vector<R>(x.begin(), x.begin() + 1);
+  auto actions2 = params2;
+  HermitianEquations<TypeParam> problem1(1);
+  EXPECT_TRUE(solver2->solve(params2, actions2, problem1));
+  EXPECT_EQ(solver2->statistics().iterations, 1);
+}
+
+//! A matrix, or preconditioner, that is not positive definite is reported
+TYPED_TEST(LinearEquationsPCG, not_positive_definite) {
+  using R = std::vector<TypeParam>;
+  for (const bool negate_all : {true, false}) {
+    // positive diagonals for the preconditioner
+    IndefiniteEquations<TypeParam> problem(1, negate_all);
+    auto solver = TestFixture::create("convergence_threshold=1e-9,verbosity=0");
+    auto params = std::vector<R>(1, R(problem.n));
+    params[0][0] = 1;
+    auto actions = params;
+    try {
+      solver->solve(params, actions, problem);
+      FAIL() << "no exception, negate_all = " << negate_all;
+    } catch (const std::runtime_error& e) {
+      EXPECT_NE(std::string(e.what()).find("not positive definite"), std::string::npos) << e.what();
+    }
+  }
+  // a preconditioner that is not positive definite
+  struct NegativePreconditioner : HermitianEquations<TypeParam> {
+    using HermitianEquations<TypeParam>::HermitianEquations;
+    bool diagonals(R& d) const override {
+      HermitianEquations<TypeParam>::diagonals(d);
+      for (auto& x : d)
+        x = -x;
+      return true;
+    }
+  } problem(1);
+  auto solver = TestFixture::create("verbosity=0");
+  auto params = std::vector<R>(1, R(problem.n));
+  params[0][0] = 1;
+  auto actions = params;
+  EXPECT_THROW(solver->solve(params, actions, problem), std::runtime_error);
+}
+
+TEST(LinearEquationsPCGOptions, factory_and_options) {
+  using R = std::vector<double>;
+  using S = molpro::linalg::itsolv::LinearEquations<R, std::deque<double>, std::map<size_t, double>>;
+  auto solver = molpro::linalg::itsolv::create_LinearEquations<R, std::deque<double>, std::map<size_t, double>>(
+      "PCG", "convergence_threshold=1e-3,max_iter=7,hermiticity=true");
+  auto options = std::dynamic_pointer_cast<molpro::linalg::itsolv::LinearEquationsPCGOptions>(solver->get_options());
+  ASSERT_TRUE(options);
+  EXPECT_EQ(options->convergence_threshold.value(), 1e-3);
+  EXPECT_EQ(options->max_iter.value(), 7);
+  EXPECT_TRUE(solver->get_hermiticity());
+  EXPECT_THROW((molpro::linalg::itsolv::create_LinearEquations<R, std::deque<double>, std::map<size_t, double>>(
+                   "PCG", "hermiticity=false")),
+               std::invalid_argument);
+  EXPECT_THROW((molpro::linalg::itsolv::create_LinearEquations<R, std::deque<double>, std::map<size_t, double>>(
+                   "PCG", "max_p=4")),
+               std::invalid_argument);
+  EXPECT_THROW(solver->set_hermiticity(false), std::invalid_argument);
+  EXPECT_THROW(solver->set_metric(molpro::linalg::itsolv::MetricKind::HermitianPositiveDefinite),
+               std::invalid_argument);
+  (void)sizeof(S);
 }

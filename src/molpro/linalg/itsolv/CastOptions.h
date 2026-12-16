@@ -5,6 +5,7 @@
 #include <molpro/linalg/itsolv/IterativeSolver.h>
 #include <molpro/linalg/itsolv/LinearEigensystemDavidsonOptions.h>
 #include <molpro/linalg/itsolv/LinearEquationsDavidsonOptions.h>
+#include <molpro/linalg/itsolv/LinearEquationsPCGOptions.h>
 #include <molpro/linalg/itsolv/NonLinearEquationsDIISOptions.h>
 #include <molpro/linalg/itsolv/OptimizeBFGSOptions.h>
 #include <molpro/linalg/itsolv/OptimizeSDOptions.h>
@@ -61,6 +62,13 @@ public:
     //    const auto& opt = const_cast<const Options&>(options);
     return const_cast<LinearEquationsDavidsonOptions&>(
         cast<LinearEquationsDavidsonOptions>(options, "LinearEquationsOptions"));
+  }
+
+  static std::shared_ptr<LinearEquationsPCGOptions> LinearEquationsPCG(const std::shared_ptr<Options>& options) {
+    return cast<LinearEquationsPCGOptions>(options, "LinearEquationsPCGOptions");
+  }
+  static const LinearEquationsPCGOptions& LinearEquationsPCG(const Options& options) {
+    return cast<LinearEquationsPCGOptions>(options, "LinearEquationsPCGOptions");
   }
 
   static std::shared_ptr<NonLinearEquationsDIISOptions>

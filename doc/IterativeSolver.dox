@@ -14,7 +14,12 @@ The interface for different solvers is declared in ``molpro/linalg/itsolv/Iterat
 Linear eigensystem solver is implemented in ``molpro/linalg/itsolv/LinearEigensystemDavidson.h``. It also solves
 generalised eigenproblems, see @ref TopicGeneralisedEigenproblems.
 
-Linear eigensystem and linear equations use a novel P space and D space algorithm described in the paper (WIP).
+Linear equations are solved by LinearEquationsDavidson, or, for a Hermitian positive-definite matrix and a memory use
+that does not grow with the iterations, by the preconditioned conjugate-gradient method LinearEquationsPCG, selected
+with ``create_LinearEquations("PCG")``. LinearEquationsPCG does not use the subspaces described below, and supports
+neither a P space nor a metric.
+
+Linear eigensystem and linear equations (Davidson) use a novel P space and D space algorithm described in the paper (WIP).
 The different kinds of spaces used by the solvers are described in @ref TopicSpaces.
 
 There is significant overlap between different solvers and all common functionalities are declared in IterativeSolver
