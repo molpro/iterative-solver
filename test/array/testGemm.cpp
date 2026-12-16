@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <limits>
 #include <vector>
 
 #include "parallel_util.h"
@@ -54,6 +55,25 @@ using ::testing::ContainerEq;
 using ::testing::DoubleEq;
 using ::testing::Each;
 using ::testing::Pointwise;
+
+//! Two arrays are at a constant distance, whatever it is, but it is a leading dimension only if BLAS can take it: the
+//! distance of 2^31 + 1 elements wraps around to a negative one for a 32-bit integer
+TEST(TestGemm, constant_stride_fits_blas_leading_dimension) {
+  using molpro::linalg::array::util::constant_stride;
+  // the pointers are only compared
+  const auto base = reinterpret_cast<double*>(0x100000);
+  const size_t n = 60;
+  EXPECT_EQ(constant_stride(std::vector<double*>{base}, n), n);
+  EXPECT_EQ(constant_stride(std::vector<double*>{base, base + 100}, n), 100);
+  EXPECT_EQ(constant_stride(std::vector<double*>{base, base + 100, base + 200}, n), 100);
+  EXPECT_EQ(constant_stride(std::vector<double*>{base, base + 100, base + 201}, n), 0);
+  EXPECT_EQ(constant_stride(std::vector<double*>{base, base + n - 1}, n), 0);
+  EXPECT_EQ(constant_stride(std::vector<double*>{base + 100, base}, n), 0);
+  const ptrdiff_t limit = std::numeric_limits<int>::max();
+  EXPECT_EQ(constant_stride(std::vector<double*>{base, base + limit}, n), size_t(limit));
+  EXPECT_EQ(constant_stride(std::vector<double*>{base, base + limit + 1}, n), 0);
+  EXPECT_EQ(constant_stride(std::vector<double*>{base, base + limit + 1, base + 2 * (limit + 1)}, n), 0);
+}
 
 TEST(TestGemm, distr_inner) {
   using molpro::mpi::comm_global;
