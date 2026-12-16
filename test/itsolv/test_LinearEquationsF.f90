@@ -115,3 +115,34 @@ contains
     call Iterative_Solver_Finalize
   end subroutine simplified_solver
 end function test_LinearEquationsF
+!> Solves with the exact solution as the initial guess, which must be used as given: the solvers then converge
+!> within two iterations
+function test_LinearEquationsGuessF(matrix, rhs, solution, n, nroot) BIND(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use Iterative_Solver_Matrix_Problem, only : Matrix_Problem
+  implicit none
+  integer(c_int) test_LinearEquationsGuessF
+  integer(c_size_t), intent(in), value :: n, nroot
+  double precision, intent(in), dimension(n, n), target :: matrix
+  double precision, intent(in), dimension(n, nroot), target :: rhs
+  double precision, intent(in), dimension(n, nroot) :: solution
+  double precision, dimension(n, nroot) :: c, g
+  character(len = 8), dimension(2), parameter :: algorithms = [character(len = 8) :: 'Davidson', 'PCG']
+  type(Matrix_Problem) :: prob
+  integer :: ialg
+  test_LinearEquationsGuessF = 1
+  do ialg = 1, size(algorithms)
+    c = solution
+    call prob%attach(matrix, rhs)
+    call Solve_Linear_Equations(c, g, prob, generate_initial_guess = .false., hermitian = .true., thresh = 1d-10, &
+        algorithm = trim(algorithms(ialg)))
+    if (.not. Iterative_Solver_Converged() .or. Iterative_Solver_Iterations .gt. 2 &
+        .or. maxval(abs(c - solution)) .gt. 1d-9) then
+      write (6, *) 'test_LinearEquationsGuessF has failed for ', trim(algorithms(ialg)), ': converged ', &
+          Iterative_Solver_Converged(), ', iterations ', Iterative_Solver_Iterations
+      test_LinearEquationsGuessF = 0
+    end if
+    call Iterative_Solver_Finalize
+  end do
+end function test_LinearEquationsGuessF
