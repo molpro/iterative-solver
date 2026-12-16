@@ -1,10 +1,11 @@
-function test_LinearEquationsF(matrix, rhs, n, np, nroot, hermitian, augmented_hessian) BIND(C)
+function test_LinearEquationsF(matrix, rhs, n, np, nroot, hermitian, augmented_hessian, pcg) BIND(C)
   use iso_c_binding
   use Iterative_Solver
   implicit none
   integer(c_int) test_LinearEquationsF
   integer(c_size_t), intent(in), value :: n, np, nroot
   integer(c_int), intent(in), value :: hermitian
+  integer(c_int), intent(in), value :: pcg !< nonzero to use the preconditioned conjugate-gradient algorithm
   double precision, intent(in), dimension(n, n), target :: matrix
   double precision, intent(in), dimension(n, nroot), target :: rhs
   double precision, intent(in), value :: augmented_hessian
@@ -15,8 +16,14 @@ function test_LinearEquationsF(matrix, rhs, n, np, nroot, hermitian, augmented_h
   integer, dimension(nroot) :: guess
   double precision :: guess_value
   double precision, parameter :: thresh = 1d-10
+  character(len = :), allocatable :: algorithm
 
   if (np .gt. 0) return
+  if (pcg .ne. 0) then
+    algorithm = 'PCG'
+  else
+    algorithm = 'Davidson'
+  end if
   !  write (6, *) 'test_linearEquationsF ', hermitian, n, nroot
   !    write (6, *) 'matrix'
   !    do i = 1, n
@@ -34,7 +41,7 @@ function test_LinearEquationsF(matrix, rhs, n, np, nroot, hermitian, augmented_h
   !  options->reset_D = 8;
   call Iterative_Solver_Linear_Equations_Initialize(int(n), int(nroot), rhs, augmented_hessian = augmented_hessian, &
       hermitian = hermitian.ne.0, &
-      thresh = thresh, thresh_value = 1d50)
+      thresh = thresh, thresh_value = 1d50, algorithm = algorithm)
   nwork = nroot
   c = 0
   do k = 1, nroot
@@ -53,7 +60,7 @@ function test_LinearEquationsF(matrix, rhs, n, np, nroot, hermitian, augmented_h
     if (nwork.le.0) exit
     do k = 1, nwork
       do j = 1, n
-        g(j, k) = -g(j, k) / matrix(j, j)
+        g(j, k) = g(j, k) / matrix(j, j)
       end do
     end do
     nwork = Iterative_Solver_End_Iteration(c, g);
@@ -101,7 +108,7 @@ contains
     call prob%attach(matrix, rhs)
     call Solve_Linear_Equations(c, g, prob, augmented_hessian = augmented_hessian, &
         hermitian = hermitian.ne.0, &
-        thresh = thresh, thresh_value = 1d50, verbosity=2)
+        thresh = thresh, thresh_value = 1d50, verbosity=2, algorithm = algorithm)
     if (.not. Iterative_Solver_Converged()) then
       error stop  '!!! failure !!!'
     end if

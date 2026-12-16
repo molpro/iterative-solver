@@ -321,11 +321,16 @@ extern "C" void IterativeSolverLinearEquationsInitialize(size_t n, size_t nroot,
   auto& instance = instances.top();
   set_distribution(instance, range_begin, range_end);
   auto rr = CreateDistrArray(nroot, rhs);
-  auto solver = dynamic_cast<LinearEquationsDavidson<Rvector, Qvector, Pvector>*>(instance.solver.get());
+  auto solver = dynamic_cast<LinearEquations<Rvector, Qvector, Pvector>*>(instance.solver.get());
   if (!solver)
     throw std::runtime_error("IterativeSolverLinearEquationsInitialize: solver factory returned an unexpected type for algorithm \"" +
                              std::string(algorithm ? algorithm : "") + "\"");
-  solver->set_augmented_hessian(aughes);
+  // only the Davidson solver has an augmented Hessian
+  if (auto davidson = dynamic_cast<LinearEquationsDavidson<Rvector, Qvector, Pvector>*>(solver))
+    davidson->set_augmented_hessian(aughes);
+  else if (aughes != 0)
+    throw std::runtime_error("IterativeSolverLinearEquationsInitialize: algorithm \"" +
+                             std::string(algorithm ? algorithm : "") + "\" does not support an augmented Hessian");
   solver->set_hermiticity(hermitian);
   solver->set_n_roots(nroot);
   solver->add_equations(rr);
@@ -436,10 +441,9 @@ extern "C" void IterativeSolverAddEquation(double* rhs) {
   if (instance.prof != nullptr)
     instance.prof->start("AddEquation");
   auto ccc = CreateDistrArray(1, rhs);
-  auto* solver =
-      dynamic_cast<molpro::linalg::itsolv::LinearEquationsDavidson<Rvector, Qvector, Pvector>*>(instance.solver.get());
+  auto* solver = dynamic_cast<LinearEquations<Rvector, Qvector, Pvector>*>(instance.solver.get());
   if (!solver)
-    throw std::runtime_error("IterativeSolverAddEquation: current solver is not LinearEquationsDavidson");
+    throw std::runtime_error("IterativeSolverAddEquation: current solver is not a LinearEquations solver");
   solver->add_equations(ccc[0]);
   if (instance.prof != nullptr) {
     instance.prof->stop();

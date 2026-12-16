@@ -131,7 +131,8 @@ public:
       rz[i] = real_part(handlers.qr().dot(m_g[working_set[i]], action[i]));
       if (!(rz[i] > 0))
         throw std::runtime_error("LinearEquationsPCG: the preconditioner is not positive definite, <r|M^-1|r> = " +
-                                 std::to_string(rz[i]) + " for equation " + std::to_string(working_set[i]));
+                                 std::to_string(rz[i]) + " for equation " + std::to_string(working_set[i]) +
+                                 "; the preconditioned residual must keep the sign of the residual");
     }
     for (size_t i = 0; i < working_set.size(); ++i) {
       const auto root = working_set[i];

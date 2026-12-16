@@ -163,7 +163,8 @@ end select
     !< One gives a summary at the end; two gives a single progress-report line each iteration.
     CHARACTER(len = *), INTENT(in), OPTIONAL :: pname !< Profiler object name
     INTEGER(KIND = mpicomm_kind), INTENT(in), OPTIONAL :: mpicomm !< MPI communicator
-    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< algorithm
+    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< algorithm: Davidson (default), or PCG
+    !< (preconditioned conjugate gradients; needs hermitian = .true. and a positive-definite matrix)
     !> Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests
     !> that distribution: then every process must supply one, the ranges covering the whole space contiguously in
     !> rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.
@@ -396,7 +397,8 @@ end select
     !< One gives a single progress-report line each iteration.
     CHARACTER(len = *), INTENT(in), OPTIONAL :: pname !< Profiler object name
     INTEGER(KIND = mpicomm_kind), INTENT(in), OPTIONAL :: mpicomm !< MPI communicator
-    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< algorithm
+    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< algorithm: Davidson (default), or PCG
+    !< (preconditioned conjugate gradients; needs hermitian = .true. and a positive-definite matrix)
     !> Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests
     !> that distribution: then every process must supply one, the ranges covering the whole space contiguously in
     !> rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.
