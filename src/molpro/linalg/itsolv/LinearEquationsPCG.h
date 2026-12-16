@@ -20,9 +20,11 @@ namespace molpro::linalg::itsolv {
  * The matrix A must be Hermitian and positive definite, as must the preconditioner, which is that of the Problem,
  * i.e. by default division by the diagonal elements of A. Unlike LinearEquationsDavidson, which keeps all its vectors,
  * only the solution, residual and search direction of each equation are stored, so memory use does not grow with the
- * number of iterations. For a single equation, in exact arithmetic the iterates are those of LinearEquationsDavidson
- * without any limit on its subspace. Several equations are solved independently of each other, in the same iterations,
- * whereas LinearEquationsDavidson shares its subspace between them, which can save iterations.
+ * number of iterations. For a single equation and a zero initial guess, in exact arithmetic the iterates are those of
+ * LinearEquationsDavidson without any limit on its subspace. With a non-zero guess, LinearEquationsDavidson also keeps
+ * the guess in its subspace and scales it freely, which can save an iteration or two. Several equations are solved
+ * independently of each other, in the same iterations, whereas LinearEquationsDavidson shares its subspace between
+ * them, which can save more.
  *
  * The first parameters given to the solver are the initial guesses of the solutions; equations for which none are
  * given start from zero. The residual is scaled down by the norm of the right-hand side, as in LinearEquationsDavidson.
