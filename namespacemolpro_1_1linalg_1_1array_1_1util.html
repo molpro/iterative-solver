@@ -499,7 +499,7 @@ template&lt;class T &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the constant distance between consecutive arrays at pointers p, if they are the columns of a matrix with n rows, or 0 if they are not. A single array is given the stride n. </p>
+<p>Returns the constant distance between consecutive arrays at pointers p, if they are the columns of a matrix with n rows, or 0 if they are not. A single array is given the stride n. A distance too great for the leading dimension of BLAS also gives 0, as two arrays are always at a constant distance, however far apart. </p>
 
 </div>
 </div>
