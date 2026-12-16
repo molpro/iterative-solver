@@ -298,11 +298,23 @@ class NonLinearEquations(IterativeSolver):
             range[1] = re[0]
 
 class LinearEquations(IterativeSolver):
+    """
+    Solver for linear equations. The default algorithm is Davidson's method. algorithm='PCG' selects the
+    preconditioned conjugate-gradient method, whose memory use does not grow with the number of iterations; it needs
+    hermitian=True and a positive-definite matrix, and does not support the augmented Hessian. A matrix that is found
+    not to be positive definite raises RuntimeError.
+    """
     def __init__(self, rhs, range=None, aughes=0.0, thresh=1e-10, thresh_value=1e50, hermitian=False, verbosity=0,
                  pname='', mpicomm=None, algorithm='', options='', augmented_hessian=None):
         # augmented_hessian matches the name used by the C++ and Fortran interfaces; aughes is kept for compatibility
         if augmented_hessian is not None:
             aughes = augmented_hessian
+        if algorithm == 'PCG':
+            # checked here, as the C interface cannot report an error
+            if not hermitian:
+                raise ValueError("algorithm='PCG' requires hermitian=True and a positive-definite matrix")
+            if aughes != 0:
+                raise ValueError("algorithm='PCG' does not support the augmented Hessian")
         n = rhs.shape[-1]
         nroot = rhs.shape[0] if len(rhs.shape)>1 else 1
         super().__init__(n, nroot)

@@ -16,7 +16,8 @@ generalised eigenproblems, see @ref TopicGeneralisedEigenproblems.
 
 Linear equations are solved by LinearEquationsDavidson, or, for a Hermitian positive-definite matrix and a memory use
 that does not grow with the iterations, by the preconditioned conjugate-gradient method LinearEquationsPCG, selected
-with ``create_LinearEquations("PCG")``. LinearEquationsPCG does not use the subspaces described below, and supports
+with ``create_LinearEquations("PCG")`` or, in the C, Fortran and Python interfaces, the ``algorithm`` argument ``"PCG"``
+(together with ``hermitian``). LinearEquationsPCG does not use the subspaces described below, and supports
 neither a P space nor a metric.
 
 Linear eigensystem and linear equations (Davidson) use a novel P space and D space algorithm described in the paper (WIP).
