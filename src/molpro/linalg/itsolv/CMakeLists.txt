@@ -4,6 +4,7 @@ LibraryManager_Append(${PROJECT_NAME}
         LinearEigensystemDavidsonOptions.cpp
         LinearEigensystemRSPTOptions.cpp
         LinearEquationsDavidsonOptions.cpp
+        LinearEquationsPCGOptions.cpp
         OptimizeBFGSOptions.cpp
         OptimizeSDOptions.cpp
         Options.cpp
@@ -20,6 +21,8 @@ LibraryManager_Append(${PROJECT_NAME}
         LinearEigensystemRSPT.h
         LinearEigensystemRSPTOptions.h
         LinearEquationsDavidsonOptions.h
+        LinearEquationsPCG.h
+        LinearEquationsPCGOptions.h
         NonLinearEquationsDIIS.h
         OptimizeBFGS.h
         OptimizeBFGSOptions.h

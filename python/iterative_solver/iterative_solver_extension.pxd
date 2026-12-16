@@ -4,36 +4,36 @@ cdef extern from "molpro/linalg/IterativeSolverC.h":
     void IterativeSolverLinearEigensystemInitialize(size_t nQ, size_t nroot, size_t* range_begin,
                                                     size_t* range_end, double thresh, double thresh_value,
                                                     int hermitian, int verbosity, const char* fname,
-                                                    int fcomm, const char* algorithm, const char* options)
+                                                    int fcomm, const char* algorithm, const char* options) except +
 
     void IterativeSolverLinearEquationsInitialize(size_t n, size_t nroot, size_t* range_begin, size_t* range_end,
                                                   const double* rhs, double aughes, double thresh,
                                                   double thresh_value, int hermitian, int verbosity,
                                                   const char* fname, int fcomm, const char* algorithm,
-                                                  const char* options)
+                                                  const char* options) except +
 
     void IterativeSolverNonLinearEquationsInitialize(size_t n, size_t* range_begin, size_t* range_end,
                                                      double thresh, int verbosity, const char* fname,
                                                      int fcomm, const
                                                      char* algorithm, const
                                                      char* options
-                                                     )
+                                                     ) except +
     void IterativeSolverOptimizeInitialize(size_t n, size_t* range_begin, size_t* range_end, double thresh,
                                            double thresh_value, int verbosity, int minimize, const char* fname,
-                                           int fcomm, const char* algorithm, const char* options)
+                                           int fcomm, const char* algorithm, const char* options) except +
 
     void IterativeSolverFinalize()
     int64_t IterativeSolverCurrentHandle()
     int IterativeSolverSelect(int64_t handle)
     void IterativeSolverFinalizeHandle(int64_t handle)
 
-    size_t IterativeSolverAddVector(size_t buffer_size, double* parameters, double* action, int sync)
+    size_t IterativeSolverAddVector(size_t buffer_size, double* parameters, double* action, int sync) except +
 
-    void IterativeSolverSolution(int nroot, int* roots, double* parameters, double* action, int sync)
+    void IterativeSolverSolution(int nroot, int* roots, double* parameters, double* action, int sync) except +
 
-    size_t IterativeSolverAddValue(double value, double* parameters, double* action, int sync)
+    size_t IterativeSolverAddValue(double value, double* parameters, double* action, int sync) except +
 
-    size_t IterativeSolverEndIteration(size_t buffer_size, double* solution, double* residual, int sync)
+    size_t IterativeSolverEndIteration(size_t buffer_size, double* solution, double* residual, int sync) except +
 
     int IterativeSolverEndIterationNeeded();
 

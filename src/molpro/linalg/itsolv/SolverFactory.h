@@ -5,6 +5,7 @@
 #include "LinearEigensystemDavidsonOptions.h"
 #include "LinearEigensystemRSPTOptions.h"
 #include "LinearEquationsDavidsonOptions.h"
+#include "LinearEquationsPCGOptions.h"
 #include "OptimizeBFGSOptions.h"
 #include "OptimizeSDOptions.h"
 #include "util.h"
@@ -143,6 +144,8 @@ create_LinearEquations(const std::string& method = "Davidson", const std::string
   auto optionsmap = util::StringFacet::parse_keyval_string(options);
   if (method == "Davidson" or method.empty())
     return SolverFactory<R, Q, P>{}.create(LinearEquationsDavidsonOptions{optionsmap}, handlers);
+  if (method == "PCG")
+    return SolverFactory<R, Q, P>{}.create(LinearEquationsPCGOptions{optionsmap}, handlers);
   throw std::runtime_error("Unimplemented method " + method);
 }
 

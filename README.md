@@ -16,7 +16,8 @@ container allowing for easy integration into existing software.
 
 List of key features:
 * Implements iterative solvers for eigenvalue problem (including generalised eigenvalue problems A v = &lambda; M v),
-linear equations, optimisation (L-BFGS) and non-linear equations (DIIS)
+linear equations (Davidson, and preconditioned conjugate gradients with fixed memory use), optimisation (L-BFGS) and
+non-linear equations (DIIS)
 * Novel algorithms including P-space and D-space (see paper)
 * Structured to allow easy addition of new solvers or modification of the current ones without changes to the user's 
 code
