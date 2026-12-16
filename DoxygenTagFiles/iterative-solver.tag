@@ -1794,6 +1794,20 @@
       <arglist>(Options &amp;options)</arglist>
     </member>
     <member kind="function" static="yes">
+      <type>static std::shared_ptr&lt; LinearEquationsPCGOptions &gt;</type>
+      <name>LinearEquationsPCG</name>
+      <anchorfile>structmolpro_1_1linalg_1_1itsolv_1_1CastOptions.html</anchorfile>
+      <anchor>a2fbcf861f04aa5ad8efad04f5be4b6ff</anchor>
+      <arglist>(const std::shared_ptr&lt; Options &gt; &amp;options)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static const LinearEquationsPCGOptions &amp;</type>
+      <name>LinearEquationsPCG</name>
+      <anchorfile>structmolpro_1_1linalg_1_1itsolv_1_1CastOptions.html</anchorfile>
+      <anchor>a730b4c3cd5f1e90f0a9391473d07a3d2</anchor>
+      <arglist>(const Options &amp;options)</arglist>
+    </member>
+    <member kind="function" static="yes">
       <type>static std::shared_ptr&lt; NonLinearEquationsDIISOptions &gt;</type>
       <name>NonLinearEquationsDIIS</name>
       <anchorfile>structmolpro_1_1linalg_1_1itsolv_1_1CastOptions.html</anchorfile>
@@ -8123,6 +8137,278 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>molpro::linalg::itsolv::LinearEquationsPCG</name>
+    <filename>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</filename>
+    <templarg>class R</templarg>
+    <templarg>class Q</templarg>
+    <templarg>class P</templarg>
+    <base>molpro::linalg::itsolv::IterativeSolverTemplate</base>
+    <member kind="typedef">
+      <type>IterativeSolverTemplate&lt; LinearEquations, R, Q, P &gt;</type>
+      <name>SolverTemplate</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a69ea6e3040900351b3c64183f225110a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>LinearEquationsPCG</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a9667f954829ba7241dd0139ae4d52247</anchor>
+      <arglist>(const std::shared_ptr&lt; ArrayHandlers&lt; R, Q, P &gt; &gt; &amp;handlers, const std::shared_ptr&lt; Logger &gt; &amp;logger_=std::make_shared&lt; Logger &gt;())</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>nonlinear</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a486c1b1db81d03daf5948c37ff340c60</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>add_equations</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>ae22cc5b2ce384eb89ee951adc4dce4cb</anchor>
+      <arglist>(const CVecRef&lt; R &gt; &amp;rhs) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>add_equations</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a97c961f7d5dd6d850de6f3581d4a0640</anchor>
+      <arglist>(const R &amp;rhs) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>add_equations</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>aad5901be71c277bf0df73db4af65a1f3</anchor>
+      <arglist>(const std::vector&lt; R &gt; &amp;rhs) override</arglist>
+    </member>
+    <member kind="function">
+      <type>CVecRef&lt; Q &gt;</type>
+      <name>rhs</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>ae0e5bb691fcdafed84c698e3240af1a5</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>set_hermiticity</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a9d941d866dfad30b4d8c8a48e4560b6a</anchor>
+      <arglist>(bool hermitian) override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>get_hermiticity</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>aaa4c94bbb21b5cf609ecc37186795194</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>set_max_p</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a5f98902cd7aa0d5d2a21df9bd162263d</anchor>
+      <arglist>(int n) override</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>add_p</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a1e597d3cba973674d0690073ff1bd525</anchor>
+      <arglist>(const CVecRef&lt; P &gt; &amp;, const array::Span&lt; value_type &gt; &amp;, const VecRef&lt; R &gt; &amp;, const VecRef&lt; R &gt; &amp;, typename SolverTemplate::fapply_on_p_type) override</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>add_vector</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a486f5634fccd334e3c1d01e909cd9887</anchor>
+      <arglist>(const VecRef&lt; R &gt; &amp;parameters, const VecRef&lt; R &gt; &amp;actions) override</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>end_iteration</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a730e6d241164c0a98b54846ba1a17620</anchor>
+      <arglist>(const VecRef&lt; R &gt; &amp;parameters, const VecRef&lt; R &gt; &amp;action) override</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>end_iteration</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a8c1952024f423fbc3fdc0d32269a9a88</anchor>
+      <arglist>(std::vector&lt; R &gt; &amp;parameters, std::vector&lt; R &gt; &amp;action) override</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>end_iteration</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a569f33a6f3e5e7e42105f368cd4ea6f1</anchor>
+      <arglist>(R &amp;parameters, R &amp;actions) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>solution</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a1735030b11ff5c0ec36b07380bb1c03b</anchor>
+      <arglist>(const std::vector&lt; int &gt; &amp;roots, const VecRef&lt; R &gt; &amp;parameters, const VecRef&lt; R &gt; &amp;residual) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>solution_params</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a6683d29295cb544c3bc29fa9f4f518d7</anchor>
+      <arglist>(const std::vector&lt; int &gt; &amp;roots, const VecRef&lt; R &gt; &amp;parameters) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>set_options</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a159ba13457ee86c518bebdd3c6806138</anchor>
+      <arglist>(const Options &amp;options) override</arglist>
+    </member>
+    <member kind="function">
+      <type>std::shared_ptr&lt; Options &gt;</type>
+      <name>get_options</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>ab7abd66a58602dc194e1872c552de3b6</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>report</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a129d42afe75e998e5ffd6701461f384d</anchor>
+      <arglist>(std::ostream &amp;cout, bool endl=true) const override</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>add_vector</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>aa5ed89e3da36e7f9e4b065213826e703</anchor>
+      <arglist>(const VecRef&lt; R &gt; &amp;parameters, const VecRef&lt; R &gt; &amp;actions) override</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>add_vector</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>ac7281f9d1d16992cf91f302f6f61a690</anchor>
+      <arglist>(const VecRef&lt; R &gt; &amp;parameters, const VecRef&lt; R &gt; &amp;actions, const VecRef&lt; R &gt; &amp;metric_actions) override</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>add_vector</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a91aaa9e988aa4524bed5a639314b6b2c</anchor>
+      <arglist>(std::vector&lt; R &gt; &amp;parameters, std::vector&lt; R &gt; &amp;actions) override</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>add_vector</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>ac96d822e308648c5e295389bcdd460ea</anchor>
+      <arglist>(R &amp;parameters, R &amp;actions, value_type value=0) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>report</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a2586061786c83f40ee932189f6a59353</anchor>
+      <arglist>(std::ostream &amp;cout, bool endl=true) const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>report</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>ab4748964a82d882be6cfebd7c158511e</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>solution</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>af4e0f137f12bf9731d347f9dcc451b0b</anchor>
+      <arglist>(const std::vector&lt; int &gt; &amp;roots, const VecRef&lt; R &gt; &amp;parameters, const VecRef&lt; R &gt; &amp;residual) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>solution</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a493bdf1e89e15c55b9a82425864ca610</anchor>
+      <arglist>(const std::vector&lt; int &gt; &amp;roots, std::vector&lt; R &gt; &amp;parameters, std::vector&lt; R &gt; &amp;residual) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>solution</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a97c813a5516113c4fdc5dc9abd44fa87</anchor>
+      <arglist>(R &amp;parameters, R &amp;residual) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>solution_params</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a238c04489ae2e21f9f188a80aacbae11</anchor>
+      <arglist>(const std::vector&lt; int &gt; &amp;roots, std::vector&lt; R &gt; &amp;parameters) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>solution_params</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>aa292796dc4eed09b0131e887f0f5c174</anchor>
+      <arglist>(const std::vector&lt; int &gt; &amp;roots, const VecRef&lt; R &gt; &amp;parameters) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>solution_params</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a92c5d693781ef363399bdc62832135f9</anchor>
+      <arglist>(R &amp;parameters) override</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>prepare_solve</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>afb6795d1a6d6164f943e90ee68019a24</anchor>
+      <arglist>(const Problem&lt; R &gt; &amp;problem, const VecRef&lt; R &gt; &amp;actions) override</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>construct_residual</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a6401f40960182fc74796d0bf3b7018db</anchor>
+      <arglist>(const std::vector&lt; int &gt; &amp;, const CVecRef&lt; R &gt; &amp;, const VecRef&lt; R &gt; &amp;, const detail::MetricSolutions&lt; R, Q &gt; &amp;) override</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>molpro::linalg::itsolv::LinearEquationsPCGOptions</name>
+    <filename>structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCGOptions.html</filename>
+    <base>molpro::linalg::itsolv::LinearEquationsOptions</base>
+    <member kind="function">
+      <type></type>
+      <name>LinearEquationsPCGOptions</name>
+      <anchorfile>structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCGOptions.html</anchorfile>
+      <anchor>a7681426e3c2aab72e7c3a2781bfeb305</anchor>
+      <arglist>()=default</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>LinearEquationsPCGOptions</name>
+      <anchorfile>structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCGOptions.html</anchorfile>
+      <anchor>a11373ffff011473da68205d117b06dd0</anchor>
+      <arglist>(const options_map &amp;opt)</arglist>
+    </member>
+    <member kind="variable">
+      <type>std::optional&lt; bool &gt;</type>
+      <name>hermiticity</name>
+      <anchorfile>structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCGOptions.html</anchorfile>
+      <anchor>ae78c50348ce1330f9364faedc41ceb4b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>molpro::linalg::array::DistrArray::LocalBuffer</name>
     <filename>classmolpro_1_1linalg_1_1array_1_1DistrArray_1_1LocalBuffer.html</filename>
     <base>Span&lt; value_type &gt;</base>
@@ -14041,6 +14327,8 @@
     <class kind="class">molpro::linalg::itsolv::LinearEquationsDavidson</class>
     <class kind="struct">molpro::linalg::itsolv::LinearEquationsDavidsonOptions</class>
     <class kind="struct">molpro::linalg::itsolv::LinearEquationsOptions</class>
+    <class kind="class">molpro::linalg::itsolv::LinearEquationsPCG</class>
+    <class kind="struct">molpro::linalg::itsolv::LinearEquationsPCGOptions</class>
     <class kind="class">molpro::linalg::itsolv::Logger</class>
     <class kind="class">molpro::linalg::itsolv::NonLinearEquations</class>
     <class kind="class">molpro::linalg::itsolv::NonLinearEquationsDIIS</class>

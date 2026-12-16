@@ -11,10 +11,12 @@ var searchData=
   ['linearequationsdavidson_8',['LinearEquationsDavidson',['../classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html',1,'molpro::linalg::itsolv']]],
   ['linearequationsdavidsonoptions_9',['LinearEquationsDavidsonOptions',['../structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidsonOptions.html',1,'molpro::linalg::itsolv']]],
   ['linearequationsoptions_10',['LinearEquationsOptions',['../structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsOptions.html',1,'molpro::linalg::itsolv']]],
-  ['localbuffer_11',['LocalBuffer',['../classmolpro_1_1linalg_1_1array_1_1DistrArray_1_1LocalBuffer.html',1,'molpro::linalg::array::DistrArray']]],
-  ['localbufferga_12',['LocalBufferGA',['../structmolpro_1_1linalg_1_1array_1_1DistrArrayGA_1_1LocalBufferGA.html',1,'molpro::linalg::array::DistrArrayGA']]],
-  ['localbuffermpi3_13',['LocalBufferMPI3',['../structmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3_1_1LocalBufferMPI3.html',1,'molpro::linalg::array::DistrArrayMPI3']]],
-  ['localbufferspan_14',['LocalBufferSpan',['../structmolpro_1_1linalg_1_1array_1_1DistrArraySpan_1_1LocalBufferSpan.html',1,'molpro::linalg::array::DistrArraySpan']]],
-  ['lockmpi3_15',['LockMPI3',['../classmolpro_1_1linalg_1_1array_1_1util_1_1LockMPI3.html',1,'molpro::linalg::array::util']]],
-  ['logger_16',['Logger',['../classmolpro_1_1linalg_1_1itsolv_1_1Logger.html',1,'molpro::linalg::itsolv']]]
+  ['linearequationspcg_11',['LinearEquationsPCG',['../classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html',1,'molpro::linalg::itsolv']]],
+  ['linearequationspcgoptions_12',['LinearEquationsPCGOptions',['../structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCGOptions.html',1,'molpro::linalg::itsolv']]],
+  ['localbuffer_13',['LocalBuffer',['../classmolpro_1_1linalg_1_1array_1_1DistrArray_1_1LocalBuffer.html',1,'molpro::linalg::array::DistrArray']]],
+  ['localbufferga_14',['LocalBufferGA',['../structmolpro_1_1linalg_1_1array_1_1DistrArrayGA_1_1LocalBufferGA.html',1,'molpro::linalg::array::DistrArrayGA']]],
+  ['localbuffermpi3_15',['LocalBufferMPI3',['../structmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3_1_1LocalBufferMPI3.html',1,'molpro::linalg::array::DistrArrayMPI3']]],
+  ['localbufferspan_16',['LocalBufferSpan',['../structmolpro_1_1linalg_1_1array_1_1DistrArraySpan_1_1LocalBufferSpan.html',1,'molpro::linalg::array::DistrArraySpan']]],
+  ['lockmpi3_17',['LockMPI3',['../classmolpro_1_1linalg_1_1array_1_1util_1_1LockMPI3.html',1,'molpro::linalg::array::util']]],
+  ['logger_18',['Logger',['../classmolpro_1_1linalg_1_1itsolv_1_1Logger.html',1,'molpro::linalg::itsolv']]]
 ];

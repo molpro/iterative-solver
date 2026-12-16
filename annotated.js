@@ -186,6 +186,8 @@ var annotated =
           [ "LinearEquationsDavidson", "classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html", "classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson" ],
           [ "LinearEquationsDavidsonOptions", "structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidsonOptions.html", "structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidsonOptions" ],
           [ "LinearEquationsOptions", "structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsOptions.html", "structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsOptions" ],
+          [ "LinearEquationsPCG", "classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html", "classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG" ],
+          [ "LinearEquationsPCGOptions", "structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCGOptions.html", "structmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCGOptions" ],
           [ "Logger", "classmolpro_1_1linalg_1_1itsolv_1_1Logger.html", "classmolpro_1_1linalg_1_1itsolv_1_1Logger" ],
           [ "NonLinearEquations", "classmolpro_1_1linalg_1_1itsolv_1_1NonLinearEquations.html", null ],
           [ "NonLinearEquationsDIIS", "classmolpro_1_1linalg_1_1itsolv_1_1NonLinearEquationsDIIS.html", "classmolpro_1_1linalg_1_1itsolv_1_1NonLinearEquationsDIIS" ],
