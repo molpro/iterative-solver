@@ -36,7 +36,9 @@ contiguous gemm functions in array::util, so the same operations are available f
   operation that writes R ends with an @c MPI_Allgatherv over Q's communicator.
 - If the caller holds full vectors on every process, wrap the local section of each in an array::DistrArraySpan and
   gather the vectors once when they are handed back, as the C and Fortran interface does
-  (@c CreateDistrArray and @c DistrArraySynchronize in IterativeSolverCMPI.cpp).
+  (@c CreateDistrArray and @c DistrArraySynchronize in IterativeSolverCMPI.cpp). If the caller holds only this
+  process's section of each vector (the Fortran interface with @c distributed_buffers, see
+  @ref TopicFortranDistributed and @ref LinearEigensystemDistributedExampleF.F90), the buffers are wrapped without an offset and nothing is gathered.
 
 @section ArrayHandlersTempFiles Files of new disk arrays
 

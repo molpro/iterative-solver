@@ -36,6 +36,7 @@ contains
     double precision, intent(inout), dimension(:) :: vector
     integer, dimension(2), intent(in) :: range
     integer, intent(in) :: instance
+    if (this%distributed) error stop 'Matrix_Problem does not support distributed buffers'
     RHS = .false.
     if (instance.lt.lbound(this%m_RHS, 2).or.instance.gt.ubound(this%m_RHS, 2)) return
     RHS = .true.
@@ -46,6 +47,7 @@ contains
     class(Matrix_Problem), intent(in) :: this
     double precision, intent(inout), dimension(:) :: d
     integer :: i
+    if (this%distributed) error stop 'Matrix_Problem does not support distributed buffers'
     d = [(this%matrix(i, i), i = lbound(this%matrix, 1), ubound(this%matrix, 1))]
     diagonals = .true.
   end function diagonals
@@ -55,6 +57,7 @@ contains
     double precision, intent(in), dimension(:, :) :: parameters
     double precision, intent(inout), dimension(:, :) :: actions
     integer, dimension(2), intent(in) :: range
+    if (this%distributed) error stop 'Matrix_Problem does not support distributed buffers'
     actions(range(1) + 1:range(2), :) = matmul(this%matrix(range(1) + 1:range(2), :), parameters)
   end subroutine action
 
