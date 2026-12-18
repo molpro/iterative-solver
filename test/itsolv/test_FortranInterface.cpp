@@ -2,6 +2,8 @@
 // test_FortranInterfaceF.f90, and each returns non-zero on success.
 #include "test.h"
 
+#include <cstdlib>
+
 #ifndef NOFORTRAN
 extern "C" int test_verbosityf();
 extern "C" int test_finalize_allf();
@@ -33,10 +35,17 @@ TEST(FortranInterface, distributed_nonlinear) { EXPECT_NE(test_distributed_nonli
 TEST(FortranInterface, default_range) { EXPECT_NE(test_default_rangef(), 0); }
 
 // Misuse stops the program (ERROR STOP) with a message, so each case runs in a process of its own. The test binary is
-// run again for the purpose, because the solver's global state does not survive a fork.
+// run again for the purpose, because the solver's global state does not survive a fork. The new process would inherit
+// the environment of an MPI launcher and try to join its job, which can hang, so these tests are skipped when the
+// binary is started by one; ctest also runs each of them directly.
 class FortranInterfaceDeathTest : public ::testing::Test {
 protected:
-  void SetUp() override { GTEST_FLAG_SET(death_test_style, "threadsafe"); }
+  void SetUp() override {
+    for (const char* variable : {"OMPI_COMM_WORLD_SIZE", "PMIX_RANK", "PMI_RANK", "PMI_SIZE"})
+      if (std::getenv(variable))
+        GTEST_SKIP() << "started by an MPI launcher (" << variable << " is set); run directly instead";
+    GTEST_FLAG_SET(death_test_style, "threadsafe");
+  }
 };
 TEST_F(FortranInterfaceDeathTest, buffer_too_small_full) {
   EXPECT_DEATH(test_buffer_too_small_fullf(), "parameters holds .* but 2 vector");
