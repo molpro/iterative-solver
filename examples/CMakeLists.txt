@@ -3,7 +3,9 @@ if (FORTRAN
         )
     set(ITERATIVESOLVER_FORTRAN_EXAMPLES
             LinearEigensystemExampleF.F90
+            LinearEigensystemDistributedExampleF.F90
             LinearEquationsExampleF.F90
+            LinearEquationsDistributedExampleF.F90
             LinearEquationsExampleF-matrix.F90
             NonLinearExampleF.F90
     )

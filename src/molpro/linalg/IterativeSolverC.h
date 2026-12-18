@@ -9,6 +9,7 @@ extern "C" void IterativeSolverLinearEigensystemInitialize(size_t nQ, size_t nro
                                                            int hermitian, int verbosity, const char* fname,
                                                            int64_t fcomm, const char* algorithm, const char* options);
 
+//! rhs may be nullptr, in which case the right-hand sides must be added afterwards with IterativeSolverAddEquation
 extern "C" void IterativeSolverLinearEquationsInitialize(size_t n, size_t nroot, size_t* range_begin, size_t* range_end,
                                                          const double* rhs, double aughes, double thresh,
                                                          double thresh_value, int hermitian, int verbosity,
@@ -45,6 +46,45 @@ extern "C" size_t IterativeSolverNRoots();
 
 //! Dimension of the parameter space of the current instance
 extern "C" size_t IterativeSolverDimension();
+
+//! Local range [range_begin, range_end) on this process of the default distribution of a space of dimension n over
+//! the communicator fcomm, which is the one used by an Initialize function that is not given a range. Needs no
+//! instance.
+extern "C" void IterativeSolverDefaultRange(size_t n, int64_t fcomm, size_t* range_begin, size_t* range_end);
+
+//! Local range [range_begin, range_end) on this process of the current instance
+extern "C" void IterativeSolverRange(size_t* range_begin, size_t* range_end);
+
+//! Borders of the distribution of the current instance: process r owns [borders[r], borders[r+1]). @return the number
+//! of borders, which is the number of processes plus one. borders is written only if capacity is at least that.
+extern "C" size_t IterativeSolverBorders(size_t* borders, size_t capacity);
+
+//! Fortran handle of the communicator of the current instance
+extern "C" int64_t IterativeSolverComm();
+
+//! Global index of the smallest of the values held by all the processes of the current instance, each of which supplies
+//! the n values at global indices offset, offset+1, ... Ties go to the lowest index. Collective.
+extern "C" size_t IterativeSolverMinloc(const double* values, size_t n, size_t offset);
+
+//! Assemble full vectors from the sections held by the processes of the current instance. Collective. local holds this
+//! process's range of each of the nvec vectors, contiguously; on exit, full holds all of each vector, one after the
+//! other.
+extern "C" void IterativeSolverGather(size_t nvec, const double* local, double* full);
+
+//! Rank of this process in the communicator with the given Fortran handle
+extern "C" int64_t IterativeSolver_mpi_rank(int64_t fcomm);
+
+//! Declare that the parameter and action buffers passed to the current instance hold only this process's range of each
+//! vector (range_end - range_begin elements per vector, contiguous) instead of the full vectors, and that nothing is
+//! to be gathered on synchronisation. Must be called before any buffer is passed, so for linear equations the
+//! right-hand sides have to be passed as nullptr to the Initialize function and added with IterativeSolverAddEquation.
+extern "C" void IterativeSolverSetDistributedBuffers(int distributed);
+
+//! Whether the current instance has distributed buffers
+extern "C" int IterativeSolverDistributedBuffers();
+
+//! Add the right-hand side of one more set of linear equations to the current instance
+extern "C" void IterativeSolverAddEquation(double* rhs);
 
 extern "C" size_t IterativeSolverAddVector(size_t buffer_size, double* parameters, double* action, int sync);
 

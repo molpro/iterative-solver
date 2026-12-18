@@ -95,6 +95,9 @@ struct Instance {
   //! into and out of the solver, so that the caller always sees those of its own objective.
   bool maximise = false;
   int verbosity = 0; //!< print level requested by the caller
+  //! The caller's parameter and action buffers hold only this process's range of each vector, contiguously, instead of
+  //! the full vectors
+  bool distributed_buffers = false;
 };
 class InstanceRegistry {
 public:
@@ -187,12 +190,18 @@ void set_distribution(Instance& instance, size_t* range_begin, size_t* range_end
   std::tie(*range_begin, *range_end) = instance.distribution.range(mpi_rank);
 }
 
+//! Address of this process's section of vector ivec in a caller's buffer, which holds either full vectors or, for an
+//! instance with distributed buffers, only the local sections
+double* local_section(const Instance& instance, double* data, size_t ivec, std::pair<size_t, size_t> range) {
+  return instance.distributed_buffers ? &data[ivec * (range.second - range.first)]
+                                      : &data[ivec * instance.dimension + range.first];
+}
+
 std::vector<Rvector> CreateDistrArray(size_t nvec, double* data) {
   auto& instance = instances.top();
   MPI_Comm ccomm = instance.comm;
-  int mpi_rank, comm_size;
+  int mpi_rank;
   MPI_Comm_rank(instance.comm, &mpi_rank);
-  MPI_Comm_size(instance.comm, &comm_size);
   const auto& distr = instance.distribution;
   auto range = distr.range(mpi_rank);
   auto rn = range.second - range.first;
@@ -200,33 +209,19 @@ std::vector<Rvector> CreateDistrArray(size_t nvec, double* data) {
   c.reserve(nvec);
   for (size_t ivec = 0; ivec < nvec; ivec++) {
     c.emplace_back(std::make_unique<Distribution<Rvector::index_type>>(distr),
-                   Span<typename Rvector::value_type>(&data[ivec * instance.dimension + range.first], rn), ccomm);
+                   Span<typename Rvector::value_type>(local_section(instance, data, ivec, range), rn), ccomm);
   }
   return c;
 }
 
 std::vector<Rvector> CreateDistrArray(size_t nvec, const double* data) {
-  auto& instance = instances.top();
-  MPI_Comm ccomm = instance.comm;
-  int mpi_rank, comm_size;
-  MPI_Comm_rank(instance.comm, &mpi_rank);
-  MPI_Comm_size(instance.comm, &comm_size);
-  const auto& distr = instance.distribution;
-  auto range = distr.range(mpi_rank);
-  auto rn = range.second - range.first;
-  std::vector<Rvector> c;
-  c.reserve(nvec);
-  for (size_t ivec = 0; ivec < nvec; ivec++) {
-    c.emplace_back(
-        std::make_unique<Distribution<Rvector::index_type>>(distr),
-        Span<typename Rvector::value_type>(&const_cast<double*>(data)[ivec * instance.dimension + range.first], rn),
-        ccomm);
-  }
-  return c;
+  return CreateDistrArray(nvec, const_cast<double*>(data));
 }
 
 void DistrArraySynchronize(size_t nvec, std::vector<Rvector>& c, double* data) {
   auto& instance = instances.top();
+  if (instance.distributed_buffers)
+    return;
   MPI_Comm ccomm = instance.comm;
   for (size_t ivec = 0; ivec < nvec; ivec++) {
     gather_all(c[ivec].distribution(), ccomm, &data[ivec * instance.dimension]);
@@ -245,6 +240,79 @@ extern "C" void IterativeSolverRange(size_t* range_begin, size_t* range_end) {
   std::tie(*range_begin, *range_end) = DistrArrayDefaultRange();
 }
 
+extern "C" void IterativeSolverDefaultRange(size_t n, int64_t fcomm, size_t* range_begin, size_t* range_end) {
+  MPI_Comm comm = MPI_Comm_f2c(fcomm);
+  int mpi_rank, comm_size;
+  MPI_Comm_rank(comm, &mpi_rank);
+  MPI_Comm_size(comm, &comm_size);
+  std::tie(*range_begin, *range_end) = make_distribution_spread_remainder<size_t>(n, comm_size).range(mpi_rank);
+}
+
+extern "C" size_t IterativeSolverBorders(size_t* borders, size_t capacity) {
+  require_instance();
+  const auto& distribution = instances.top().distribution;
+  const size_t n_borders = distribution.size() + 1;
+  if (capacity >= n_borders) {
+    borders[0] = 0;
+    for (size_t r = 0; r < distribution.size(); ++r)
+      borders[r + 1] = distribution.range(r).second;
+  }
+  return n_borders;
+}
+
+extern "C" int64_t IterativeSolverComm() {
+  require_instance();
+  return (int64_t)MPI_Comm_c2f(instances.top().comm);
+}
+
+extern "C" size_t IterativeSolverMinloc(const double* values, size_t n, size_t offset) {
+  require_instance();
+  const auto& instance = instances.top();
+  int comm_size;
+  MPI_Comm_size(instance.comm, &comm_size);
+  struct {
+    double value;
+    unsigned long long index;
+  } mine{std::numeric_limits<double>::max(), std::numeric_limits<unsigned long long>::max()};
+  for (size_t i = 0; i < n; ++i)
+    if (values[i] < mine.value) {
+      mine.value = values[i];
+      mine.index = offset + i;
+    }
+  std::vector<double> all_values(comm_size);
+  std::vector<unsigned long long> all_indices(comm_size);
+  MPI_Allgather(&mine.value, 1, MPI_DOUBLE, all_values.data(), 1, MPI_DOUBLE, instance.comm);
+  MPI_Allgather(&mine.index, 1, MPI_UNSIGNED_LONG_LONG, all_indices.data(), 1, MPI_UNSIGNED_LONG_LONG, instance.comm);
+  size_t best = 0;
+  for (size_t r = 1; r < all_values.size(); ++r)
+    if (all_values[r] < all_values[best])
+      best = r;
+  return all_indices[best];
+}
+
+extern "C" void IterativeSolverGather(size_t nvec, const double* local, double* full) {
+  require_instance();
+  auto& instance = instances.top();
+  int mpi_rank;
+  MPI_Comm_rank(instance.comm, &mpi_rank);
+  const auto range = instance.distribution.range(mpi_rank);
+  for (size_t ivec = 0; ivec < nvec; ++ivec) {
+    double* vector = &full[ivec * instance.dimension];
+    std::copy_n(&local[ivec * (range.second - range.first)], range.second - range.first, vector + range.first);
+    gather_all(instance.distribution, instance.comm, vector);
+  }
+}
+
+extern "C" void IterativeSolverSetDistributedBuffers(int distributed) {
+  require_instance();
+  instances.top().distributed_buffers = distributed != 0;
+}
+
+extern "C" int IterativeSolverDistributedBuffers() {
+  require_instance();
+  return instances.top().distributed_buffers ? 1 : 0;
+}
+
 void apply_on_p_c(const std::vector<vectorP>& pvectors, const CVecRef<Pvector>& pspace, const VecRef<Rvector>& action) {
   auto& instance = instances.top();
   std::vector<size_t> ranges;
@@ -260,11 +328,11 @@ void apply_on_p_c(const std::vector<vectorP>& pvectors, const CVecRef<Pvector>& 
       pvecs_to_send.push_back(j);
     }
   }
-  // The callback indexes the actions as full-length arrays and fills only this process's range, so it needs the
-  // address of the first element of the full array, not of this process's local section
+  // Unless the buffers are distributed, the callback indexes the actions as full-length arrays and fills only this
+  // process's range, so it needs the address of the first element of the full array, not of this process's section
   auto local = action.front().get().local_buffer();
-  double* full_action = local->data() - ranges.front();
-  instance.apply_on_p_fort(pvecs_to_send.data(), full_action, update_size, ranges.data());
+  double* first_element = instance.distributed_buffers ? local->data() : local->data() - ranges.front();
+  instance.apply_on_p_fort(pvecs_to_send.data(), first_element, update_size, ranges.data());
 }
 
 extern "C" void IterativeSolverLinearEigensystemInitialize(size_t nQ, size_t nroot, size_t* range_begin,
@@ -320,7 +388,6 @@ extern "C" void IterativeSolverLinearEquationsInitialize(size_t n, size_t nroot,
                n, comm});
   auto& instance = instances.top();
   set_distribution(instance, range_begin, range_end);
-  auto rr = CreateDistrArray(nroot, rhs);
   auto solver = dynamic_cast<LinearEquations<Rvector, Qvector, Pvector>*>(instance.solver.get());
   if (!solver)
     throw std::runtime_error("IterativeSolverLinearEquationsInitialize: solver factory returned an unexpected type for algorithm \"" +
@@ -333,7 +400,8 @@ extern "C" void IterativeSolverLinearEquationsInitialize(size_t n, size_t nroot,
                              std::string(algorithm ? algorithm : "") + "\" does not support an augmented Hessian");
   solver->set_hermiticity(hermitian);
   solver->set_n_roots(nroot);
-  solver->add_equations(rr);
+  if (rhs != nullptr)
+    solver->add_equations(CreateDistrArray(nroot, rhs));
   solver->set_convergence_threshold(thresh);
   solver->set_convergence_threshold_value(thresh_value);
   // instance.solver->m_verbosity = verbosity;
@@ -754,6 +822,15 @@ extern "C" int64_t IterativeSolver_mpi_size_global() { return molpro::mpi::size_
  * @brief C binding of mpi::rank_global(), suitable for calling from Fortran
  */
 extern "C" int64_t IterativeSolver_mpi_rank_global() { return molpro::mpi::rank_global(); }
+
+/*!
+ * @brief Rank of this process in a communicator given as a Fortran handle, suitable for calling from Fortran
+ */
+extern "C" int64_t IterativeSolver_mpi_rank(int64_t fcomm) {
+  int rank;
+  MPI_Comm_rank(MPI_Comm_f2c(fcomm), &rank);
+  return rank;
+}
 
 /*!
  * @brief C binding of mpi::init(), suitable for calling from Fortran

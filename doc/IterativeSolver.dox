@@ -23,6 +23,9 @@ neither a P space nor a metric.
 Linear eigensystem and linear equations (Davidson) use a novel P space and D space algorithm described in the paper (WIP).
 The different kinds of spaces used by the solvers are described in @ref TopicSpaces.
 
+The Fortran interface can also work with vectors distributed over the MPI processes, so that no process holds a whole
+vector, see @ref TopicFortranDistributed.
+
 There is significant overlap between different solvers and all common functionalities are declared in IterativeSolver
 base class and implemented in IterativeSolverTemplate. This makes it easy to extend the library with new solvers.
 See LinearEigensystemDavidson for an example of the structure. The management of the subspace that the linear

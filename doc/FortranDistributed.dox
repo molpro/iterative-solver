@@ -1,0 +1,92 @@
+namespace molpro{
+namespace linalg{
+/*!
+@page TopicFortranDistributed Distributed vectors in the Fortran interface
+
+By default the Fortran interface expects the solution and residual (action) buffers to hold whole vectors, of the
+dimension of the full space, on every process. For a large space this is wasteful: with several processes, each could
+hold just its own piece of every vector. In the *distributed* mode each process passes buffers that hold only the
+range of the vectors that it owns, and the solver never needs the whole of any vector on one process.
+
+The mode is optional and off by default, so existing programs and Problem classes are unaffected.
+
+@section TopicFortranDistributedLayout Layout of the buffers
+
+The vectors are distributed over the processes of the solver's MPI communicator (@c mpicomm, by default the global
+communicator). Process @c r owns the contiguous, 0-based range `[borders(r+1), borders(r+2))` of every vector. The
+default distribution is that of the solver (Iterative_Solver_Default_Range() returns this process's range of it), or it
+is given explicitly, see @ref TopicFortranDistributedChoosing.
+
+With @c local_size = @c range(2) - @c range(1), a buffer is `DIMENSION(local_size, nvec)`, or, for one vector,
+`DIMENSION(local_size)`. Its element @c i, counting from 1, is element @c range(1)+i of the whole vector.
+A buffer whose first dimension is larger than @c local_size is an error, as the first dimension is the stride between
+vectors.
+
+@section TopicFortranDistributedUse Using it
+
+Two arguments switch the mode on:
+- @c distributed_buffers = @c .true., an optional argument of every initialization routine
+  (Iterative_Solver_Linear_Eigensystem_Initialize(), Iterative_Solver_Linear_Equations_Initialize(),
+  Iterative_Solver_Optimize_Initialize(), Iterative_Solver_DIIS_Initialize()) and of the @c Solve_... routines
+  (Solve_Linear_Eigensystem(), Solve_Linear_Equations(), Solve_Nonlinear_Equations(), Solve_Optimization()).
+- @c nq, an optional argument of the @c Solve_... routines, which has to be given with @c distributed_buffers because
+  the buffers no longer show the dimension of the whole space. The initialization routines take it as their first
+  argument, as always.
+
+The Problem that the @c Solve_... routines call must declare the mode, `problem%distributed = .true.`, or by calling
+@c problem%set_distribution() with @c distributed = @c .true. The solver stops with an error if the problem and the
+solver disagree.
+
+In distributed mode a Problem's methods receive only the local range:
+- @c parameters, @c actions, @c residuals, @c vector, @c d and so on are local arrays, with the layout above, and
+  @c range is the 0-based range that they cover.
+- Problem::diagonals(), Problem::RHS() and Problem::precondition() likewise fill in and use only the local range.
+- An action that needs the whole of the parameter vector, such as a matrix multiplication, assembles it with
+  Iterative_Solver_Gather(), which every process must call. Any other communication the client needs is its own affair.
+- The synchronization of the vectors that the full-buffer mode does when the solver hands the solution back is not
+  needed, and is not done.
+
+A P space (@c max_p, Problem::p_action(), Problem::pp_action_matrix()) works as before, except that the arrays passed
+to Problem::p_action() are local.
+
+Matrix_Problem, which holds a whole matrix, supports only the full-buffer mode, and stops with an error otherwise.
+
+The stepwise interface (Iterative_Solver_Add_Vector(), Iterative_Solver_End_Iteration(), Iterative_Solver_Solution(),
+Iterative_Solver_Add_P(), Iterative_Solver_Suggest_P(), Iterative_Solver_Add_Equations()) uses the same buffers once
+the solver has been initialized with @c distributed_buffers = @c .true. For linear equations, the @c rhs argument of
+Iterative_Solver_Linear_Equations_Initialize() is then also local.
+
+@section TopicFortranDistributedChoosing Choosing the distribution
+
+Without further ado the solver uses its default distribution, and @c problem%local_range is filled in with this
+process's range, as 0-based [begin, end), when the solver starts, so that the Problem's methods can find it even
+without looking at the @c range argument. It is reset when the solve ends.
+
+The client can instead choose the distribution, in either of two ways:
+- by calling Problem::set_distribution() in advance, with the borders of all the processes, one more than there are
+  processes, the first being 0 and the last the dimension of the space. The routine finds this process's own range
+  itself, so the client does not need to look up its MPI rank, and stores it in @c problem%local_range. It takes an
+  optional @c comm, if the solver does not use the global communicator.
+  The solver then uses that range, and stops with an error if it was given a different @c range.
+- by passing @c range to the @c Solve_... or initialization routines.
+
+The buffers have to be allocated for the range that is used, so the client typically chooses first, then dimensions
+its buffers from @c problem%local_range.
+
+@section TopicFortranDistributedChecks Checks on the buffers
+
+The Fortran interface now checks, in every mode, that the buffers it is given are large enough for what it is going to
+do with them: at least `dimension*nvec` elements in the full mode, and `local_size*nvec` in the distributed mode, where
+@c nvec is the number of roots or vectors involved. Where the buffer is a matrix, its first dimension has to be exactly
+the vector length. The check is made before any buffer is modified, and an undersized buffer stops the program with an
+error that names the routine and the buffer and gives the size that was expected.
+
+@section TopicFortranDistributedExamples Examples
+
+- @ref LinearEigensystemDistributedExampleF.F90 solves an eigenproblem with the default distribution.
+- @ref LinearEquationsDistributedExampleF.F90 solves inhomogeneous linear equations with an uneven distribution that
+  the client specifies, and supplies the right-hand sides in pieces.
+
+*/
+}
+}

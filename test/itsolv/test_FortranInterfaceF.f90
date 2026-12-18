@@ -3,6 +3,7 @@
 !> callbacks receive their object as intent(in).
 module fortran_interface_test_problems
   use Iterative_Solver_Problem, only : Problem
+  use Iterative_Solver, only : Iterative_Solver_Gather
   implicit none
   private
   integer, parameter, public :: n = 40
@@ -30,6 +31,24 @@ module fortran_interface_test_problems
     procedure, pass :: residual => forced_residual
     procedure, pass :: diagonals => forced_diagonals
   end type forced_problem
+
+  !> As matrix_problem, but for a solver with distributed buffers: every method gets only this process's range
+  !> of each vector, so the action has to assemble the whole of the parameters first. Must have distributed = .true.
+  type, extends(Problem), public :: distributed_matrix_problem
+  contains
+    procedure, pass :: action => distributed_action
+    procedure, pass :: diagonals => distributed_diagonals
+    procedure, pass :: RHS => distributed_rhs
+    procedure, pass :: pp_action_matrix => distributed_pp_action_matrix
+    procedure, pass :: p_action => distributed_p_action
+  end type distributed_matrix_problem
+
+  !> As forced_problem, but distributed. Must have distributed = .true.
+  type, extends(Problem), public :: distributed_forced_problem
+  contains
+    procedure, pass :: residual => distributed_forced_residual
+    procedure, pass :: diagonals => distributed_forced_diagonals
+  end type distributed_forced_problem
 
   public :: matrix_element, reset_counters, eigen_residual, forced_error
 
@@ -141,6 +160,107 @@ contains
     d(:n) = [(this%sign * matrix_element(i, i), i = 1, n)]
     forced_diagonals = .true.
   end function forced_diagonals
+
+  subroutine distributed_action(this, parameters, actions, range)
+    class(distributed_matrix_problem), intent(in) :: this
+    double precision, intent(in), dimension(:, :) :: parameters
+    double precision, intent(inout), dimension(:, :) :: actions
+    integer, dimension(2), intent(in) :: range
+    double precision :: full(n, size(parameters, 2))
+    integer :: i, j, k
+    call Iterative_Solver_Gather(parameters, full)
+    do k = 1, size(parameters, 2)
+      do i = range(1) + 1, range(2)
+        actions(i - range(1), k) = sum([(matrix_element(i, j) * full(j, k), j = 1, n)])
+      end do
+    end do
+  end subroutine distributed_action
+
+  logical function distributed_diagonals(this, d)
+    class(distributed_matrix_problem), intent(in) :: this
+    double precision, intent(inout), dimension(:) :: d
+    integer :: i
+    d(:this%local_range(2) - this%local_range(1)) = &
+        [(matrix_element(i, i), i = this%local_range(1) + 1, this%local_range(2))]
+    distributed_diagonals = .true.
+  end function distributed_diagonals
+
+  logical function distributed_rhs(this, vector, instance, range)
+    class(distributed_matrix_problem), intent(in) :: this
+    double precision, intent(inout), dimension(:) :: vector
+    integer, intent(in) :: instance
+    integer, dimension(2), intent(in) :: range
+    integer :: i
+    distributed_rhs = instance .ge. 1 .and. instance .le. 2
+    if (distributed_rhs) then
+      do i = range(1) + 1, range(2)
+        vector(i - range(1)) = 1d0 / dble(i + instance)
+      end do
+    end if
+  end function distributed_rhs
+
+  function distributed_pp_action_matrix(this) result(matrix)
+    class(distributed_matrix_problem), intent(in) :: this
+    double precision, dimension(:, :), allocatable :: matrix
+    integer :: i, j, ic, jc
+    allocate(matrix(this%p_space%size, this%p_space%size))
+    do i = 1, this%p_space%size
+      do j = 1, this%p_space%size
+        matrix(i, j) = 0d0
+        do ic = this%p_space%offsets(i - 1) + 1, this%p_space%offsets(i)
+          do jc = this%p_space%offsets(j - 1) + 1, this%p_space%offsets(j)
+            matrix(i, j) = matrix(i, j) + matrix_element(this%p_space%indices(ic), this%p_space%indices(jc)) &
+                * this%p_space%coefficients(ic) * this%p_space%coefficients(jc)
+          end do
+        end do
+      end do
+    end do
+  end function distributed_pp_action_matrix
+
+  subroutine distributed_p_action(this, p_coefficients, actions, range)
+    class(distributed_matrix_problem), intent(in) :: this
+    double precision, dimension(:, :), intent(in) :: p_coefficients
+    double precision, dimension(:, :), intent(inout) :: actions
+    integer, dimension(2), intent(in) :: range
+    integer :: i, j, k, kc
+    do i = 1, size(actions, 2)
+      do k = 1, this%p_space%size
+        do kc = this%p_space%offsets(k - 1) + 1, this%p_space%offsets(k)
+          do j = range(1) + 1, range(2)
+            actions(j - range(1), i) = actions(j - range(1), i) + matrix_element(j, this%p_space%indices(kc)) &
+                * this%p_space%coefficients(kc) * p_coefficients(k, i)
+          end do
+        end do
+      end do
+    end do
+  end subroutine distributed_p_action
+
+  function distributed_forced_residual(this, parameters, residuals, range) result(value)
+    class(distributed_forced_problem), intent(in) :: this
+    double precision, intent(in), dimension(:, :) :: parameters
+    double precision, intent(inout), dimension(:, :) :: residuals
+    integer, dimension(2), intent(in) :: range
+    double precision :: value
+    double precision :: full(n, 1)
+    integer :: i, j
+    call Iterative_Solver_Gather(parameters, full)
+    do i = range(1) + 1, range(2)
+      residuals(i - range(1), 1) = sum([(matrix_element(i, j) * full(j, 1), j = 1, n)]) - 1
+    end do
+    value = 0
+    do i = 1, n
+      value = value + 0.5d0 * full(i, 1) * sum([(matrix_element(i, j) * full(j, 1), j = 1, n)]) - full(i, 1)
+    end do
+  end function distributed_forced_residual
+
+  logical function distributed_forced_diagonals(this, d)
+    class(distributed_forced_problem), intent(in) :: this
+    double precision, intent(inout), dimension(:) :: d
+    integer :: i
+    d(:this%local_range(2) - this%local_range(1)) = &
+        [(matrix_element(i, i), i = this%local_range(1) + 1, this%local_range(2))]
+    distributed_forced_diagonals = .true.
+  end function distributed_forced_diagonals
 
   !> Largest relative eigenpair residual |m c - e c| / |c| over the columns of c
   double precision function eigen_residual(c, e)
@@ -383,3 +503,250 @@ function test_problem_callbacksF() bind(C)
   end if
   call Iterative_Solver_Finalize
 end function test_problem_callbacksF
+
+!> An eigensystem solved with distributed buffers, with the default distribution, gives the eigenvalues of the same
+!> problem solved with full buffers, and eigenvectors that satisfy the eigenproblem. Also with a P space.
+function test_distributed_eigensystemF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems
+  implicit none
+  integer(c_int) :: test_distributed_eigensystemF
+  integer, parameter :: nroot = 2
+  double precision :: reference(nroot), full(n, nroot)
+  double precision, allocatable :: c(:, :), g(:, :)
+  type(matrix_problem) :: full_problem
+  type(distributed_matrix_problem) :: problem
+  integer :: nlocal(2), max_p, ip
+  double precision :: c_full(n, nroot), g_full(n, nroot)
+  test_distributed_eigensystemF = 1
+  call Solve_Linear_Eigensystem(c_full, g_full, full_problem, nroot, thresh = 1d-10, hermitian = .true.)
+  reference = Iterative_Solver_Eigenvalues()
+  call Iterative_Solver_Finalize
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(c(nlocal(2) - nlocal(1), nroot), g(nlocal(2) - nlocal(1), nroot))
+  problem%distributed = .true.
+  do ip = 1, 2
+    max_p = 0
+    if (ip .eq. 2) max_p = 6
+    c = 0
+    g = 0
+    if (max_p .gt. 0) then
+      call Solve_Linear_Eigensystem(c, g, problem, nroot, thresh = 1d-10, hermitian = .true., max_p = max_p, &
+          nq = n, distributed_buffers = .true.)
+    else
+      call Solve_Linear_Eigensystem(c, g, problem, nroot, thresh = 1d-10, hermitian = .true., &
+          nq = n, distributed_buffers = .true.)
+    end if
+    call Iterative_Solver_Gather(c, full)
+    if (.not. Iterative_Solver_Converged() .or. maxval(abs(Iterative_Solver_Eigenvalues() - reference)) .gt. 1d-8 &
+        .or. eigen_residual(full, Iterative_Solver_Eigenvalues()) .gt. 1d-8) then
+      write (6, *) 'test_distributed_eigensystemF: max_p=', max_p, ' converged ', Iterative_Solver_Converged(), &
+          ' eigenvalues ', Iterative_Solver_Eigenvalues(), ' reference ', reference, ' residual ', &
+          eigen_residual(full, Iterative_Solver_Eigenvalues())
+      test_distributed_eigensystemF = 0
+    end if
+    call Iterative_Solver_Finalize
+  end do
+end function test_distributed_eigensystemF
+
+!> A distribution given to the problem in advance, here an uneven one, is the one that the solver uses; the solver
+!> leaves it in place, and it gives the problem the local range if the user did not set one
+function test_distributed_given_distributionF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems
+  implicit none
+  integer(c_int) :: test_distributed_given_distributionF
+  integer, parameter :: nroot = 2
+  double precision :: full(n, nroot)
+  double precision, allocatable :: c(:, :), g(:, :)
+  type(distributed_matrix_problem) :: problem, unset_problem
+  integer, allocatable :: borders(:)
+  integer :: np, rank, r, nlocal(2)
+  test_distributed_given_distributionF = 1
+  np = int(mpi_size_global())
+  rank = int(mpi_rank_global())
+  allocate(borders(np + 1))
+  do r = 0, np
+    borders(r + 1) = (n * r * r) / (np * np)
+  end do
+  call problem%set_distribution(borders, distributed = .true.)
+  if (any(problem%local_range .ne. [borders(rank + 1), borders(rank + 2)]) .or. .not. problem%distributed) then
+    write (6, *) 'test_distributed_given_distributionF: local range ', problem%local_range, ' expected ', &
+        borders(rank + 1), borders(rank + 2)
+    test_distributed_given_distributionF = 0
+  end if
+  allocate(c(problem%local_range(2) - problem%local_range(1), nroot), &
+      g(problem%local_range(2) - problem%local_range(1), nroot))
+  call Solve_Linear_Eigensystem(c, g, problem, nroot, thresh = 1d-10, hermitian = .true., nq = n, &
+      distributed_buffers = .true.)
+  call Iterative_Solver_Gather(c, full)
+  if (.not. Iterative_Solver_Converged() .or. eigen_residual(full, Iterative_Solver_Eigenvalues()) .gt. 1d-8) then
+    write (6, *) 'test_distributed_given_distributionF: not converged or wrong eigenvectors'
+    test_distributed_given_distributionF = 0
+  end if
+  call Iterative_Solver_Finalize
+  if (any(problem%local_range .ne. [borders(rank + 1), borders(rank + 2)])) test_distributed_given_distributionF = 0
+  ! with nothing given in advance, the problem is not left holding the solver's distribution
+  unset_problem%distributed = .true.
+  deallocate(c, g)
+  nlocal = Iterative_Solver_Default_Range(n, mpicomm_global())
+  allocate(c(nlocal(2) - nlocal(1), nroot), g(nlocal(2) - nlocal(1), nroot))
+  call Solve_Linear_Eigensystem(c, g, unset_problem, nroot, thresh = 1d-10, hermitian = .true., nq = n, &
+      distributed_buffers = .true.)
+  call Iterative_Solver_Finalize
+  if (any(unset_problem%local_range .ne. [-1, -1])) test_distributed_given_distributionF = 0
+end function test_distributed_given_distributionF
+
+!> Linear equations with distributed buffers: the right-hand sides come from Problem%RHS, or are passed distributed
+!> to the Initialize function
+function test_distributed_equationsF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems
+  implicit none
+  integer(c_int) :: test_distributed_equationsF
+  integer, parameter :: nroot = 2
+  double precision :: full(n, nroot), r(n)
+  double precision, allocatable :: c(:, :), g(:, :), rhs(:, :)
+  type(distributed_matrix_problem) :: problem
+  integer :: nlocal(2), i, j, k, mode
+  test_distributed_equationsF = 1
+  problem%distributed = .true.
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(c(nlocal(2) - nlocal(1), nroot), g(nlocal(2) - nlocal(1), nroot), rhs(nlocal(2) - nlocal(1), nroot))
+  do k = 1, nroot
+    do i = nlocal(1) + 1, nlocal(2)
+      rhs(i - nlocal(1), k) = 1d0 / dble(i + k)
+    end do
+  end do
+  do mode = 1, 2
+    c = 0
+    g = 0
+    if (mode .eq. 1) then
+      call Solve_Linear_Equations(c, g, problem, thresh = 1d-10, hermitian = .true., nq = n, distributed_buffers = .true.)
+    else
+      call Iterative_Solver_Linear_Equations_Initialize(n, nroot, rhs, thresh = 1d-10, hermitian = .true., &
+          distributed_buffers = .true.)
+      call Iterative_Solver_Solve(c, g, problem, .true.)
+      call Iterative_Solver_Solution([(i, i = 1, nroot)], c, g, .true.)
+    end if
+    call Iterative_Solver_Gather(c, full)
+    do k = 1, nroot
+      do i = 1, n
+        r(i) = sum([(matrix_element(i, j) * full(j, k), j = 1, n)]) - 1d0 / dble(i + k)
+      end do
+      if (norm2(r) .gt. 1d-8) then
+        write (6, *) 'test_distributed_equationsF: mode ', mode, ' root ', k, ' residual ', norm2(r)
+        test_distributed_equationsF = 0
+      end if
+    end do
+    if (.not. Iterative_Solver_Converged()) test_distributed_equationsF = 0
+    call Iterative_Solver_Finalize
+  end do
+end function test_distributed_equationsF
+
+!> Optimization and non-linear equations with distributed buffers
+function test_distributed_nonlinearF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems
+  implicit none
+  integer(c_int) :: test_distributed_nonlinearF
+  double precision, allocatable :: c(:, :), g(:, :)
+  double precision :: full(n, 1)
+  type(distributed_forced_problem) :: problem
+  type(forced_problem) :: full_problem
+  double precision :: reference_value, c_full(n), g_full(n)
+  integer :: nlocal(2), mode
+  test_distributed_nonlinearF = 1
+  problem%distributed = .true.
+  call Solve_Optimization(c_full, g_full, full_problem, thresh = 1d-8)
+  reference_value = Iterative_Solver_Value()
+  call Iterative_Solver_Finalize
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(c(nlocal(2) - nlocal(1), 1), g(nlocal(2) - nlocal(1), 1))
+  do mode = 1, 2
+    c = 0
+    g = 0
+    if (mode .eq. 1) then
+      call Solve_Optimization(c(:, 1), g(:, 1), problem, thresh = 1d-8, nq = n, distributed_buffers = .true.)
+    else
+      call Solve_Nonlinear_Equations(c(:, 1), g(:, 1), problem, thresh = 1d-8, nq = n, distributed_buffers = .true.)
+    end if
+    call Iterative_Solver_Gather(c, full)
+    if (.not. Iterative_Solver_Converged() .or. forced_error(full(:, 1)) .gt. 1d-6 &
+        .or. (mode .eq. 1 .and. abs(Iterative_Solver_Value() - reference_value) .gt. 1d-8)) then
+      write (6, *) 'test_distributed_nonlinearF: mode ', mode, ' converged ', Iterative_Solver_Converged(), &
+          ' stationarity error ', forced_error(full(:, 1))
+      test_distributed_nonlinearF = 0
+    end if
+    call Iterative_Solver_Finalize
+  end do
+end function test_distributed_nonlinearF
+
+!> Default_Range matches the range that the solver then uses
+function test_default_rangeF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n
+  implicit none
+  integer(c_int) :: test_default_rangeF
+  integer :: expected(2), range(2)
+  test_default_rangeF = 1
+  expected = Iterative_Solver_Default_Range(n)
+  range = -1
+  call Iterative_Solver_Linear_Eigensystem_Initialize(n, 1, range = range)
+  call Iterative_Solver_Finalize
+  if (any(range .ne. expected)) test_default_rangeF = 0
+  range = -1
+  call Iterative_Solver_Linear_Eigensystem_Initialize(n, 1, range = range, distributed_buffers = .true.)
+  call Iterative_Solver_Finalize
+  if (any(range .ne. expected)) test_default_rangeF = 0
+end function test_default_rangeF
+
+!> Each of these is a misuse that has to stop with a message; they are run in a process of their own
+function test_buffer_too_small_fullF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, matrix_problem
+  implicit none
+  integer(c_int) :: test_buffer_too_small_fullF
+  double precision :: c(n - 1, 2), g(n - 1, 2)
+  type(matrix_problem) :: problem
+  test_buffer_too_small_fullF = 1
+  call Solve_Linear_Eigensystem(c, g, problem, 2, nq = n)
+end function test_buffer_too_small_fullF
+
+function test_buffer_too_small_distributedF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, distributed_matrix_problem
+  implicit none
+  integer(c_int) :: test_buffer_too_small_distributedF
+  double precision, allocatable :: c(:, :), g(:, :)
+  type(distributed_matrix_problem) :: problem
+  integer :: nlocal(2)
+  test_buffer_too_small_distributedF = 1
+  problem%distributed = .true.
+  nlocal = Iterative_Solver_Default_Range(n)
+  ! one element short on every process
+  allocate(c(nlocal(2) - nlocal(1) - 1, 2), g(nlocal(2) - nlocal(1) - 1, 2))
+  call Solve_Linear_Eigensystem(c, g, problem, 2, nq = n, distributed_buffers = .true.)
+end function test_buffer_too_small_distributedF
+
+function test_problem_distribution_mismatchF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, matrix_problem
+  implicit none
+  integer(c_int) :: test_problem_distribution_mismatchF
+  double precision, allocatable :: c(:, :), g(:, :)
+  type(matrix_problem) :: problem ! does not declare distributed buffers
+  integer :: nlocal(2)
+  test_problem_distribution_mismatchF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(c(nlocal(2) - nlocal(1), 2), g(nlocal(2) - nlocal(1), 2))
+  call Solve_Linear_Eigensystem(c, g, problem, 2, nq = n, distributed_buffers = .true.)
+end function test_problem_distribution_mismatchF

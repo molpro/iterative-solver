@@ -1,5 +1,6 @@
 module Iterative_Solver_Problem
   use Iterative_Solver_Pspace, only : PSpace
+  use iso_c_binding, only : c_int64_t
   implicit none
   private
 
@@ -8,7 +9,16 @@ module Iterative_Solver_Problem
   type, abstract, public :: Problem
 !  type, public :: Problem
     type(PSpace) :: p_space
+    !> Whether the parameter and action arrays that the solver passes to the methods of this class hold only the local
+    !> range of each vector, instead of the full vectors. Must agree with the solver (see
+    !> Iterative_Solver_Linear_Eigensystem_Initialize, argument distributed_buffers); the solver stops otherwise.
+    !> Set it directly, or with set_distribution().
+    logical :: distributed = .false.
+    !> The part of each vector owned by this process, as 0-based [begin, end), or [-1, -1] if not yet known. Set by
+    !> set_distribution(), which the solver calls for you.
+    integer, dimension(2) :: local_range = [-1, -1]
   contains
+    procedure, pass :: set_distribution
     procedure, pass :: diagonals
     procedure, pass :: precondition
     procedure, pass :: residual
@@ -20,6 +30,45 @@ module Iterative_Solver_Problem
     procedure, pass :: test_parameters
   end type Problem
 contains
+
+  !> @brief Tell the problem how the vectors are distributed over the processes, so that it can find the part of each
+  !> vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range.
+  !> It can be called by the user in advance, to declare the distribution that the solver is then required to use, and
+  !> it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution
+  !> that it is using. The solver stops if these differ.
+  !> @param borders The full distribution: process r of the communicator owns the 0-based range
+  !> [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0.
+  !> @param comm The MPI communicator over which the vectors are distributed. The default is the global communicator.
+  !> @param distributed If present, sets the component distributed.
+  subroutine set_distribution(this, borders, comm, distributed)
+    class(Problem), intent(inout) :: this
+    integer, dimension(:), intent(in) :: borders
+    integer(c_int64_t), intent(in), optional :: comm
+    logical, intent(in), optional :: distributed
+    interface
+      function IterativeSolver_mpicomm_global() bind(c, name = 'IterativeSolver_mpicomm_global')
+        import :: c_int64_t
+        integer(c_int64_t) :: IterativeSolver_mpicomm_global
+      end function IterativeSolver_mpicomm_global
+      function IterativeSolver_mpi_rank(fcomm) bind(c, name = 'IterativeSolver_mpi_rank')
+        import :: c_int64_t
+        integer(c_int64_t), value :: fcomm
+        integer(c_int64_t) :: IterativeSolver_mpi_rank
+      end function IterativeSolver_mpi_rank
+    end interface
+    integer(c_int64_t) :: rank
+    if (present(comm)) then
+      rank = IterativeSolver_mpi_rank(comm)
+    else
+      rank = IterativeSolver_mpi_rank(IterativeSolver_mpicomm_global())
+    end if
+    if (size(borders).lt.2) error stop 'Problem%set_distribution: borders must have one more element than there are processes'
+    if (borders(1).ne.0) error stop 'Problem%set_distribution: the first border must be 0'
+    if (any(borders(2:) .lt. borders(:size(borders) - 1))) error stop 'Problem%set_distribution: borders must not decrease'
+    if (rank.ge.size(borders) - 1) error stop 'Problem%set_distribution: more borders are needed than processes'
+    this%local_range = [borders(rank + 1), borders(rank + 2)]
+    if (present(distributed)) this%distributed = distributed
+  end subroutine set_distribution
 
   !> @brief Optionally provide the diagonal elements of the underlying kernel. If
   !> implemented and returning true, the provided diagonals will be used by
@@ -46,6 +95,8 @@ contains
   !> @param diagonals The diagonal elements of the underlying kernel. If passed, they will be used,
   !> otherwise the default preconditioner does nothing.
   !> @param range The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver.
+  !> If the problem is distributed, action and diagonals hold only this range, and the element at global index
+  !> range(1)+i is the i-th element.
   subroutine precondition(this, action, shift, diagonals, range)
     class(Problem), intent(in) :: this
     double precision, intent(inout), dimension(:, :) :: action
@@ -53,15 +104,21 @@ contains
     double precision, intent(in), dimension(:), optional :: diagonals
     integer, dimension(2), intent(in) :: range
     double precision, parameter :: small = 1e-14
-    integer :: i, j
+    integer :: i, j, first, last
+    first = range(1) + 1
+    last = range(2)
+    if (this%distributed) then
+      first = 1
+      last = range(2) - range(1)
+    end if
     if (present(diagonals)) then
       do i = lbound(action, 2), ubound(action, 2)
         if (present(shift)) then
-          do j = range(1) + 1, range(2)
+          do j = first, last
             action(j, i) = action(j, i) / (diagonals(j) - shift(i) + small)
           end do
         else
-          do j = range(1) + 1, range(2)
+          do j = first, last
             action(j, i) = action(j, i) / (diagonals(j) + small)
           end do
         end if
