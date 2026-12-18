@@ -6,6 +6,7 @@ if (FORTRAN
             LinearEigensystemDistributedExampleF.F90
             LinearEquationsExampleF.F90
             LinearEquationsDistributedExampleF.F90
+            LinearEquationsQBufferExampleF.F90
             LinearEquationsExampleF-matrix.F90
             NonLinearExampleF.F90
     )

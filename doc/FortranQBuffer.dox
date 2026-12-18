@@ -53,6 +53,11 @@ have been.
 The Q vectors that the solvers create in the Solve routines are the only ones that go into the buffer. The one that
 IterativeSolverSetDiagonals() keeps, for a client that preconditions for itself, is in a file.
 
+@section TopicFortranQBufferExample Example
+
+@c LinearEquationsQBufferExampleF.F90 solves linear equations with PCG and a buffer of exactly three slots for each
+equation, and checks the use of the slots.
+
 @section TopicFortranQBufferC C interface
 
 IterativeSolverSetQBuffer() does the same for the C interface, after the @c Initialize function; the slots are in the
