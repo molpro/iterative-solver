@@ -28,18 +28,6 @@ struct Operand {
   bool write; //!< whether the operation writes the operand
 };
 
-//! The section [lo, hi) of the array held by this process
-std::pair<index_type, index_type> local_range(const DistrArray& a) {
-  int rank = 0;
-  if (a.communicator() == molpro::mpi::comm_global())
-    rank = molpro::mpi::rank_global();
-#ifdef HAVE_MPI_H
-  else
-    MPI_Comm_rank(a.communicator(), &rank);
-#endif
-  return a.distribution().range(rank);
-}
-
 /*!
  * @brief Applies f(start, n, p) to the local sections of the operands, where p[k] addresses elements [start, start+n)
  * of operand k.
@@ -54,7 +42,7 @@ void for_each_local_chunk(std::initializer_list<Operand> operands,
                           const std::function<void(index_type start, size_t n, value_type* const* p)>& f) {
   const std::vector<Operand> ops(operands);
   const auto& distributed = *std::find_if(ops.begin(), ops.end(), [](const auto& op) { return op.array; })->array;
-  const auto [lo, hi] = local_range(distributed);
+  const auto [lo, hi] = distributed.local_range();
   // the local buffers of the operands in memory (DistrArray::LocalBuffer itself is not accessible here)
   std::vector<decltype(std::declval<DistrArray&>().local_buffer())> buffers;
   std::vector<decltype(std::declval<const DistrArray&>().local_buffer())> const_buffers;
@@ -67,7 +55,7 @@ void for_each_local_chunk(std::initializer_list<Operand> operands,
       continue;
     }
     const auto& a = *ops[k].array;
-    if (local_range(a) != std::make_pair(lo, hi))
+    if (a.local_range() != std::make_pair(lo, hi))
       distributed.error("DistrArray: operands are distributed differently");
     if (a.disk_page_size() > 0) {
       on_disk[k] = true;
@@ -166,6 +154,17 @@ std::map<size_t, value_type> select_max_dot(size_t n, const Operand& x, const Op
   return util::select_max_dot_broadcast(n, shifted_local_selection, communicator);
 }
 } // namespace
+
+std::pair<DistrArray::index_type, DistrArray::index_type> DistrArray::local_range() const {
+  int rank = 0;
+  if (communicator() == molpro::mpi::comm_global())
+    rank = molpro::mpi::rank_global();
+#ifdef HAVE_MPI_H
+  else
+    MPI_Comm_rank(communicator(), &rank);
+#endif
+  return distribution().range(rank);
+}
 
 DistrArray::DistrArray(size_t dimension, MPI_Comm commun) : m_dimension(dimension), m_communicator(commun) {}
 
@@ -426,7 +425,7 @@ template <class Compare>
 std::list<std::pair<DistrArray::index_type, DistrArray::value_type>> extrema(const DistrArray& x, int n) {
   if (x.size() == 0)
     return {};
-  const auto [lo, hi] = local_range(x);
+  const auto [lo, hi] = x.local_range();
   const size_t length = hi - lo;
   auto nmin = length > size_t(n) ? size_t(n) : length;
   auto loc_extrema = std::list<std::pair<DistrArray::index_type, double>>();
@@ -550,7 +549,7 @@ void DistrArray::copy_patch(const DistrArray& y, DistrArray::index_type start, D
   if (start > end)
     return;
   // offsets s to e within the local section, as calculated before the operation was paged
-  const auto [lo, hi] = local_range(*this);
+  const auto [lo, hi] = local_range();
   const size_t length = hi - lo;
   const size_t s = start <= lo ? 0 : start - lo;
   const size_t e = end - start + 1 >= length ? length : end - start + 1;

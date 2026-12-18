@@ -35,8 +35,8 @@ if (LINEARALGEBRA_ARRAY_HDF5)
 endif ()
 
 LibraryManager_Append(${PROJECT_NAME}
-        SOURCES DistrArray.cpp DistrArrayDisk.cpp DistrArrayFile.cpp DistrArraySpan.cpp util.cpp
-        PUBLIC_HEADER DistrArray.h DistrArrayDisk.h DistrArrayFile.h DistrArraySpan.h util.h ghc/filesystem.h
+        SOURCES DistrArray.cpp DistrArrayDisk.cpp DistrArrayFile.cpp DistrArraySpan.cpp DistrArraySlot.cpp DistrArrayTemp.cpp util.cpp
+        PUBLIC_HEADER DistrArray.h DistrArrayDisk.h DistrArrayFile.h DistrArraySpan.h DistrArraySlot.h DistrArrayTemp.h util.h ghc/filesystem.h
         )
 find_package(Threads REQUIRED)
 target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)

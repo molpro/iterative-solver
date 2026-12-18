@@ -1,0 +1,68 @@
+namespace molpro{
+namespace linalg{
+/*!
+@page TopicFortranQBuffer Keeping the Q vectors in memory in the Fortran interface
+
+Besides the solution and action buffers that the caller passes, each solver keeps vectors of its own, the Q vectors,
+which are the parameters and actions of its subspace. By default they are held in temporary files, so that memory use
+does not grow with the size of the subspace. In the Fortran interface they can be held instead in a buffer that the
+caller allocates, which is faster and keeps the solver off the disk, and is the natural choice for linear equations
+solved with the preconditioned conjugate-gradient algorithm, which needs only a few such vectors in all.
+
+@section TopicFortranQBufferUse Using it
+
+Pass the optional argument @c q_buffer to Solve_Linear_Eigensystem(), Solve_Linear_Equations(),
+Solve_Nonlinear_Equations() or Solve_Optimization(), or to the @c Initialize function of the stepwise interface:
+@code{.f90}
+double precision, allocatable :: c(:, :), g(:, :), q(:, :)
+integer :: range(2)
+range = Iterative_Solver_Default_Range(n)
+allocate(c(n, nroot), g(n, nroot), q(range(2) - range(1), 3 * nroot))
+call Solve_Linear_Equations(c, g, problem, hermitian = .true., algorithm = 'PCG', q_buffer = q)
+@endcode
+The buffer is a rank-two array, @c (local_size, nslots), where @c local_size is the size of this process's range of a
+vector (see @ref TopicFortranDistributed), and so is the whole dimension if only one process holds the vectors. It is
+the range, not the whole dimension, whether or not the solution and action buffers are distributed, since a Q vector is
+only ever combined with the parts of other vectors that this process holds. Every slot is one vector. The buffer
+- must be contiguous, and its first dimension must be @c local_size, which is checked;
+- has to stay allocated until Iterative_Solver_Finalize(), since the solver keeps the vectors in it, also after the
+  @c Solve routine has returned.
+
+@section TopicFortranQBufferSlots How many slots
+
+The slots in use at any time depend on the algorithm and the number of roots. They are
+| Algorithm                              | Slots                                                          |
+|----------------------------------------|----------------------------------------------------------------|
+| Linear eigensystem, Davidson           | 2 for each vector of the Q space, and 6 for each root          |
+| Linear equations, Davidson             | 2 for each vector of the Q space, and 7 for each equation      |
+| Linear equations, PCG                  | 3 for each equation                                            |
+| Optimization (BFGS), DIIS              | 2 for each vector of the Q space                               |
+
+The size of the Q space is limited by the option @c max_size_qspace. If @c q_buffer is given, the solver reduces that
+limit to what remains of the slots after the other needs have been met, so that the more slots there are, the more
+vectors are kept and the faster the iterations converge, and with the fewest slots the algorithm still works, if slowly.
+PCG has no Q space, so for it there is nothing to adjust, and the solver stops with an error if there are fewer than three
+slots for each equation, as it does for the other algorithms if there are too few for their needs and one vector of the
+Q space. The check is made when the solver is first given vectors, because the number of equations is not known until
+then. The algorithms that are not in the table, e.g. RSPT, keep a number of vectors that grows with the iterations,
+and they stop with an error when the slots run out.
+
+Iterative_Solver_Q_Slots_Used() reports the largest number of slots in use so far, which shows how large the buffer need
+have been.
+
+The Q vectors that the solvers create in the Solve routines are the only ones that go into the buffer. The one that
+IterativeSolverSetDiagonals() keeps, for a client that preconditions for itself, is in a file.
+
+@section TopicFortranQBufferExample Example
+
+@c LinearEquationsQBufferExampleF.F90 solves linear equations with PCG and a buffer of exactly three slots for each
+equation, and checks the use of the slots.
+
+@section TopicFortranQBufferC C interface
+
+IterativeSolverSetQBuffer() does the same for the C interface, after the @c Initialize function; the slots are in the
+same layout as above. @ref ArrayHandlersTempMemory describes the C++ classes.
+
+*/
+}
+}

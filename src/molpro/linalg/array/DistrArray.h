@@ -193,6 +193,8 @@ public:
   [[nodiscard]] virtual std::unique_ptr<const LocalBuffer> local_buffer() const = 0;
   //! Access distribution of the array among processes
   [[nodiscard]] virtual const Distribution &distribution() const = 0;
+  //! The section [begin, end) of the array held by this process
+  [[nodiscard]] std::pair<index_type, index_type> local_range() const;
   //! For an array held on disk, which has no local buffer, the number of elements that elementwise operations read
   //! and write at a time; 0 for an array held in memory
   [[nodiscard]] virtual size_t disk_page_size() const { return 0; }

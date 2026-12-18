@@ -706,6 +706,157 @@ function test_default_rangeF() bind(C)
   if (any(range .ne. expected)) test_default_rangeF = 0
 end function test_default_rangeF
 
+!> The Q vectors of every algorithm can be kept in a buffer of the caller, with full and with distributed buffers, and
+!> the solutions are those obtained with the Q vectors in files. The buffer is exactly as large as the algorithm
+!> needs at the least, and a little larger.
+function test_q_bufferF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems
+  implicit none
+  integer(c_int) :: test_q_bufferF
+  integer, parameter :: nroot = 2
+  double precision :: reference(nroot), full(n, nroot), c_full(n, nroot), g_full(n, nroot), r(n), reference_value
+  double precision :: cf(n), gf(n)
+  double precision, allocatable :: c(:, :), g(:, :), q(:, :)
+  type(matrix_problem) :: problem
+  type(counting_problem) :: equations
+  type(distributed_matrix_problem) :: distributed_problem
+  type(forced_problem) :: forced
+  integer :: nlocal(2), nslots, extra, mode, algorithm, i, j, k
+  character(len = 8) :: algorithms(2) = [character(len = 8) :: 'Davidson', 'PCG']
+  test_q_bufferF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  call Solve_Linear_Eigensystem(c_full, g_full, problem, nroot, thresh = 1d-10, hermitian = .true.)
+  reference = Iterative_Solver_Eigenvalues()
+  call Iterative_Solver_Finalize
+  call Solve_Optimization(cf, gf, forced, thresh = 1d-9)
+  reference_value = Iterative_Solver_Value()
+  call Iterative_Solver_Finalize
+  allocate(c(nlocal(2) - nlocal(1), nroot), g(nlocal(2) - nlocal(1), nroot))
+  distributed_problem%distributed = .true.
+  do extra = 0, 7, 7
+    ! eigensystem: six slots for each root are needed, besides two for each vector of the Q space
+    nslots = 6 * nroot + extra
+    allocate(q(nlocal(2) - nlocal(1), nslots))
+    do mode = 1, 2
+      if (mode .eq. 1) then
+        call Solve_Linear_Eigensystem(c_full, g_full, problem, nroot, thresh = 1d-10, hermitian = .true., q_buffer = q)
+        full = c_full
+      else
+        call Solve_Linear_Eigensystem(c, g, distributed_problem, nroot, thresh = 1d-10, hermitian = .true., &
+            nq = n, distributed_buffers = .true., q_buffer = q)
+        call Iterative_Solver_Gather(c, full)
+      end if
+      if (.not. Iterative_Solver_Converged() .or. maxval(abs(Iterative_Solver_Eigenvalues() - reference)) .gt. 1d-8 &
+          .or. eigen_residual(full, Iterative_Solver_Eigenvalues()) .gt. 1d-8 &
+          .or. Iterative_Solver_Q_Slots_Used() .gt. nslots .or. Iterative_Solver_Q_Slots_Used() .lt. 1) then
+        write (6, *) 'test_q_bufferF: eigensystem, mode ', mode, ' slots ', nslots, ' used ', &
+            Iterative_Solver_Q_Slots_Used(), ' converged ', Iterative_Solver_Converged()
+        test_q_bufferF = 0
+      end if
+      call Iterative_Solver_Finalize
+    end do
+    deallocate(q)
+    ! linear equations: Davidson needs seven slots for each right-hand side, and PCG three
+    do algorithm = 1, 2
+      if (algorithm .eq. 1) then
+        nslots = 7 * nroot + extra
+      else
+        nslots = 3 * nroot + extra
+      end if
+      allocate(q(nlocal(2) - nlocal(1), nslots))
+      do mode = 1, 2
+        if (mode .eq. 1) then
+          call Solve_Linear_Equations(c_full, g_full, equations, thresh = 1d-10, hermitian = .true., &
+              algorithm = trim(algorithms(algorithm)), q_buffer = q)
+          full = c_full
+        else
+          call Solve_Linear_Equations(c, g, distributed_problem, thresh = 1d-10, hermitian = .true., &
+              algorithm = trim(algorithms(algorithm)), nq = n, distributed_buffers = .true., q_buffer = q)
+          call Iterative_Solver_Gather(c, full)
+        end if
+        do k = 1, nroot
+          do i = 1, n
+            r(i) = sum([(matrix_element(i, j) * full(j, k), j = 1, n)]) - 1d0 / dble(i + k)
+          end do
+          if (norm2(r) .gt. 1d-8) then
+            write (6, *) 'test_q_bufferF: ', trim(algorithms(algorithm)), ' mode ', mode, ' root ', k, ' residual ', norm2(r)
+            test_q_bufferF = 0
+          end if
+        end do
+        if (.not. Iterative_Solver_Converged() .or. Iterative_Solver_Q_Slots_Used() .gt. nslots &
+            .or. (algorithm .eq. 2 .and. Iterative_Solver_Q_Slots_Used() .ne. 3 * nroot)) then
+          write (6, *) 'test_q_bufferF: ', trim(algorithms(algorithm)), ' mode ', mode, ' slots ', nslots, ' used ', &
+              Iterative_Solver_Q_Slots_Used(), ' converged ', Iterative_Solver_Converged()
+          test_q_bufferF = 0
+        end if
+        call Iterative_Solver_Finalize
+      end do
+      deallocate(q)
+    end do
+  end do
+  ! optimization and non-linear equations: two slots for each vector of the Q space, of which there must be one
+  do nslots = 2, 8, 6
+    allocate(q(nlocal(2) - nlocal(1), nslots))
+    call Solve_Optimization(cf, gf, forced, thresh = 1d-9, q_buffer = q)
+    if (.not. Iterative_Solver_Converged() .or. abs(Iterative_Solver_Value() - reference_value) .gt. 1d-8 &
+        .or. Iterative_Solver_Q_Slots_Used() .gt. nslots) then
+      write (6, *) 'test_q_bufferF: optimization, slots ', nslots, ' used ', Iterative_Solver_Q_Slots_Used(), &
+          ' converged ', Iterative_Solver_Converged()
+      test_q_bufferF = 0
+    end if
+    call Iterative_Solver_Finalize
+    call Solve_Nonlinear_Equations(cf, gf, forced, thresh = 1d-9, q_buffer = q)
+    if (.not. Iterative_Solver_Converged() .or. forced_error(cf) .gt. 1d-6 .or. Iterative_Solver_Q_Slots_Used() .gt. nslots) then
+      write (6, *) 'test_q_bufferF: non-linear equations, slots ', nslots, ' used ', Iterative_Solver_Q_Slots_Used(), &
+          ' converged ', Iterative_Solver_Converged()
+      test_q_bufferF = 0
+    end if
+    call Iterative_Solver_Finalize
+    deallocate(q)
+  end do
+end function test_q_bufferF
+
+!> A distribution that gives the processes different amounts of each vector, with the Q vectors in a buffer, which has to
+!> be dimensioned for the local range
+function test_q_buffer_given_distributionF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems
+  implicit none
+  integer(c_int) :: test_q_buffer_given_distributionF
+  integer, parameter :: nroot = 2
+  double precision :: reference(nroot), full(n, nroot), c_full(n, nroot), g_full(n, nroot)
+  double precision, allocatable :: c(:, :), g(:, :), q(:, :)
+  type(matrix_problem) :: full_problem
+  type(distributed_matrix_problem) :: problem
+  integer, allocatable :: borders(:)
+  integer :: np, r
+  test_q_buffer_given_distributionF = 1
+  call Solve_Linear_Eigensystem(c_full, g_full, full_problem, nroot, thresh = 1d-10, hermitian = .true.)
+  reference = Iterative_Solver_Eigenvalues()
+  call Iterative_Solver_Finalize
+  np = int(mpi_size_global())
+  allocate(borders(np + 1))
+  do r = 0, np
+    borders(r + 1) = (n * r * r) / (np * np)
+  end do
+  call problem%set_distribution(borders, distributed = .true.)
+  allocate(c(problem%local_range(2) - problem%local_range(1), nroot), g(problem%local_range(2) - problem%local_range(1), nroot), &
+      q(problem%local_range(2) - problem%local_range(1), 6 * nroot + 4))
+  call Solve_Linear_Eigensystem(c, g, problem, nroot, thresh = 1d-10, hermitian = .true., nq = n, &
+      distributed_buffers = .true., q_buffer = q)
+  call Iterative_Solver_Gather(c, full)
+  if (.not. Iterative_Solver_Converged() .or. maxval(abs(Iterative_Solver_Eigenvalues() - reference)) .gt. 1d-8 &
+      .or. eigen_residual(full, Iterative_Solver_Eigenvalues()) .gt. 1d-8) then
+    write (6, *) 'test_q_buffer_given_distributionF: converged ', Iterative_Solver_Converged(), ' eigenvalues ', &
+        Iterative_Solver_Eigenvalues(), ' reference ', reference
+    test_q_buffer_given_distributionF = 0
+  end if
+  call Iterative_Solver_Finalize
+end function test_q_buffer_given_distributionF
+
 !> Each of these is a misuse that has to stop with a message; they are run in a process of their own
 function test_buffer_too_small_fullF() bind(C)
   use iso_c_binding
@@ -750,3 +901,73 @@ function test_problem_distribution_mismatchF() bind(C)
   allocate(c(nlocal(2) - nlocal(1), 2), g(nlocal(2) - nlocal(1), 2))
   call Solve_Linear_Eigensystem(c, g, problem, 2, nq = n, distributed_buffers = .true.)
 end function test_problem_distribution_mismatchF
+
+!> One slot too few for an eigensystem
+function test_q_buffer_too_few_slotsF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, matrix_problem
+  implicit none
+  integer(c_int) :: test_q_buffer_too_few_slotsF
+  integer, parameter :: nroot = 2
+  double precision :: c(n, nroot), g(n, nroot)
+  double precision, allocatable :: q(:, :)
+  type(matrix_problem) :: problem
+  integer :: nlocal(2)
+  test_q_buffer_too_few_slotsF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(q(nlocal(2) - nlocal(1), 6 * nroot - 1))
+  call Solve_Linear_Eigensystem(c, g, problem, nroot, hermitian = .true., q_buffer = q)
+end function test_q_buffer_too_few_slotsF
+
+!> One slot too few for PCG
+function test_q_buffer_too_few_slots_pcgF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, counting_problem
+  implicit none
+  integer(c_int) :: test_q_buffer_too_few_slots_pcgF
+  integer, parameter :: nroot = 2
+  double precision :: c(n, nroot), g(n, nroot)
+  double precision, allocatable :: q(:, :)
+  type(counting_problem) :: problem
+  integer :: nlocal(2)
+  test_q_buffer_too_few_slots_pcgF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(q(nlocal(2) - nlocal(1), 3 * nroot - 1))
+  call Solve_Linear_Equations(c, g, problem, hermitian = .true., algorithm = 'PCG', q_buffer = q)
+end function test_q_buffer_too_few_slots_pcgF
+
+!> A buffer whose first dimension is not the size of this process's range
+function test_q_buffer_wrong_shapeF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, matrix_problem
+  implicit none
+  integer(c_int) :: test_q_buffer_wrong_shapeF
+  double precision :: c(n, 2), g(n, 2)
+  double precision, allocatable :: q(:, :)
+  type(matrix_problem) :: problem
+  integer :: nlocal(2)
+  test_q_buffer_wrong_shapeF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(q(nlocal(2) - nlocal(1) + 1, 40))
+  call Solve_Linear_Eigensystem(c, g, problem, 2, hermitian = .true., q_buffer = q)
+end function test_q_buffer_wrong_shapeF
+
+!> An algorithm whose use of Q vectors is not bounded runs out of slots
+function test_q_buffer_exhaustedF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, matrix_problem
+  implicit none
+  integer(c_int) :: test_q_buffer_exhaustedF
+  double precision :: c(n, 1), g(n, 1)
+  double precision, allocatable :: q(:, :)
+  type(matrix_problem) :: problem
+  integer :: nlocal(2)
+  test_q_buffer_exhaustedF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(q(nlocal(2) - nlocal(1), 4))
+  call Solve_Linear_Eigensystem(c, g, problem, 1, thresh = 1d-14, hermitian = .true., algorithm = 'RSPT', q_buffer = q)
+end function test_q_buffer_exhaustedF

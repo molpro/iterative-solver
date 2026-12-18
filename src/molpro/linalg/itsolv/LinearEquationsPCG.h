@@ -20,11 +20,12 @@ namespace molpro::linalg::itsolv {
  * The matrix A must be Hermitian and positive definite, as must the preconditioner, which is that of the Problem,
  * i.e. by default division by the diagonal elements of A. Unlike LinearEquationsDavidson, which keeps all its vectors,
  * only the solution, residual and search direction of each equation are stored, so memory use does not grow with the
- * number of iterations. For a single equation and a zero initial guess, in exact arithmetic the iterates are those of
- * LinearEquationsDavidson without any limit on its subspace. With a non-zero guess, LinearEquationsDavidson also keeps
- * the guess in its subspace and scales it freely, which can save an iteration or two. Several equations are solved
- * independently of each other, in the same iterations, whereas LinearEquationsDavidson shares its subspace between
- * them, which can save more.
+ * number of iterations. The right-hand sides are kept only until the first call of add_vector(), which turns them into
+ * the initial residuals, so that at most three Q vectors per equation exist at any time. For a single equation and a
+ * zero initial guess, in exact arithmetic the iterates are those of LinearEquationsDavidson without any limit on its
+ * subspace. With a non-zero guess, LinearEquationsDavidson also keeps the guess in its subspace and scales it freely,
+ * which can save an iteration or two. Several equations are solved independently of each other, in the same iterations,
+ * whereas LinearEquationsDavidson shares its subspace between them, which can save more.
  *
  * The first parameters given to the solver are the initial guesses of the solutions; equations for which none are
  * given start from zero. The residual is scaled down by the norm of the right-hand side, as in LinearEquationsDavidson.
@@ -64,6 +65,7 @@ public:
   void add_equations(const R& rhs) override { add_equations(cwrap_arg(rhs)); }
   void add_equations(const std::vector<R>& rhs) override { add_equations(cwrap(rhs)); }
 
+  //! The right-hand sides, which are released by the first call of add_vector(), after which there are none
   CVecRef<Q> rhs() const override { return cwrap(m_rhs); }
 
   //! Only the Hermitian case is supported
@@ -235,6 +237,7 @@ private:
     }
     m_p.resize(nroots);
     m_rz.assign(nroots, 0);
+    m_rhs.clear(); // only the norms are needed from here on
     this->m_stats->q_creations += 2 * nroots;
     this->m_errors.assign(nroots, 0);
     for (size_t root = 0; root < nroots; ++root)
@@ -283,7 +286,7 @@ private:
       throw std::runtime_error("asking for more roots than there are solutions");
   }
 
-  std::vector<Q> m_rhs;                   //!< right-hand sides
+  std::vector<Q> m_rhs;                   //!< right-hand sides, until the first add_vector()
   std::vector<value_type_abs> m_rhs_norm; //!< their norms
   std::vector<Q> m_x;                     //!< current solutions
   std::vector<Q> m_g;                     //!< current residuals, A x - b, not scaled
