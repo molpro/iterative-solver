@@ -24,7 +24,8 @@ Linear eigensystem and linear equations (Davidson) use a novel P space and D spa
 The different kinds of spaces used by the solvers are described in @ref TopicSpaces.
 
 The Fortran interface can also work with vectors distributed over the MPI processes, so that no process holds a whole
-vector, see @ref TopicFortranDistributed.
+vector, see @ref TopicFortranDistributed, and to keep the vectors that the solver stores itself in memory, in a buffer that
+the caller provides, see @ref TopicFortranQBuffer.
 
 There is significant overlap between different solvers and all common functionalities are declared in IterativeSolver
 base class and implemented in IterativeSolverTemplate. This makes it easy to extend the library with new solvers.

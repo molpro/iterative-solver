@@ -42,7 +42,7 @@ if (MPI)
             )
     if (LINEARALGEBRA_ARRAY_MPI3)
         target_sources(test-${PROJECT_NAME}-parallel PRIVATE testDistrArrayMPI3.cpp testDistrArrayFile.cpp testBufferManager.cpp
-                        testDistrArraySpan.cpp parallel_util.cpp
+                        testDistrArraySpan.cpp testDistrArrayTemp.cpp parallel_util.cpp
                         testArrayHandlerDistr.cpp testArrayHandlerDistrSparse.cpp testArrayHandlers.cpp
                         testArrayHandlerIterableDDisk.cpp testTempCopyDirectory.cpp)
     endif ()

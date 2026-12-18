@@ -498,7 +498,8 @@ TYPED_TEST(LinearEquationsPCG, solves_like_unlimited_Davidson) {
     }
     // only the solution, residual and search direction are kept
     EXPECT_EQ(pcg->dimensions().nX(), 0);
-    EXPECT_EQ(pcg->rhs().size(), nrhs);
+    // the right-hand sides are released once the iterations have started
+    EXPECT_EQ(pcg->rhs().size(), 0);
   }
 }
 
