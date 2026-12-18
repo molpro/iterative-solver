@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['solver_0',['iterative-solver',['../index.html',1,'']]],
-  ['solvers_1',['Iterative solvers',['../TopicIterativeSolver.html',1,'']]],
-  ['spaces_2',['Spaces',['../TopicSpaces.html',1,'']]]
+  ['playbook_0',['Consistency audit playbook',['../md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html',1,'']]]
 ];

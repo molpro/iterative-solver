@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['wrappers_3a_20vecref_20and_20cvecref_0',['Wrappers: VecRef and CVecRef',['../TopicVecRef.html',1,'']]]
+  ['the_20fortran_20interface_0',['Distributed vectors in the Fortran interface',['../TopicFortranDistributed.html',1,'']]]
 ];

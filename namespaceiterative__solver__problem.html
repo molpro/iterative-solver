@@ -110,28 +110,40 @@ Data Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
-<tr class="memitem:ad69a0529c3ca725bddee33e94375e6d3" id="r_ad69a0529c3ca725bddee33e94375e6d3"><td class="memItemLeft" align="right" valign="top">logical function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver__problem.html#ad69a0529c3ca725bddee33e94375e6d3">diagonals</a> (this, d)</td></tr>
-<tr class="memdesc:ad69a0529c3ca725bddee33e94375e6d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optionally provide the diagonal elements of the underlying kernel. If implemented and returning true, the provided diagonals will be used by the base precondition() function for preconditioning (and therefore the precondition() function does not need to be reimplemented), and, in the case of linear problems, for selection of the P space. Otherwise, preconditioning will be done with precondition(), and any P space has to be provided manually.  <br /></td></tr>
-<tr class="separator:ad69a0529c3ca725bddee33e94375e6d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09a79e401d548cec95860ae24c62c369" id="r_a09a79e401d548cec95860ae24c62c369"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver__problem.html#a09a79e401d548cec95860ae24c62c369">set_distribution</a> (this, borders, comm, distributed)</td></tr>
+<tr class="memdesc:a09a79e401d548cec95860ae24c62c369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ.  <br /></td></tr>
+<tr class="separator:a09a79e401d548cec95860ae24c62c369"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function/Subroutine Documentation</h2>
-<a id="ad69a0529c3ca725bddee33e94375e6d3" name="ad69a0529c3ca725bddee33e94375e6d3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad69a0529c3ca725bddee33e94375e6d3">&#9670;&#160;</a></span>diagonals()</h2>
+<a id="a09a79e401d548cec95860ae24c62c369" name="a09a79e401d548cec95860ae24c62c369"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09a79e401d548cec95860ae24c62c369">&#9670;&#160;</a></span>set_distribution()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">logical function iterative_solver_problem::diagonals </td>
+          <td class="memname">subroutine iterative_solver_problem::set_distribution </td>
           <td>(</td>
-          <td class="paramtype">class(<a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>), intent(in)&#160;</td>
+          <td class="paramtype">class(<a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>), intent(inout)&#160;</td>
           <td class="paramname"><em>this</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double precision, dimension(:), intent(inout)&#160;</td>
-          <td class="paramname"><em>d</em>&#160;</td>
+          <td class="paramtype">integer, dimension(:), intent(in)&#160;</td>
+          <td class="paramname"><em>borders</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(c_int64_t), intent(in), optional&#160;</td>
+          <td class="paramname"><em>comm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in), optional&#160;</td>
+          <td class="paramname"><em>distributed</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -141,14 +153,15 @@ Functions/Subroutines</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Optionally provide the diagonal elements of the underlying kernel. If implemented and returning true, the provided diagonals will be used by the base precondition() function for preconditioning (and therefore the precondition() function does not need to be reimplemented), and, in the case of linear problems, for selection of the P space. Otherwise, preconditioning will be done with precondition(), and any P space has to be provided manually. </p>
+<p>Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">d</td><td>On exit, contains the diagonal elements </td></tr>
+    <tr><td class="paramname">borders</td><td>The full distribution: process r of the communicator owns the 0-based range [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. </td></tr>
+    <tr><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
+    <tr><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Whether diagonals have been provided. </dd></dl>
 
 </div>
 </div>

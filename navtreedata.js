@@ -78,6 +78,13 @@ var NAVTREE =
       ] ],
       [ "Files of new disk arrays", "TopicArrayHandlers.html#ArrayHandlersTempFiles", null ]
     ] ],
+    [ "Distributed vectors in the Fortran interface", "TopicFortranDistributed.html", [
+      [ "Layout of the buffers", "TopicFortranDistributed.html#TopicFortranDistributedLayout", null ],
+      [ "Using it", "TopicFortranDistributed.html#TopicFortranDistributedUse", null ],
+      [ "Choosing the distribution", "TopicFortranDistributed.html#TopicFortranDistributedChoosing", null ],
+      [ "Checks on the buffers", "TopicFortranDistributed.html#TopicFortranDistributedChecks", null ],
+      [ "Examples", "TopicFortranDistributed.html#TopicFortranDistributedExamples", null ]
+    ] ],
     [ "Wrappers: VecRef and CVecRef", "TopicVecRef.html", null ],
     [ "Class List", "annotated.html", "annotated" ],
     [ "Namespaces", "namespaces.html", [
@@ -98,23 +105,23 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ExampleProblemDistrArray_8h-example.html",
-"classmolpro_1_1linalg_1_1array_1_1ArrayHandlerDistrDDisk.html#a020a538eea512191129c6d7532263fce",
-"classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a2545957d3297b23695193a23b5f5c583",
-"classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a8ea4d47f7fea173f44bf3b3e5eeb43da",
-"classmolpro_1_1linalg_1_1array_1_1span_1_1Span.html#a85ddb4ea7a0c899fa40e4dd19e56a162",
-"classmolpro_1_1linalg_1_1array_1_1util_1_1LockMPI3.html#afcbde5f212701bfe2f935be5017b1efa",
-"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolver.html#a61bef6701d26a46fc551457392aff3d8",
-"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#aa292796dc4eed09b0131e887f0f5c174",
-"classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a8c1952024f423fbc3fdc0d32269a9a88",
-"classmolpro_1_1linalg_1_1itsolv_1_1Problem.html#a90c6e26d93ade6b75835e68d27571e94",
-"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html#a293991d7012f478ac86f7833d011b084",
-"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1SubspaceSolverLinEig.html#af8c2e3336ad3e1a73a1e378d453f870f",
-"classmolpro_1_1profiler_1_1Profiler.html#a2864d7dfd267777b37f5437706f0b579",
-"namespacemolpro_1_1linalg_1_1array_1_1span.html#a1685994156d0ee2713c481e85594a8d8",
-"namespacemolpro_1_1profiler.html#a095eee337b8943511fbc51236cb21709",
-"structmolpro_1_1linalg_1_1array_1_1util_1_1BufferManager_1_1Iterator.html#a27aed9f3ea67a677964fa51de28a5824",
-"structmolpro_1_1linalg_1_1itsolv_1_1PSpaceMetric.html#a2e28b8215f944aa84f7a5620172bd5d3",
-"structmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1QSpace.html#a8ef0f75cf99589420689978b0c48b839"
+"classmolpro_1_1linalg_1_1array_1_1ArrayHandlerDistr.html#aee239aa422ee5263315a0d54a1fdec8a",
+"classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a1b46632636f9f92c9f25bebcc4c71230",
+"classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a821113079671dbff05909d95a358e35a",
+"classmolpro_1_1linalg_1_1array_1_1span_1_1Span.html#a7bf89af3ae743e5310748f1dceea5a21",
+"classmolpro_1_1linalg_1_1array_1_1util_1_1LockMPI3.html#aaa8e7a1f50ca9eb6d2ce83237fcaff02",
+"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolver.html#a597a254411508028bc9638b59ab9b639",
+"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#a97c813a5516113c4fdc5dc9abd44fa87",
+"classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a6683d29295cb544c3bc29fa9f4f518d7",
+"classmolpro_1_1linalg_1_1itsolv_1_1Problem.html#a5bf522d4b55091290e5d5a28bb7b4e9c",
+"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html#a17a61a1afe2eea41c68b135597914f09",
+"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1SubspaceSolverLinEig.html#ae3e779ff0db09d996d79546c3e1f6148",
+"classmolpro_1_1profiler_1_1Node.html#a9fd8e958e669ccaf3fff71a4e24c8baa",
+"namespacemolpro_1_1linalg_1_1array.html#afb96652d1382fddf201ce3e630d70c1b",
+"namespacemolpro_1_1linalg_1_1itsolv_1_1util.html#a4c3019057e313770b3fb9ffe4dfc9b11",
+"structmolpro_1_1linalg_1_1array_1_1mapped__or__value__type.html#ac3af683434ca222a5e43ddc484bf1aa4",
+"structmolpro_1_1linalg_1_1itsolv_1_1Options.html#adf4361108ecfcb3699596d68b348af59",
+"structmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1QSpace.html#a50ac834a2564d9e52258235b0d556e67"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

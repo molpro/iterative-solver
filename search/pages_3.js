@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['handlers_0',['Array handlers',['../TopicArrayHandlers.html',1,'']]]
+  ['fortran_20interface_0',['Distributed vectors in the Fortran interface',['../TopicFortranDistributed.html',1,'']]]
 ];

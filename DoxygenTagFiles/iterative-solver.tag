@@ -10435,6 +10435,13 @@
     <filename>structiterative__solver__problem_1_1problem.html</filename>
     <member kind="function">
       <type>procedure, pass</type>
+      <name>set_distribution</name>
+      <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
+      <anchor>a00d683997b72ebdf2ad49de571b9192c</anchor>
+      <arglist>(this, borders, comm, distributed)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
       <name>diagonals</name>
       <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
       <anchor>ae523975636cab68ad489ce1c6b3f80a3</anchor>
@@ -10501,6 +10508,20 @@
       <name>p_space</name>
       <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
       <anchor>a0ee091c82a63ba2ffe604fe5713c79eb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>logical</type>
+      <name>distributed</name>
+      <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
+      <anchor>a647422fe350ed74aef609bba32f84492</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>integer, dimension(2)</type>
+      <name>local_range</name>
+      <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
+      <anchor>a11cd91ad70659e4c1cfc709d7e7b9b7e</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -13348,6 +13369,20 @@
     <class kind="interface">iterative_solver::mpicomm_self</class>
     <member kind="function">
       <type>subroutine, public</type>
+      <name>iterative_solver_gather</name>
+      <anchorfile>namespaceiterative__solver.html</anchorfile>
+      <anchor>a4cb7a504fba8cae538031b42127cb449</anchor>
+      <arglist>(local, full)</arglist>
+    </member>
+    <member kind="function">
+      <type>integer function, dimension(2), public</type>
+      <name>iterative_solver_default_range</name>
+      <anchorfile>namespaceiterative__solver.html</anchorfile>
+      <anchor>aa19a9d097ce709285e41b1ab1a372f49</anchor>
+      <arglist>(nq, mpicomm)</arglist>
+    </member>
+    <member kind="function">
+      <type>subroutine, public</type>
       <name>mpi_init</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
       <anchor>a43175fea7adfbbb9c1a10de1e8d32841</anchor>
@@ -13378,57 +13413,57 @@
       <type>subroutine, public</type>
       <name>solve_linear_eigensystem</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a0ec8e7c839d5189981da473f64b78ade</anchor>
-      <arglist>(parameters, actions, problem, nroot, generate_initial_guess, max_iter, max_p, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options)</arglist>
+      <anchor>afb7d7fac7d17a799fb47bacf44283c71</anchor>
+      <arglist>(parameters, actions, problem, nroot, generate_initial_guess, max_iter, max_p, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>solve_linear_equations</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a0ce14b9eca351507039f752494a53349</anchor>
-      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, max_p, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options)</arglist>
+      <anchor>a3c146ce52235a9d24422725fe401689d</anchor>
+      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, max_p, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>solve_nonlinear_equations</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a190511a1aa94e02de52d18f1495785ab</anchor>
-      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, thresh, verbosity, pname, mpicomm, algorithm, range, options)</arglist>
+      <anchor>aa84ba59ddb831a3c37ce053ee237a0ec</anchor>
+      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, thresh, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>solve_optimization</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a8066b432fa35db7404e942cda1752992</anchor>
-      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, thresh, thresh_value, verbosity, minimize, pname, mpicomm, algorithm, range, options)</arglist>
+      <anchor>a830ee19588581e38e12fe175666ef88f</anchor>
+      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, thresh, thresh_value, verbosity, minimize, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_linear_eigensystem_initialize</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>aeeac19cec453d5df15b17ea1b0f157fb</anchor>
-      <arglist>(nq, nroot, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options)</arglist>
+      <anchor>a27b0502c1ae8f6b25246681c9f32ee95</anchor>
+      <arglist>(nq, nroot, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_linear_equations_initialize</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a69c4bfefb260bc5df5c34a84a24a3138</anchor>
-      <arglist>(nq, nroot, rhs, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options)</arglist>
+      <anchor>a71a7403fd7d310b591f65ea02545ff1f</anchor>
+      <arglist>(nq, nroot, rhs, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_optimize_initialize</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a7ec1c6cf65a2f9d40f2035e7ca0b77ec</anchor>
-      <arglist>(nq, thresh, verbosity, minimize, pname, mpicomm, algorithm, range, thresh_value, options)</arglist>
+      <anchor>abf87b6391dcfaf27a9c579bb53ea1275</anchor>
+      <arglist>(nq, thresh, verbosity, minimize, pname, mpicomm, algorithm, range, thresh_value, options, distributed_buffers)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_diis_initialize</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a0193308603bbbe44226e4745032d12f7</anchor>
-      <arglist>(nq, thresh, verbosity, pname, mpicomm, algorithm, range, options)</arglist>
+      <anchor>aa52c22d7cd3b4044dd59267ef6e906c4</anchor>
+      <arglist>(nq, thresh, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
@@ -13560,11 +13595,11 @@
     <filename>namespaceiterative__solver__problem.html</filename>
     <class kind="type">iterative_solver_problem::problem</class>
     <member kind="function">
-      <type>logical function</type>
-      <name>diagonals</name>
+      <type>subroutine</type>
+      <name>set_distribution</name>
       <anchorfile>namespaceiterative__solver__problem.html</anchorfile>
-      <anchor>ad69a0529c3ca725bddee33e94375e6d3</anchor>
-      <arglist>(this, d)</arglist>
+      <anchor>a09a79e401d548cec95860ae24c62c369</anchor>
+      <arglist>(this, borders, comm, distributed)</arglist>
     </member>
   </compound>
   <compound kind="namespace">
@@ -15626,6 +15661,16 @@
     <docanchor file="TopicArrayHandlers.html" title="Contiguous arrays and disk arrays">ArrayHandlersContiguousDisk</docanchor>
     <docanchor file="TopicArrayHandlers.html" title="Choosing the R array type">ArrayHandlersChoosingR</docanchor>
     <docanchor file="TopicArrayHandlers.html" title="Files of new disk arrays">ArrayHandlersTempFiles</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>TopicFortranDistributed</name>
+    <title>Distributed vectors in the Fortran interface</title>
+    <filename>TopicFortranDistributed.html</filename>
+    <docanchor file="TopicFortranDistributed.html" title="Layout of the buffers">TopicFortranDistributedLayout</docanchor>
+    <docanchor file="TopicFortranDistributed.html" title="Using it">TopicFortranDistributedUse</docanchor>
+    <docanchor file="TopicFortranDistributed.html" title="Choosing the distribution">TopicFortranDistributedChoosing</docanchor>
+    <docanchor file="TopicFortranDistributed.html" title="Checks on the buffers">TopicFortranDistributedChecks</docanchor>
+    <docanchor file="TopicFortranDistributed.html" title="Examples">TopicFortranDistributedExamples</docanchor>
   </compound>
   <compound kind="page">
     <name>TopicVecRef</name>
