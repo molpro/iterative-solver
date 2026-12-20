@@ -27,6 +27,7 @@ int main(int argc, char* argv[]) {
 template <class T>
 std::ostream& operator<<(std::ostream& o, const std::vector<T>& v) {
   for (const auto& s : v)
+    o << s << " ";
   return o;
 }
 
