@@ -115,11 +115,13 @@ Inheritance diagram for molpro::linalg::array::DistrArrayDisk:</div>
 <div class="dyncontent">
 <div class="center"><img src="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk__inherit__graph.png" border="0" usemap="#amolpro_1_1linalg_1_1array_1_1DistrArrayDisk_inherit__map" alt="Inheritance graph"/></div>
 <map name="amolpro_1_1linalg_1_1array_1_1DistrArrayDisk_inherit__map" id="amolpro_1_1linalg_1_1array_1_1DistrArrayDisk_inherit__map">
-<area shape="rect" title="Distributed array located primarily on disk." alt="" coords="5,93,160,133"/>
+<area shape="rect" title="Distributed array located primarily on disk." alt="" coords="95,93,249,133"/>
 <area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html" title="Distributed array storing the buffer on disk using temporary local files." alt="" coords="5,181,160,221"/>
-<area shape="poly" title=" " alt="" coords="85,147,85,181,80,181,80,147"/>
-<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html" title="Array distributed across many processes supporting remote&#45;memory&#45;access, access to process local buff..." alt="" coords="5,5,160,45"/>
-<area shape="poly" title=" " alt="" coords="85,59,85,93,80,93,80,59"/>
+<area shape="poly" title=" " alt="" coords="144,145,104,183,101,179,140,141"/>
+<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html" title="A temporary distributed array, whose values are either in a file, or in memory in a slot of a SlotPoo..." alt="" coords="184,181,339,221"/>
+<area shape="poly" title=" " alt="" coords="204,141,243,179,240,183,200,145"/>
+<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html" title="Array distributed across many processes supporting remote&#45;memory&#45;access, access to process local buff..." alt="" coords="95,5,249,45"/>
+<area shape="poly" title=" " alt="" coords="175,59,175,93,169,93,169,59"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
@@ -228,6 +230,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:abea8eec2c55f186b7ae9fbc3ffd2f8f5 inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray" id="r_abea8eec2c55f186b7ae9fbc3ffd2f8f5"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#abea8eec2c55f186b7ae9fbc3ffd2f8f5">error</a> (const std::string &amp;message) const</td></tr>
 <tr class="memdesc:abea8eec2c55f186b7ae9fbc3ffd2f8f5 inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray"><td class="mdescLeft">&#160;</td><td class="mdescRight">stops application with an error  <br /></td></tr>
 <tr class="separator:abea8eec2c55f186b7ae9fbc3ffd2f8f5 inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac78e1112a3c4a5cd45e78f7fca396d2c inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray" id="r_ac78e1112a3c4a5cd45e78f7fca396d2c"><td class="memItemLeft" align="right" valign="top">std::pair&lt; <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ada7d77229bb5b1ed17256c5407ff5702">index_type</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ada7d77229bb5b1ed17256c5407ff5702">index_type</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ac78e1112a3c4a5cd45e78f7fca396d2c">local_range</a> () const</td></tr>
+<tr class="memdesc:ac78e1112a3c4a5cd45e78f7fca396d2c inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray"><td class="mdescLeft">&#160;</td><td class="mdescRight">The section [begin, end) of the array held by this process.  <br /></td></tr>
+<tr class="separator:ac78e1112a3c4a5cd45e78f7fca396d2c inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad22625b1ebc1d8b3b9b608503f722228 inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray" id="r_ad22625b1ebc1d8b3b9b608503f722228"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a01ce15f1218bd98d16a76447b98d40cd">value_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ad22625b1ebc1d8b3b9b608503f722228">at</a> (<a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ada7d77229bb5b1ed17256c5407ff5702">index_type</a> ind) const =0</td></tr>
 <tr class="separator:ad22625b1ebc1d8b3b9b608503f722228 inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac41c30eb54ca313a848ec0ba195ad6e9 inherit pub_methods_classmolpro_1_1linalg_1_1array_1_1DistrArray" id="r_ac41c30eb54ca313a848ec0ba195ad6e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a01ce15f1218bd98d16a76447b98d40cd">value_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ac41c30eb54ca313a848ec0ba195ad6e9">operator[]</a> (<a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ada7d77229bb5b1ed17256c5407ff5702">index_type</a> ind) const</td></tr>
@@ -579,6 +584,8 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a46a64be91016fc8a567f59c6b46c0841">molpro::linalg::array::DistrArray</a>.</p>
 
+<p>Reimplemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a33754fb39ef78c51af891a7bfef1c93c">molpro::linalg::array::DistrArrayTemp</a>.</p>
+
 </div>
 </div>
 <a id="aca5fd27c1376c9edf2079a156a58fb87" name="aca5fd27c1376c9edf2079a156a58fb87"></a>
@@ -723,6 +730,8 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a673acdaae53ad3ed20d56bd4f493eaa3">molpro::linalg::array::DistrArray</a>.</p>
 
+<p>Reimplemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a1a1878bb126db94ec445d96298aca6b7">molpro::linalg::array::DistrArrayTemp</a>.</p>
+
 </div>
 </div>
 <a id="a4d32f113660ca10a15f2bea070389799" name="a4d32f113660ca10a15f2bea070389799"></a>
@@ -854,7 +863,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Erase the array from disk. </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a0e0a9bf6423f365790cdc4b8d71739ef">molpro::linalg::array::DistrArrayFile</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a0e0a9bf6423f365790cdc4b8d71739ef">molpro::linalg::array::DistrArrayFile</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a4879871d4aba20946dc5cd677952cb24">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -883,7 +892,7 @@ Protected Attributes</h2></td></tr>
 
 <p>The directory of the file holding this array, or an empty string if that is not known. </p>
 
-<p>Reimplemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#add38e8fc84fa519545634b3eb2bb83e1">molpro::linalg::array::DistrArrayFile</a>.</p>
+<p>Reimplemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#add38e8fc84fa519545634b3eb2bb83e1">molpro::linalg::array::DistrArrayFile</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#acbb9f5690456eef28dc43584b4a71581">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -920,6 +929,8 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#acc95a3e905bd982b22ae527e00393c0c">molpro::linalg::array::DistrArray</a>.</p>
 
+<p>Reimplemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a00d405c72a43a663cb570fc8ce471b0f">molpro::linalg::array::DistrArrayTemp</a>.</p>
+
 </div>
 </div>
 <a id="a5155710fe9ecf2caeb57961fee7eeb5a" name="a5155710fe9ecf2caeb57961fee7eeb5a"></a>
@@ -954,6 +965,8 @@ Protected Attributes</h2></td></tr>
 </dl>
 
 <p>Implements <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a6eddd4b6d9683979c764db15d4aba048">molpro::linalg::array::DistrArray</a>.</p>
+
+<p>Reimplemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a952eaccb582fc2f3e7ce7ef2d71b27ca">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>

@@ -131,11 +131,14 @@ Choosing the distribution</h1>
 <h1><a class="anchor" id="TopicFortranDistributedChecks"></a>
 Checks on the buffers</h1>
 <p>The Fortran interface now checks, in every mode, that the buffers it is given are large enough for what it is going to do with them: at least <code>dimension*nvec</code> elements in the full mode, and <code>local_size*nvec</code> in the distributed mode, where <code>nvec</code> is the number of roots or vectors involved. Where the buffer is a matrix, its first dimension has to be exactly the vector length. The check is made before any buffer is modified, and an undersized buffer stops the program with an error that names the routine and the buffer and gives the size that was expected.</p>
+<h1><a class="anchor" id="TopicFortranDistributedQ"></a>
+The Q vectors</h1>
+<p>The solver's own vectors can also be kept in a buffer of the client, in either mode, see <a class="el" href="TopicFortranQBuffer.html">Keeping the Q vectors in memory in the Fortran interface</a>.</p>
 <h1><a class="anchor" id="TopicFortranDistributedExamples"></a>
 Examples</h1>
 <ul>
-<li>LinearEigensystemDistributedExampleF.F90 solves an eigenproblem with the default distribution.</li>
-<li>LinearEquationsDistributedExampleF.F90 solves inhomogeneous linear equations with an uneven distribution that the client specifies, and supplies the right-hand sides in pieces. </li>
+<li><code>LinearEigensystemDistributedExampleF.F90</code> solves an eigenproblem with the default distribution.</li>
+<li><code>LinearEquationsDistributedExampleF.F90</code> solves inhomogeneous linear equations with an uneven distribution that the client specifies, and supplies the right-hand sides in pieces. </li>
 </ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

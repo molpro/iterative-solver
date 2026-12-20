@@ -1,13 +1,17 @@
 <map id="molpro::linalg::array::DistrArray" name="molpro::linalg::array::DistrArray">
-<area shape="rect" id="Node000001" title="Array distributed across many processes supporting remote&#45;memory&#45;access, access to process local buff..." alt="" coords="5,101,160,141"/>
-<area shape="rect" id="Node000002" href="$classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html" title="Distributed array located primarily on disk." alt="" coords="208,5,363,45"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,92,207,55,234,43,236,48,209,60,134,97"/>
-<area shape="rect" id="Node000004" href="$classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html" title="Distributed array which uses Global Arrays for managing the array buffer and RMA calls." alt="" coords="208,69,363,109"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="173,104,207,99,208,104,174,110"/>
-<area shape="rect" id="Node000005" href="$classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html" title="Implementation of distributed array using MPI3 RMA operations." alt="" coords="208,133,363,173"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="174,133,208,138,207,144,173,138"/>
-<area shape="rect" id="Node000006" href="$classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html" title=" " alt="" coords="208,197,363,237"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="134,145,209,183,236,195,234,200,207,188,132,150"/>
+<area shape="rect" id="Node000001" title="Array distributed across many processes supporting remote&#45;memory&#45;access, access to process local buff..." alt="" coords="5,133,160,173"/>
+<area shape="rect" id="Node000002" href="$classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html" title="Distributed array located primarily on disk." alt="" coords="208,37,363,77"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,124,207,87,234,75,236,80,209,92,134,129"/>
+<area shape="rect" id="Node000005" href="$classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html" title="Distributed array which uses Global Arrays for managing the array buffer and RMA calls." alt="" coords="208,101,363,141"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="173,136,207,131,208,136,174,142"/>
+<area shape="rect" id="Node000006" href="$classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html" title="Implementation of distributed array using MPI3 RMA operations." alt="" coords="208,165,363,205"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="174,165,208,170,207,176,173,170"/>
+<area shape="rect" id="Node000007" href="$classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html" title=" " alt="" coords="208,229,363,269"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="134,177,209,215,236,227,234,232,207,220,132,182"/>
 <area shape="rect" id="Node000003" href="$classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html" title="Distributed array storing the buffer on disk using temporary local files." alt="" coords="411,5,565,45"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,23,410,23,410,28,376,28"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,40,410,35,410,40,376,46"/>
+<area shape="rect" id="Node000004" href="$classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html" title="A temporary distributed array, whose values are either in a file, or in memory in a slot of a SlotPoo..." alt="" coords="411,69,565,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="376,69,410,74,410,80,376,74"/>
+<area shape="rect" id="Node000008" href="$classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html" title="A distributed array in memory, in a slot of a SlotPool, which it gives back on destruction." alt="" coords="411,229,565,269"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="376,247,410,247,410,252,376,252"/>
 </map>

@@ -2751,6 +2751,13 @@
       <anchor>a673acdaae53ad3ed20d56bd4f493eaa3</anchor>
       <arglist>() const =0</arglist>
     </member>
+    <member kind="function">
+      <type>std::pair&lt; index_type, index_type &gt;</type>
+      <name>local_range</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArray.html</anchorfile>
+      <anchor>ac78e1112a3c4a5cd45e78f7fca396d2c</anchor>
+      <arglist>() const</arglist>
+    </member>
     <member kind="function" virtualness="virtual">
       <type>virtual size_t</type>
       <name>disk_page_size</name>
@@ -3121,6 +3128,13 @@
       <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArray.html</anchorfile>
       <anchor>a673acdaae53ad3ed20d56bd4f493eaa3</anchor>
       <arglist>() const =0</arglist>
+    </member>
+    <member kind="function">
+      <type>std::pair&lt; index_type, index_type &gt;</type>
+      <name>local_range</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArray.html</anchorfile>
+      <anchor>ac78e1112a3c4a5cd45e78f7fca396d2c</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual size_t</type>
@@ -4445,6 +4459,67 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>molpro::linalg::array::DistrArraySlot</name>
+    <filename>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</filename>
+    <base>molpro::linalg::array::DistrArraySpan</base>
+    <member kind="function">
+      <type></type>
+      <name>DistrArraySlot</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</anchorfile>
+      <anchor>a5fa6faff8e662a2282f501e7dd42d278</anchor>
+      <arglist>()=delete</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>DistrArraySlot</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</anchorfile>
+      <anchor>a8cc9de10844b262e0004715c002e2f0d</anchor>
+      <arglist>(std::shared_ptr&lt; SlotPool &gt; pool, const DistrArray &amp;source)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>DistrArraySlot</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</anchorfile>
+      <anchor>a48b3c64bc55b49ad1b84a70dae423221</anchor>
+      <arglist>(const DistrArraySlot &amp;source)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>DistrArraySlot</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</anchorfile>
+      <anchor>ae98e00227310d6a33424d0befa8a0e6c</anchor>
+      <arglist>(DistrArraySlot &amp;&amp;source) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>DistrArraySlot &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</anchorfile>
+      <anchor>a4a065e2ffe38650903a53c2456b83406</anchor>
+      <arglist>(const DistrArraySlot &amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>DistrArraySlot &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</anchorfile>
+      <anchor>a16bc73c552fc41514f93f72e0d136e2d</anchor>
+      <arglist>(DistrArraySlot &amp;&amp;source) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~DistrArraySlot</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</anchorfile>
+      <anchor>ab8e543fe62c1a57fb466a7331975b759</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>const std::shared_ptr&lt; SlotPool &gt; &amp;</type>
+      <name>pool</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html</anchorfile>
+      <anchor>a01042d0a90dffca1315ce9b3467772ba</anchor>
+      <arglist>() const</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>molpro::linalg::array::DistrArraySpan</name>
     <filename>classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html</filename>
     <base>molpro::linalg::array::DistrArray</base>
@@ -4630,6 +4705,193 @@
       <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html</anchorfile>
       <anchor>a1b03d36bd8e720c712c6113a6fb78fed</anchor>
       <arglist>(DistrArraySpan &amp;a1, DistrArraySpan &amp;a2) noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>molpro::linalg::array::DistrArrayTemp</name>
+    <filename>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</filename>
+    <base>molpro::linalg::array::DistrArrayDisk</base>
+    <member kind="function">
+      <type></type>
+      <name>DistrArrayTemp</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a98242ba2ae52a4ab69ded95388acbfd6</anchor>
+      <arglist>()=delete</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>DistrArrayTemp</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a526406c2242241d5cad7040369b314a1</anchor>
+      <arglist>(const DistrArray &amp;source, const std::string &amp;directory=&quot;&quot;)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>DistrArrayTemp</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a878bfb66e728524f60a6be3c505a6209</anchor>
+      <arglist>(std::shared_ptr&lt; SlotPool &gt; pool, const DistrArray &amp;source)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>DistrArrayTemp</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a9a13d320dec4902e33d83d47170adb23</anchor>
+      <arglist>(const DistrArrayTemp &amp;source)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>DistrArrayTemp</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a6af2f9d50b6f633cd3f1554e049cec43</anchor>
+      <arglist>(DistrArrayTemp &amp;&amp;source) noexcept=default</arglist>
+    </member>
+    <member kind="function">
+      <type>DistrArrayTemp &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a2a89509b38aad3833c6d5f631272f189</anchor>
+      <arglist>(const DistrArrayTemp &amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>DistrArrayTemp &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>aec78172ff5e0d76b1d07e0ddc47a13e6</anchor>
+      <arglist>(DistrArrayTemp &amp;&amp;source) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>in_slot</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a6ad1cc2b22f3f22832bea36bd707d2ce</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>std::string</type>
+      <name>file_directory</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>acbb9f5690456eef28dc43584b4a71581</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>erase</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a4879871d4aba20946dc5cd677952cb24</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>std::unique_ptr&lt; LocalBuffer &gt;</type>
+      <name>local_buffer</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a952eaccb582fc2f3e7ce7ef2d71b27ca</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>std::unique_ptr&lt; const LocalBuffer &gt;</type>
+      <name>local_buffer</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a00d405c72a43a663cb570fc8ce471b0f</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>const Distribution &amp;</type>
+      <name>distribution</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a1a1878bb126db94ec445d96298aca6b7</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>disk_page_size</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a33754fb39ef78c51af891a7bfef1c93c</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function">
+      <type>value_type</type>
+      <name>at</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a0d88ab82bdac4b5db07630658df97d18</anchor>
+      <arglist>(index_type ind) const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>set</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a2111fbd20ead595ed6f4bcb40f7a7f7c</anchor>
+      <arglist>(index_type ind, value_type val) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>get</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a3828cdf361c10b997c60f4998be29e03</anchor>
+      <arglist>(index_type lo, index_type hi, value_type *buf) const override</arglist>
+    </member>
+    <member kind="function">
+      <type>std::vector&lt; value_type &gt;</type>
+      <name>get</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a4e31e2f952f04831b454b080d1e6ea4c</anchor>
+      <arglist>(index_type lo, index_type hi) const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>put</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a7e1c9ea7fb26a9c45767db77d0bd5d7e</anchor>
+      <arglist>(index_type lo, index_type hi, const value_type *data) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>acc</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>ad16ca6651b2a8fe9da97f663884f2ace</anchor>
+      <arglist>(index_type lo, index_type hi, const value_type *data) override</arglist>
+    </member>
+    <member kind="function">
+      <type>std::vector&lt; value_type &gt;</type>
+      <name>gather</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>ab296eebffa3261de2d40349900ee62de</anchor>
+      <arglist>(const std::vector&lt; index_type &gt; &amp;indices) const override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>scatter</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>ad4b3e4783d190026ca5c1ff9316df967</anchor>
+      <arglist>(const std::vector&lt; index_type &gt; &amp;indices, const std::vector&lt; value_type &gt; &amp;data) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>scatter_acc</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a1dd878ceb5dcfc8a9023d650af13bad7</anchor>
+      <arglist>(std::vector&lt; index_type &gt; &amp;indices, const std::vector&lt; value_type &gt; &amp;data) override</arglist>
+    </member>
+    <member kind="function">
+      <type>std::vector&lt; value_type &gt;</type>
+      <name>vec</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>ae11bff0fc079d1b07b207f38a743cdb2</anchor>
+      <arglist>() const override</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static DistrArrayTemp</type>
+      <name>CreateTempCopy</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>a288a475affe99ef5d9199f20744eb75a</anchor>
+      <arglist>(const DistrArray &amp;source, const std::string &amp;directory=&quot;&quot;)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static DistrArrayTemp</type>
+      <name>CreateTempCopy</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html</anchorfile>
+      <anchor>af0e2d4da829046ef97d53836172001ed</anchor>
+      <arglist>(const std::shared_ptr&lt; SlotPool &gt; &amp;pool, const DistrArray &amp;source, const std::string &amp;directory=&quot;&quot;)</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -6692,8 +6954,8 @@
       <type>virtual void</type>
       <name>prepare_solve</name>
       <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html</anchorfile>
-      <anchor>a5d28bcc81bc90140c85815ef5449352c</anchor>
-      <arglist>(const Problem&lt; R &gt; &amp;problem, const VecRef&lt; R &gt; &amp;actions)</arglist>
+      <anchor>adcb83bfe000b586ad40f9031aff9295e</anchor>
+      <arglist>(const Problem&lt; R &gt; &amp;problem, const VecRef&lt; R &gt; &amp;actions, bool use_diagonals)</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>bool</type>
@@ -8072,8 +8334,8 @@
       <type>void</type>
       <name>prepare_solve</name>
       <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html</anchorfile>
-      <anchor>aadd0bef7db8cf1e3781ccbf3b32e449f</anchor>
-      <arglist>(const Problem&lt; R &gt; &amp;problem, const VecRef&lt; R &gt; &amp;actions) override</arglist>
+      <anchor>a455167da80e4782bc138ed9751c8a979</anchor>
+      <arglist>(const Problem&lt; R &gt; &amp;problem, const VecRef&lt; R &gt; &amp;actions, bool) override</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>std::vector&lt; value_type &gt;</type>
@@ -8184,6 +8446,20 @@
       <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
       <anchor>aad5901be71c277bf0df73db4af65a1f3</anchor>
       <arglist>(const std::vector&lt; R &gt; &amp;rhs) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>set_search_directions_in_parameters</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a67f3191b9fbffe015918b7ea7f8919eb</anchor>
+      <arglist>(bool in_parameters)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>search_directions_in_parameters</name>
+      <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
+      <anchor>a27b498de885bea0e4a7e84c2232e1a11</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>CVecRef&lt; Q &gt;</type>
@@ -8371,8 +8647,8 @@
       <type>void</type>
       <name>prepare_solve</name>
       <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html</anchorfile>
-      <anchor>afb6795d1a6d6164f943e90ee68019a24</anchor>
-      <arglist>(const Problem&lt; R &gt; &amp;problem, const VecRef&lt; R &gt; &amp;actions) override</arglist>
+      <anchor>a022cdff425849368e4e8a599fd9ad757</anchor>
+      <arglist>(const Problem&lt; R &gt; &amp;problem, const VecRef&lt; R &gt; &amp;actions, bool use_diagonals) override</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>void</type>
@@ -11588,6 +11864,80 @@
       <arglist></arglist>
     </member>
   </compound>
+  <compound kind="class">
+    <name>molpro::linalg::array::SlotPool</name>
+    <filename>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</filename>
+    <member kind="function">
+      <type></type>
+      <name>SlotPool</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>ac33d8fd855a8e3610cdb1a964adbac6c</anchor>
+      <arglist>(Span&lt; double &gt; buffer, size_t slot_size, size_t nslots)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>SlotPool</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>a77f350dc52e85105e51c8d0c2d4390e5</anchor>
+      <arglist>(const SlotPool &amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>SlotPool &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>a513cd70aa4c9ae5258a617ba8397196a</anchor>
+      <arglist>(const SlotPool &amp;)=delete</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>acquire</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>ab51cc7b8d99205c96186e1edf0607569</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>a506f309fe8443c2a117258994d834473</anchor>
+      <arglist>(size_t slot) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>Span&lt; double &gt;</type>
+      <name>slot</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>a94819c4832cda6bab35273f7955d188f</anchor>
+      <arglist>(size_t slot)</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>slot_size</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>af6b18fca503a5751b41b075675a40b15</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>capacity</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>a062ac73c4a61a5405ba1c279fdd4b536</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>in_use</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>ac5888a33fe54156c69ca1ceb5ed38d2b</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>high_water_mark</name>
+      <anchorfile>classmolpro_1_1linalg_1_1array_1_1SlotPool.html</anchorfile>
+      <anchor>aba219dace3f9111a562638699975ab44</anchor>
+      <arglist>() const</arglist>
+    </member>
+  </compound>
   <compound kind="struct">
     <name>molpro::linalg::itsolv::log::SolveFinished</name>
     <filename>structmolpro_1_1linalg_1_1itsolv_1_1log_1_1SolveFinished.html</filename>
@@ -13368,6 +13718,13 @@
     <class kind="interface">iterative_solver::mpicomm_global</class>
     <class kind="interface">iterative_solver::mpicomm_self</class>
     <member kind="function">
+      <type>integer function, public</type>
+      <name>iterative_solver_q_slots_used</name>
+      <anchorfile>namespaceiterative__solver.html</anchorfile>
+      <anchor>a0c0ac5327dd55ecee7e0f90e4420d51c</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_gather</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
@@ -13413,57 +13770,57 @@
       <type>subroutine, public</type>
       <name>solve_linear_eigensystem</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>afb7d7fac7d17a799fb47bacf44283c71</anchor>
-      <arglist>(parameters, actions, problem, nroot, generate_initial_guess, max_iter, max_p, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</arglist>
+      <anchor>aeecdf9019e52952c22766ae92ac5381a</anchor>
+      <arglist>(parameters, actions, problem, nroot, generate_initial_guess, max_iter, max_p, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>solve_linear_equations</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a3c146ce52235a9d24422725fe401689d</anchor>
-      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, max_p, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</arglist>
+      <anchor>a8989bb32e2090205846aec3c74c99f81</anchor>
+      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, max_p, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>solve_nonlinear_equations</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>aa84ba59ddb831a3c37ce053ee237a0ec</anchor>
-      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, thresh, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</arglist>
+      <anchor>a5751920a690901872a85a5deb7ea72cf</anchor>
+      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, thresh, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>solve_optimization</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a830ee19588581e38e12fe175666ef88f</anchor>
-      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, thresh, thresh_value, verbosity, minimize, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</arglist>
+      <anchor>ac439937c181f062ac0ec6962331762f6</anchor>
+      <arglist>(parameters, actions, problem, generate_initial_guess, max_iter, thresh, thresh_value, verbosity, minimize, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_linear_eigensystem_initialize</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a27b0502c1ae8f6b25246681c9f32ee95</anchor>
-      <arglist>(nq, nroot, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</arglist>
+      <anchor>acd3bf5f621545c6d31d0a11e2cca82d1</anchor>
+      <arglist>(nq, nroot, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_linear_equations_initialize</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>a71a7403fd7d310b591f65ea02545ff1f</anchor>
-      <arglist>(nq, nroot, rhs, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</arglist>
+      <anchor>a79cb0a15923c95a50b2c315e48e93ada</anchor>
+      <arglist>(nq, nroot, rhs, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_optimize_initialize</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>abf87b6391dcfaf27a9c579bb53ea1275</anchor>
-      <arglist>(nq, thresh, verbosity, minimize, pname, mpicomm, algorithm, range, thresh_value, options, distributed_buffers)</arglist>
+      <anchor>a372ec163dc96547a83ddb69968f8bbb8</anchor>
+      <arglist>(nq, thresh, verbosity, minimize, pname, mpicomm, algorithm, range, thresh_value, options, distributed_buffers, q_buffer)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
       <name>iterative_solver_diis_initialize</name>
       <anchorfile>namespaceiterative__solver.html</anchorfile>
-      <anchor>aa52c22d7cd3b4044dd59267ef6e906c4</anchor>
-      <arglist>(nq, thresh, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</arglist>
+      <anchor>a206d80621265654fb4db99f5813af45e</anchor>
+      <arglist>(nq, thresh, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)</arglist>
     </member>
     <member kind="function">
       <type>subroutine, public</type>
@@ -13719,7 +14076,9 @@
     <class kind="class">molpro::linalg::array::DistrArrayFile</class>
     <class kind="class">molpro::linalg::array::DistrArrayGA</class>
     <class kind="class">molpro::linalg::array::DistrArrayMPI3</class>
+    <class kind="class">molpro::linalg::array::DistrArraySlot</class>
     <class kind="class">molpro::linalg::array::DistrArraySpan</class>
+    <class kind="class">molpro::linalg::array::DistrArrayTemp</class>
     <class kind="struct">molpro::linalg::array::has_mapped_type</class>
     <class kind="struct">molpro::linalg::array::has_mapped_type&lt; A, void_t&lt; typename A::mapped_type &gt; &gt;</class>
     <class kind="struct">molpro::linalg::array::is_contiguous</class>
@@ -13732,6 +14091,7 @@
     <class kind="struct">molpro::linalg::array::is_iterable&lt; T, void_t&lt; decltype(std::begin(std::declval&lt; T &gt;())), decltype(std::end(std::declval&lt; T &gt;())), std::enable_if_t&lt;!is_sparse_v&lt; T &gt; &gt; &gt; &gt;</class>
     <class kind="struct">molpro::linalg::array::mapped_or_value_type</class>
     <class kind="struct">molpro::linalg::array::mapped_or_value_type&lt; A, true &gt;</class>
+    <class kind="class">molpro::linalg::array::SlotPool</class>
     <class kind="class">molpro::linalg::array::Span</class>
     <member kind="typedef">
       <type>void</type>
@@ -15661,6 +16021,7 @@
     <docanchor file="TopicArrayHandlers.html" title="Contiguous arrays and disk arrays">ArrayHandlersContiguousDisk</docanchor>
     <docanchor file="TopicArrayHandlers.html" title="Choosing the R array type">ArrayHandlersChoosingR</docanchor>
     <docanchor file="TopicArrayHandlers.html" title="Files of new disk arrays">ArrayHandlersTempFiles</docanchor>
+    <docanchor file="TopicArrayHandlers.html" title="Q vectors in a buffer of the caller">ArrayHandlersTempMemory</docanchor>
   </compound>
   <compound kind="page">
     <name>TopicFortranDistributed</name>
@@ -15670,7 +16031,17 @@
     <docanchor file="TopicFortranDistributed.html" title="Using it">TopicFortranDistributedUse</docanchor>
     <docanchor file="TopicFortranDistributed.html" title="Choosing the distribution">TopicFortranDistributedChoosing</docanchor>
     <docanchor file="TopicFortranDistributed.html" title="Checks on the buffers">TopicFortranDistributedChecks</docanchor>
+    <docanchor file="TopicFortranDistributed.html" title="The Q vectors">TopicFortranDistributedQ</docanchor>
     <docanchor file="TopicFortranDistributed.html" title="Examples">TopicFortranDistributedExamples</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>TopicFortranQBuffer</name>
+    <title>Keeping the Q vectors in memory in the Fortran interface</title>
+    <filename>TopicFortranQBuffer.html</filename>
+    <docanchor file="TopicFortranQBuffer.html" title="Using it">TopicFortranQBufferUse</docanchor>
+    <docanchor file="TopicFortranQBuffer.html" title="How many slots">TopicFortranQBufferSlots</docanchor>
+    <docanchor file="TopicFortranQBuffer.html" title="Example">TopicFortranQBufferExample</docanchor>
+    <docanchor file="TopicFortranQBuffer.html" title="C interface">TopicFortranQBufferC</docanchor>
   </compound>
   <compound kind="page">
     <name>TopicVecRef</name>

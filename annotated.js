@@ -86,7 +86,9 @@ var annotated =
           [ "DistrArrayFile", "classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html", "classmolpro_1_1linalg_1_1array_1_1DistrArrayFile" ],
           [ "DistrArrayGA", "classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html", "classmolpro_1_1linalg_1_1array_1_1DistrArrayGA" ],
           [ "DistrArrayMPI3", "classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html", "classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3" ],
+          [ "DistrArraySlot", "classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html", "classmolpro_1_1linalg_1_1array_1_1DistrArraySlot" ],
           [ "DistrArraySpan", "classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html", "classmolpro_1_1linalg_1_1array_1_1DistrArraySpan" ],
+          [ "DistrArrayTemp", "classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html", "classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp" ],
           [ "has_mapped_type", "structmolpro_1_1linalg_1_1array_1_1has__mapped__type.html", null ],
           [ "has_mapped_type< A, void_t< typename A::mapped_type > >", "structmolpro_1_1linalg_1_1array_1_1has__mapped__type_3_01A_00_01void__t_3_01typename_01A_1_1mapped__type_01_4_01_4.html", null ],
           [ "is_contiguous", "structmolpro_1_1linalg_1_1array_1_1is__contiguous.html", null ],
@@ -99,6 +101,7 @@ var annotated =
           [ "is_iterable< T, void_t< decltype(std::begin(std::declval< T >())), decltype(std::end(std::declval< T >())), std::enable_if_t<!is_sparse_v< T > > > >", "structmolpro_1_1linalg_1_1array_1_1is__iterable_3_01T_00_01void__t_3_01decltype_07std_1_1begin_0db4a62f7619457fd09db7752698d7624.html", null ],
           [ "mapped_or_value_type", "structmolpro_1_1linalg_1_1array_1_1mapped__or__value__type.html", "structmolpro_1_1linalg_1_1array_1_1mapped__or__value__type" ],
           [ "mapped_or_value_type< A, true >", "structmolpro_1_1linalg_1_1array_1_1mapped__or__value__type_3_01A_00_01true_01_4.html", "structmolpro_1_1linalg_1_1array_1_1mapped__or__value__type_3_01A_00_01true_01_4" ],
+          [ "SlotPool", "classmolpro_1_1linalg_1_1array_1_1SlotPool.html", "classmolpro_1_1linalg_1_1array_1_1SlotPool" ],
           [ "Span", "classmolpro_1_1linalg_1_1array_1_1span_1_1Span.html", "classmolpro_1_1linalg_1_1array_1_1span_1_1Span" ]
         ] ],
         [ "itsolv", "namespacemolpro_1_1linalg_1_1itsolv.html", [

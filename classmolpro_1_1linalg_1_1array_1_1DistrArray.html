@@ -115,17 +115,21 @@ Inheritance diagram for molpro::linalg::array::DistrArray:</div>
 <div class="dyncontent">
 <div class="center"><img src="classmolpro_1_1linalg_1_1array_1_1DistrArray__inherit__graph.png" border="0" usemap="#amolpro_1_1linalg_1_1array_1_1DistrArray_inherit__map" alt="Inheritance graph"/></div>
 <map name="amolpro_1_1linalg_1_1array_1_1DistrArray_inherit__map" id="amolpro_1_1linalg_1_1array_1_1DistrArray_inherit__map">
-<area shape="rect" title="Array distributed across many processes supporting remote&#45;memory&#45;access, access to process local buff..." alt="" coords="5,101,160,141"/>
-<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html" title="Distributed array located primarily on disk." alt="" coords="208,5,363,45"/>
-<area shape="poly" title=" " alt="" coords="132,92,207,55,234,43,236,48,209,60,134,97"/>
-<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html" title="Distributed array which uses Global Arrays for managing the array buffer and RMA calls." alt="" coords="208,69,363,109"/>
-<area shape="poly" title=" " alt="" coords="173,104,207,99,208,104,174,110"/>
-<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html" title="Implementation of distributed array using MPI3 RMA operations." alt="" coords="208,133,363,173"/>
-<area shape="poly" title=" " alt="" coords="174,133,208,138,207,144,173,138"/>
-<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html" title=" " alt="" coords="208,197,363,237"/>
-<area shape="poly" title=" " alt="" coords="134,145,209,183,236,195,234,200,207,188,132,150"/>
+<area shape="rect" title="Array distributed across many processes supporting remote&#45;memory&#45;access, access to process local buff..." alt="" coords="5,133,160,173"/>
+<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html" title="Distributed array located primarily on disk." alt="" coords="208,37,363,77"/>
+<area shape="poly" title=" " alt="" coords="132,124,207,87,234,75,236,80,209,92,134,129"/>
+<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html" title="Distributed array which uses Global Arrays for managing the array buffer and RMA calls." alt="" coords="208,101,363,141"/>
+<area shape="poly" title=" " alt="" coords="173,136,207,131,208,136,174,142"/>
+<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html" title="Implementation of distributed array using MPI3 RMA operations." alt="" coords="208,165,363,205"/>
+<area shape="poly" title=" " alt="" coords="174,165,208,170,207,176,173,170"/>
+<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html" title=" " alt="" coords="208,229,363,269"/>
+<area shape="poly" title=" " alt="" coords="134,177,209,215,236,227,234,232,207,220,132,182"/>
 <area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html" title="Distributed array storing the buffer on disk using temporary local files." alt="" coords="411,5,565,45"/>
-<area shape="poly" title=" " alt="" coords="376,23,410,23,410,28,376,28"/>
+<area shape="poly" title=" " alt="" coords="376,40,410,35,410,40,376,46"/>
+<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html" title="A temporary distributed array, whose values are either in a file, or in memory in a slot of a SlotPoo..." alt="" coords="411,69,565,109"/>
+<area shape="poly" title=" " alt="" coords="376,69,410,74,410,80,376,74"/>
+<area shape="rect" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySlot.html" title="A distributed array in memory, in a slot of a SlotPool, which it gives back on destruction." alt="" coords="411,229,565,269"/>
+<area shape="poly" title=" " alt="" coords="376,247,410,247,410,252,376,252"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -241,6 +245,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a673acdaae53ad3ed20d56bd4f493eaa3" id="r_a673acdaae53ad3ed20d56bd4f493eaa3"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a1ff2572f6537752365b0d0354015a850">Distribution</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a673acdaae53ad3ed20d56bd4f493eaa3">distribution</a> () const =0</td></tr>
 <tr class="memdesc:a673acdaae53ad3ed20d56bd4f493eaa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access distribution of the array among processes.  <br /></td></tr>
 <tr class="separator:a673acdaae53ad3ed20d56bd4f493eaa3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac78e1112a3c4a5cd45e78f7fca396d2c" id="r_ac78e1112a3c4a5cd45e78f7fca396d2c"><td class="memItemLeft" align="right" valign="top">std::pair&lt; <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ada7d77229bb5b1ed17256c5407ff5702">index_type</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ada7d77229bb5b1ed17256c5407ff5702">index_type</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ac78e1112a3c4a5cd45e78f7fca396d2c">local_range</a> () const</td></tr>
+<tr class="memdesc:ac78e1112a3c4a5cd45e78f7fca396d2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The section [begin, end) of the array held by this process.  <br /></td></tr>
+<tr class="separator:ac78e1112a3c4a5cd45e78f7fca396d2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a46a64be91016fc8a567f59c6b46c0841" id="r_a46a64be91016fc8a567f59c6b46c0841"><td class="memItemLeft" align="right" valign="top">virtual size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a46a64be91016fc8a567f59c6b46c0841">disk_page_size</a> () const</td></tr>
 <tr class="separator:a46a64be91016fc8a567f59c6b46c0841"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr><td colspan="2"><div class="groupHeader">One-sided RMA</div></td></tr>
@@ -699,7 +706,7 @@ Protected Attributes</h2></td></tr>
 
 <p>array[lo:hi) += scaling_constant * data[:] (hi is past-the-end). Blocking </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a707fb73cca3027e502024d511e689ac5">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#ad3a1fac0d4e3640180e4b9cfc1361b60">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a5083481028385815c875c68789d2bac0">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a46622ccd228a4b74b640379d64460024">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a707fb73cca3027e502024d511e689ac5">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#ad3a1fac0d4e3640180e4b9cfc1361b60">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a5083481028385815c875c68789d2bac0">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a46622ccd228a4b74b640379d64460024">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#ad16ca6651b2a8fe9da97f663884f2ace">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -784,7 +791,7 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>get element at the offset. Blocking. </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a869cbf0f14a83262bd5b5e137bfe44a9">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a41776de7125451b69d5313c1dd3c99a4">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a50c6d83bd18e930b0f9d47394c763eff">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a504372cacb52c035bef86c1850e9cc15">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a869cbf0f14a83262bd5b5e137bfe44a9">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a41776de7125451b69d5313c1dd3c99a4">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a50c6d83bd18e930b0f9d47394c763eff">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a504372cacb52c035bef86c1850e9cc15">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a0d88ab82bdac4b5db07630658df97d18">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1168,7 +1175,7 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>For an array held on disk, which has no local buffer, the number of elements that elementwise operations read and write at a time; 0 for an array held in memory </p>
 
-<p>Reimplemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html#a0844434ab0ddf8f3b4ddb9a26467d968">molpro::linalg::array::DistrArrayDisk</a>.</p>
+<p>Reimplemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html#a0844434ab0ddf8f3b4ddb9a26467d968">molpro::linalg::array::DistrArrayDisk</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a33754fb39ef78c51af891a7bfef1c93c">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1197,7 +1204,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Access distribution of the array among processes. </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html#ad485855dd9584378e097b2048f55c188">molpro::linalg::array::DistrArrayDisk</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a8539ab3283e475207deab72dff77a6ef">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a5af2cf0f9dec48de361c8b69eda78fcd">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a25a607e6713792f3174cad3daa8f3293">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html#ad485855dd9584378e097b2048f55c188">molpro::linalg::array::DistrArrayDisk</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a8539ab3283e475207deab72dff77a6ef">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a5af2cf0f9dec48de361c8b69eda78fcd">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a25a607e6713792f3174cad3daa8f3293">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a1a1878bb126db94ec445d96298aca6b7">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1430,7 +1437,7 @@ Protected Attributes</h2></td></tr>
 <p>gets elements with discontinuous indices from array. Blocking </p>
 <dl class="section return"><dt>Returns</dt><dd>res[i] = array[indices[i]] </dd></dl>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a9b888dee28aefae63d83f7834efc3092">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#af9bec883bb3e3e4402e335020eb5c3a6">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a3d1b6677760d5ec2d5c0357ce245a571">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a195e0892b30b2b1742f1b500db85b932">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a9b888dee28aefae63d83f7834efc3092">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#af9bec883bb3e3e4402e335020eb5c3a6">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a3d1b6677760d5ec2d5c0357ce245a571">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a195e0892b30b2b1742f1b500db85b932">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#ab296eebffa3261de2d40349900ee62de">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1468,7 +1475,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#ac9faf610e6ac8b882c798c8e558a9e2a">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#aa62e16ad1b8b7fb61f272616388d002e">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a9463179c7646adbc969014fa06ecf9ff">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a98924eab1730c42e7f8ff70be2544b0c">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#ac9faf610e6ac8b882c798c8e558a9e2a">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#aa62e16ad1b8b7fb61f272616388d002e">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a9463179c7646adbc969014fa06ecf9ff">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a98924eab1730c42e7f8ff70be2544b0c">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a4e31e2f952f04831b454b080d1e6ea4c">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1514,7 +1521,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Gets buffer[lo:hi) from global array (hi is past-the-end). Blocking. </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a711dc83abc360ef2fa7c34f82968d9a9">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a8ea4d47f7fea173f44bf3b3e5eeb43da">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a6bf6a9b12d9df61fce13eb7dbb0e0808">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a7cb1da387feb01e07b7fc0f3e1b5277d">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a711dc83abc360ef2fa7c34f82968d9a9">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a8ea4d47f7fea173f44bf3b3e5eeb43da">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a6bf6a9b12d9df61fce13eb7dbb0e0808">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a7cb1da387feb01e07b7fc0f3e1b5277d">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a3828cdf361c10b997c60f4998be29e03">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1541,7 +1548,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html#ae3db2de9f782f8b17d47616aa1f30809">molpro::linalg::array::DistrArrayDisk</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#aeecd84456912b7a8d4b3dfe593f47093">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a111164175ed99dfc16a73d85c59c95fb">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#adb0db334f21e5bca311580c917e5eb4c">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html#ae3db2de9f782f8b17d47616aa1f30809">molpro::linalg::array::DistrArrayDisk</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#aeecd84456912b7a8d4b3dfe593f47093">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a111164175ed99dfc16a73d85c59c95fb">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#adb0db334f21e5bca311580c917e5eb4c">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a00d405c72a43a663cb570fc8ce471b0f">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1570,7 +1577,26 @@ Protected Attributes</h2></td></tr>
 
 <p>Access the buffer local to this process. </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html#a5155710fe9ecf2caeb57961fee7eeb5a">molpro::linalg::array::DistrArrayDisk</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a4e0a346daa4e3965ad514529143fba58">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a1cc2152a8b18660431cb44b42e12f8c5">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#aafd23ecba850a9e258dce5b26eeed4a4">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayDisk.html#a5155710fe9ecf2caeb57961fee7eeb5a">molpro::linalg::array::DistrArrayDisk</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a4e0a346daa4e3965ad514529143fba58">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a1cc2152a8b18660431cb44b42e12f8c5">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#aafd23ecba850a9e258dce5b26eeed4a4">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a952eaccb582fc2f3e7ce7ef2d71b27ca">molpro::linalg::array::DistrArrayTemp</a>.</p>
+
+</div>
+</div>
+<a id="ac78e1112a3c4a5cd45e78f7fca396d2c" name="ac78e1112a3c4a5cd45e78f7fca396d2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac78e1112a3c4a5cd45e78f7fca396d2c">&#9670;&#160;</a></span>local_range()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ada7d77229bb5b1ed17256c5407ff5702">DistrArray::index_type</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ada7d77229bb5b1ed17256c5407ff5702">DistrArray::index_type</a> &gt; molpro::linalg::array::DistrArray::local_range </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The section [begin, end) of the array held by this process. </p>
 
 </div>
 </div>
@@ -1809,7 +1835,7 @@ Protected Attributes</h2></td></tr>
 
 <p>array[lo:hi) = data[:] (hi is past-the-end). Blocking </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a069538c06860abbe214f53ef5faa3c3b">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#ac52abab93526954cc98a40501c4bb3ee">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a3d8c675731145c06c49ccccf74ba3331">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#ab0d57d7cbadbb57092498e248ee9e684">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a069538c06860abbe214f53ef5faa3c3b">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#ac52abab93526954cc98a40501c4bb3ee">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a3d8c675731145c06c49ccccf74ba3331">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#ab0d57d7cbadbb57092498e248ee9e684">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a7e1c9ea7fb26a9c45767db77d0bd5d7e">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1903,7 +1929,7 @@ Protected Attributes</h2></td></tr>
 
 <p>array[indices[i]] = data[i] Puts vals of elements with discontinuous indices of array. Blocking. </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a3d3d3544404ab721740313726b7395ad">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#ae88d57c4335a490d2b315cb5c20bb35e">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a059cb5db06277ba932d314864951d95c">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a3dabea87434bde2a3e254578a334ed1e">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a3d3d3544404ab721740313726b7395ad">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#ae88d57c4335a490d2b315cb5c20bb35e">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a059cb5db06277ba932d314864951d95c">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a3dabea87434bde2a3e254578a334ed1e">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#ad4b3e4783d190026ca5c1ff9316df967">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -1943,7 +1969,7 @@ Protected Attributes</h2></td></tr>
 
 <p>array[indices[i]] += vals[i] Accumulates vals of elements into discontinuous indices of array. Atomic, blocking, with on-sided communication </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a62588bf097466a32e879cc8ab7920fbc">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a24f2a1bd89f0f0dc099a984c7a8586c7">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#ac7471b17c7b4da210c9f614996901a53">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a9fd4a6cb14ff204d829a155e6c1d2f3b">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a62588bf097466a32e879cc8ab7920fbc">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a24f2a1bd89f0f0dc099a984c7a8586c7">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#ac7471b17c7b4da210c9f614996901a53">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a9fd4a6cb14ff204d829a155e6c1d2f3b">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a1dd878ceb5dcfc8a9023d650af13bad7">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -2103,7 +2129,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Set one element to a scalar. Global operation. </p>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a4bf53e2e0509ad1e905cceecbd004f0f">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a2925ac7f26cb5451c0db2c1d813c835c">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a34cff2e5ce2155d89303d41ce5757fe9">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a1242a7b2393a49e18b3cc6a189ce55a1">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a4bf53e2e0509ad1e905cceecbd004f0f">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a2925ac7f26cb5451c0db2c1d813c835c">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a34cff2e5ce2155d89303d41ce5757fe9">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a1242a7b2393a49e18b3cc6a189ce55a1">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#a2111fbd20ead595ed6f4bcb40f7a7f7c">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>
@@ -2311,7 +2337,7 @@ Protected Attributes</h2></td></tr>
 <p>Copies the whole buffer into a vector. Blocking. </p>
 <dl class="section note"><dt>Note</dt><dd>This is only meant for debugging small arrays! </dd></dl>
 
-<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a12c669a0ee4b8117a03916bf22a5f3e7">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a062f309a6e121b1de0ed13862d549ad1">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a9bb945b979cf395bedb717404eae3c77">molpro::linalg::array::DistrArrayMPI3</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a70b0d17f39b7a0752eef55d6864fec91">molpro::linalg::array::DistrArraySpan</a>.</p>
+<p>Implemented in <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayFile.html#a12c669a0ee4b8117a03916bf22a5f3e7">molpro::linalg::array::DistrArrayFile</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a062f309a6e121b1de0ed13862d549ad1">molpro::linalg::array::DistrArrayGA</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3.html#a9bb945b979cf395bedb717404eae3c77">molpro::linalg::array::DistrArrayMPI3</a>, <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArraySpan.html#a70b0d17f39b7a0752eef55d6864fec91">molpro::linalg::array::DistrArraySpan</a>, and <a class="el" href="classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html#ae11bff0fc079d1b07b207f38a743cdb2">molpro::linalg::array::DistrArrayTemp</a>.</p>
 
 </div>
 </div>

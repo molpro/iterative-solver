@@ -131,7 +131,7 @@ Collaboration diagram for molpro::linalg::itsolv::LinearEquationsPCG&lt; R, Q, P
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> R, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> Q = R, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> P = std::map&lt;size_t, typename R::value_type&gt;&gt;<br />
 class molpro::linalg::itsolv::LinearEquationsPCG&lt; R, Q, P &gt;</div><p>Solves a system of linear equations, A x = b, with the preconditioned conjugate-gradient method. </p>
-<p>The matrix A must be Hermitian and positive definite, as must the preconditioner, which is that of the <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1Problem.html" title="Abstract class defining the problem-specific interface for the simplified solver interface to Iterati...">Problem</a>, i.e. by default division by the diagonal elements of A. Unlike <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a>, which keeps all its vectors, only the solution, residual and search direction of each equation are stored, so memory use does not grow with the number of iterations. For a single equation and a zero initial guess, in exact arithmetic the iterates are those of <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a> without any limit on its subspace. With a non-zero guess, <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a> also keeps the guess in its subspace and scales it freely, which can save an iteration or two. Several equations are solved independently of each other, in the same iterations, whereas <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a> shares its subspace between them, which can save more.</p>
+<p>The matrix A must be Hermitian and positive definite, as must the preconditioner, which is that of the <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1Problem.html" title="Abstract class defining the problem-specific interface for the simplified solver interface to Iterati...">Problem</a>, i.e. by default division by the diagonal elements of A. Unlike <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a>, which keeps all its vectors, only the solution, residual and search direction of each equation are stored, so memory use does not grow with the number of iterations. The right-hand sides are turned into the initial residuals by the first call of <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a486f5634fccd334e3c1d01e909cd9887" title="Takes the parameters and actions of the vectors that were returned for the working set,...">add_vector()</a>, so that at most three Q vectors per equation exist at any time, and only two if the search directions are kept in the parameters buffer, see <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a67f3191b9fbffe015918b7ea7f8919eb" title="Keeps the search directions in the parameters, instead of in Q vectors of their own,...">set_search_directions_in_parameters()</a>; then an equation that leaves the working set before converging, because there are fewer parameters than equations, restarts from its preconditioned residual when it returns. For a single equation and a zero initial guess, in exact arithmetic the iterates are those of <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a> without any limit on its subspace. With a non-zero guess, <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a> also keeps the guess in its subspace and scales it freely, which can save an iteration or two. Several equations are solved independently of each other, in the same iterations, whereas <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a> shares its subspace between them, which can save more.</p>
 <p>The first parameters given to the solver are the initial guesses of the solutions; equations for which none are given start from zero. The residual is scaled down by the norm of the right-hand side, as in <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsDavidson.html" title="Solves a system of linear equation, A x = b.">LinearEquationsDavidson</a>.</p>
 <p>A P space, a metric, and an augmented Hessian are not supported. The solver throws std::runtime_error if it detects that the matrix or the preconditioner is not positive definite, which it can do only through a search direction of non-positive curvature, <picture><source srcset="form_0_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\langle p|A|p\rangle\le0$" src="form_0.png"/></picture>, or a residual with <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\langle r|M^{-1}|r\rangle\le0$" src="form_1.png"/></picture>; a non-Hermitian matrix is not otherwise detected. </p>
 </div><table class="memberdecls">
@@ -152,7 +152,13 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a97c961f7d5dd6d850de6f3581d4a0640"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aad5901be71c277bf0df73db4af65a1f3" id="r_aad5901be71c277bf0df73db4af65a1f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#aad5901be71c277bf0df73db4af65a1f3">add_equations</a> (<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> std::vector&lt; R &gt; &amp;<a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#ae0e5bb691fcdafed84c698e3240af1a5">rhs</a>) <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">override</a></td></tr>
 <tr class="separator:aad5901be71c277bf0df73db4af65a1f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67f3191b9fbffe015918b7ea7f8919eb" id="r_a67f3191b9fbffe015918b7ea7f8919eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a67f3191b9fbffe015918b7ea7f8919eb">set_search_directions_in_parameters</a> (<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">bool</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">in_parameters</a>)</td></tr>
+<tr class="memdesc:a67f3191b9fbffe015918b7ea7f8919eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps the search directions in the parameters, instead of in Q vectors of their own, so that only the solution and residual of each equation are stored.  <br /></td></tr>
+<tr class="separator:a67f3191b9fbffe015918b7ea7f8919eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a27b498de885bea0e4a7e84c2232e1a11" id="r_a27b498de885bea0e4a7e84c2232e1a11"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a27b498de885bea0e4a7e84c2232e1a11">search_directions_in_parameters</a> () <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a></td></tr>
+<tr class="separator:a27b498de885bea0e4a7e84c2232e1a11"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae0e5bb691fcdafed84c698e3240af1a5" id="r_ae0e5bb691fcdafed84c698e3240af1a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#aafd1821a97ea122d56be347e38e90a89">CVecRef</a>&lt; Q &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#ae0e5bb691fcdafed84c698e3240af1a5">rhs</a> () <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">override</a></td></tr>
+<tr class="memdesc:ae0e5bb691fcdafed84c698e3240af1a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The right-hand sides, which are released by the first call of <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a486f5634fccd334e3c1d01e909cd9887" title="Takes the parameters and actions of the vectors that were returned for the working set,...">add_vector()</a>, after which there are none.  <br /></td></tr>
 <tr class="separator:ae0e5bb691fcdafed84c698e3240af1a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9d941d866dfad30b4d8c8a48e4560b6a" id="r_a9d941d866dfad30b4d8c8a48e4560b6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a9d941d866dfad30b4d8c8a48e4560b6a">set_hermiticity</a> (<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">bool</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">hermitian</a>) <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">override</a></td></tr>
 <tr class="memdesc:a9d941d866dfad30b4d8c8a48e4560b6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only the Hermitian case is supported.  <br /></td></tr>
@@ -338,9 +344,9 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:afb6795d1a6d6164f943e90ee68019a24" id="r_afb6795d1a6d6164f943e90ee68019a24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#afb6795d1a6d6164f943e90ee68019a24">prepare_solve</a> (<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1Problem.html">Problem</a>&lt; R &gt; &amp;problem, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#ab44c7c7dfce88d39d260d1f5c7b70fab">VecRef</a>&lt; R &gt; &amp;actions) <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">override</a></td></tr>
-<tr class="memdesc:afb6795d1a6d6164f943e90ee68019a24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the right-hand sides provided by problem.  <br /></td></tr>
-<tr class="separator:afb6795d1a6d6164f943e90ee68019a24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a022cdff425849368e4e8a599fd9ad757" id="r_a022cdff425849368e4e8a599fd9ad757"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a022cdff425849368e4e8a599fd9ad757">prepare_solve</a> (<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1Problem.html">Problem</a>&lt; R &gt; &amp;problem, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#ab44c7c7dfce88d39d260d1f5c7b70fab">VecRef</a>&lt; R &gt; &amp;actions, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">bool</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">use_diagonals</a>) <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">override</a></td></tr>
+<tr class="memdesc:a022cdff425849368e4e8a599fd9ad757"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the right-hand sides provided by problem.  <br /></td></tr>
+<tr class="separator:a022cdff425849368e4e8a599fd9ad757"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6401f40960182fc74796d0bf3b7018db" id="r_a6401f40960182fc74796d0bf3b7018db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a6401f40960182fc74796d0bf3b7018db">construct_residual</a> (<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> std::vector&lt; <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">int</a> &gt; &amp;, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#aafd1821a97ea122d56be347e38e90a89">CVecRef</a>&lt; R &gt; &amp;, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#ab44c7c7dfce88d39d260d1f5c7b70fab">VecRef</a>&lt; R &gt; &amp;, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="structmolpro_1_1linalg_1_1itsolv_1_1detail_1_1MetricSolutions.html">detail::MetricSolutions</a>&lt; R, Q &gt; &amp;) <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">override</a></td></tr>
 <tr class="memdesc:a6401f40960182fc74796d0bf3b7018db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs residual for given roots provided their parameters and actions.  <br /></td></tr>
 <tr class="separator:a6401f40960182fc74796d0bf3b7018db"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -774,7 +780,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 </div><div class="memdoc">
 
 <p>Takes the parameters and actions of the vectors that were returned for the working set, and updates the solutions and residuals. </p>
-<p>The first call takes initial guesses and the actions of A on them. Every further call takes the search directions returned by <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a730e6d241164c0a98b54846ba1a17620" title="Proposes the next search directions of the working set from its preconditioned residuals.">end_iteration()</a> and the actions of A on them. On exit, actions holds the residuals of the working set, which are to be preconditioned before they are given to <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a730e6d241164c0a98b54846ba1a17620" title="Proposes the next search directions of the working set from its preconditioned residuals.">end_iteration()</a>; parameters is undefined.</p>
+<p>The first call takes initial guesses and the actions of A on them. Every further call takes the search directions returned by <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a730e6d241164c0a98b54846ba1a17620" title="Proposes the next search directions of the working set from its preconditioned residuals.">end_iteration()</a> and the actions of A on them. On exit, actions holds the residuals of the working set, which are to be preconditioned before they are given to <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a730e6d241164c0a98b54846ba1a17620" title="Proposes the next search directions of the working set from its preconditioned residuals.">end_iteration()</a>; parameters is undefined, unless the search directions are kept in it, in which case it is unchanged and must remain so until <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a730e6d241164c0a98b54846ba1a17620" title="Proposes the next search directions of the working set from its preconditioned residuals.">end_iteration()</a></p>
 <dl class="section return"><dt>Returns</dt><dd>the size of the new working set </dd></dl>
 
 </div>
@@ -1170,8 +1176,8 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 
 </div>
 </div>
-<a id="afb6795d1a6d6164f943e90ee68019a24" name="afb6795d1a6d6164f943e90ee68019a24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afb6795d1a6d6164f943e90ee68019a24">&#9670;&#160;</a></span>prepare_solve()</h2>
+<a id="a022cdff425849368e4e8a599fd9ad757" name="a022cdff425849368e4e8a599fd9ad757"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a022cdff425849368e4e8a599fd9ad757">&#9670;&#160;</a></span>prepare_solve()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1191,7 +1197,13 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">const</a> <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#ab44c7c7dfce88d39d260d1f5c7b70fab">VecRef</a>&lt; R &gt; &amp;&#160;</td>
-          <td class="paramname"><em>actions</em>&#160;</td>
+          <td class="paramname"><em>actions</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">bool</a>&#160;</td>
+          <td class="paramname"><em>use_diagonals</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1208,7 +1220,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 
 <p>Adds the right-hand sides provided by problem. </p>
 
-<p>Reimplemented from <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#a5d28bcc81bc90140c85815ef5449352c">molpro::linalg::itsolv::IterativeSolverTemplate&lt; Solver, R, Q, P &gt;</a>.</p>
+<p>Reimplemented from <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#adcb83bfe000b586ad40f9031aff9295e">molpro::linalg::itsolv::IterativeSolverTemplate&lt; Solver, R, Q, P &gt;</a>.</p>
 
 </div>
 </div>
@@ -1340,6 +1352,35 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 </table>
 </div><div class="memdoc">
 
+<p>The right-hand sides, which are released by the first call of <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a486f5634fccd334e3c1d01e909cd9887" title="Takes the parameters and actions of the vectors that were returned for the working set,...">add_vector()</a>, after which there are none. </p>
+
+</div>
+</div>
+<a id="a27b498de885bea0e4a7e84c2232e1a11" name="a27b498de885bea0e4a7e84c2232e1a11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27b498de885bea0e4a7e84c2232e1a11">&#9670;&#160;</a></span>search_directions_in_parameters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> R , <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> Q  = R, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> P  = std::map&lt;size_t, typename R::value_type&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">bool</a> <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html">molpro::linalg::itsolv::LinearEquationsPCG</a>&lt; R, Q, P &gt;::search_directions_in_parameters </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
 </div>
 </div>
 <a id="a9d941d866dfad30b4d8c8a48e4560b6a" name="a9d941d866dfad30b4d8c8a48e4560b6a"></a>
@@ -1427,6 +1468,42 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a67f3191b9fbffe015918b7ea7f8919eb" name="a67f3191b9fbffe015918b7ea7f8919eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67f3191b9fbffe015918b7ea7f8919eb">&#9670;&#160;</a></span>set_search_directions_in_parameters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> R , <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> Q  = R, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> P  = std::map&lt;size_t, typename R::value_type&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">void</a> <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html">molpro::linalg::itsolv::LinearEquationsPCG</a>&lt; R, Q, P &gt;::set_search_directions_in_parameters </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">bool</a>&#160;</td>
+          <td class="paramname"><em>in_parameters</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Keeps the search directions in the parameters, instead of in Q vectors of their own, so that only the solution and residual of each equation are stored. </p>
+<p>The parameters given to <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a486f5634fccd334e3c1d01e909cd9887" title="Takes the parameters and actions of the vectors that were returned for the working set,...">add_vector()</a> are the search directions that <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a730e6d241164c0a98b54846ba1a17620" title="Proposes the next search directions of the working set from its preconditioned residuals.">end_iteration()</a> returned, and <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a730e6d241164c0a98b54846ba1a17620" title="Proposes the next search directions of the working set from its preconditioned residuals.">end_iteration()</a> updates them in place, so the caller has to leave the parameters alone between the two calls, and keep them between <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a730e6d241164c0a98b54846ba1a17620" title="Proposes the next search directions of the working set from its preconditioned residuals.">end_iteration()</a> and the next <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a486f5634fccd334e3c1d01e909cd9887" title="Takes the parameters and actions of the vectors that were returned for the working set,...">add_vector()</a>, instead of using them as scratch space. <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#ad86a191289fae16f2d6df34f3b3ddad4">solve()</a> does so unless the problem provides diagonals(), which it hands to the preconditioner in parameters[0]. The default is to store the search directions, which makes no demands on the caller. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::logic_error</td><td>once the iterations have started </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

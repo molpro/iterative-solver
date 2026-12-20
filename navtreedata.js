@@ -76,14 +76,22 @@ var NAVTREE =
       [ "Contiguous arrays and disk arrays", "TopicArrayHandlers.html#ArrayHandlersContiguousDisk", [
         [ "Choosing the R array type", "TopicArrayHandlers.html#ArrayHandlersChoosingR", null ]
       ] ],
-      [ "Files of new disk arrays", "TopicArrayHandlers.html#ArrayHandlersTempFiles", null ]
+      [ "Files of new disk arrays", "TopicArrayHandlers.html#ArrayHandlersTempFiles", null ],
+      [ "Q vectors in a buffer of the caller", "TopicArrayHandlers.html#ArrayHandlersTempMemory", null ]
     ] ],
     [ "Distributed vectors in the Fortran interface", "TopicFortranDistributed.html", [
       [ "Layout of the buffers", "TopicFortranDistributed.html#TopicFortranDistributedLayout", null ],
       [ "Using it", "TopicFortranDistributed.html#TopicFortranDistributedUse", null ],
       [ "Choosing the distribution", "TopicFortranDistributed.html#TopicFortranDistributedChoosing", null ],
       [ "Checks on the buffers", "TopicFortranDistributed.html#TopicFortranDistributedChecks", null ],
+      [ "The Q vectors", "TopicFortranDistributed.html#TopicFortranDistributedQ", null ],
       [ "Examples", "TopicFortranDistributed.html#TopicFortranDistributedExamples", null ]
+    ] ],
+    [ "Keeping the Q vectors in memory in the Fortran interface", "TopicFortranQBuffer.html", [
+      [ "Using it", "TopicFortranQBuffer.html#TopicFortranQBufferUse", null ],
+      [ "How many slots", "TopicFortranQBuffer.html#TopicFortranQBufferSlots", null ],
+      [ "Example", "TopicFortranQBuffer.html#TopicFortranQBufferExample", null ],
+      [ "C interface", "TopicFortranQBuffer.html#TopicFortranQBufferC", null ]
     ] ],
     [ "Wrappers: VecRef and CVecRef", "TopicVecRef.html", null ],
     [ "Class List", "annotated.html", "annotated" ],
@@ -105,23 +113,23 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ExampleProblemDistrArray_8h-example.html",
-"classmolpro_1_1linalg_1_1array_1_1ArrayHandlerDistr.html#aee239aa422ee5263315a0d54a1fdec8a",
-"classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a1b46632636f9f92c9f25bebcc4c71230",
-"classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a821113079671dbff05909d95a358e35a",
-"classmolpro_1_1linalg_1_1array_1_1span_1_1Span.html#a7bf89af3ae743e5310748f1dceea5a21",
-"classmolpro_1_1linalg_1_1array_1_1util_1_1LockMPI3.html#aaa8e7a1f50ca9eb6d2ce83237fcaff02",
-"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolver.html#a597a254411508028bc9638b59ab9b639",
-"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#a97c813a5516113c4fdc5dc9abd44fa87",
-"classmolpro_1_1linalg_1_1itsolv_1_1LinearEquationsPCG.html#a6683d29295cb544c3bc29fa9f4f518d7",
-"classmolpro_1_1linalg_1_1itsolv_1_1Problem.html#a5bf522d4b55091290e5d5a28bb7b4e9c",
-"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html#a17a61a1afe2eea41c68b135597914f09",
-"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1SubspaceSolverLinEig.html#ae3e779ff0db09d996d79546c3e1f6148",
-"classmolpro_1_1profiler_1_1Node.html#a9fd8e958e669ccaf3fff71a4e24c8baa",
-"namespacemolpro_1_1linalg_1_1array.html#afb96652d1382fddf201ce3e630d70c1b",
-"namespacemolpro_1_1linalg_1_1itsolv_1_1util.html#a4c3019057e313770b3fb9ffe4dfc9b11",
-"structmolpro_1_1linalg_1_1array_1_1mapped__or__value__type.html#ac3af683434ca222a5e43ddc484bf1aa4",
-"structmolpro_1_1linalg_1_1itsolv_1_1Options.html#adf4361108ecfcb3699596d68b348af59",
-"structmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1QSpace.html#a50ac834a2564d9e52258235b0d556e67"
+"classmolpro_1_1linalg_1_1array_1_1ArrayHandlerDistr.html#ab68a3f85e09928e1e49268cc37cef9d2",
+"classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a13953b59c18f19d9b2afaf024f0363d9",
+"classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a55d88a467e07e596ee0c6ccf14df169e",
+"classmolpro_1_1linalg_1_1array_1_1DistrArray_1_1LocalBuffer.html#a3b07639f83164a1d7879314fd179ec82",
+"classmolpro_1_1linalg_1_1array_1_1util_1_1DistrFlags.html#a358e561aa75b337399aa09a08ff8f48e",
+"classmolpro_1_1linalg_1_1itsolv_1_1DavidsonCommon.html#aa762971e8bcb33a447a2154c5c905579",
+"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#a29bf98a5481f1c462b4533c70c12dd91",
+"classmolpro_1_1linalg_1_1itsolv_1_1LinearEigensystemRSPT.html#a364903f7d2778386f00377457bba6a7d",
+"classmolpro_1_1linalg_1_1itsolv_1_1OptimizeBFGS.html#a06006188007b3f5240f089a813019b39",
+"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1DSpace.html#a7f5f883d26c6f6049ab7c066fc8f9378",
+"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1PSpace.html#aa79849c9fd557a4d1cda0f8972f9c886",
+"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1XSpace.html#a99ccb72188ce9c164ab5acedeff7b561",
+"namespaceiterative__solver.html#a8989bb32e2090205846aec3c74c99f81",
+"namespacemolpro_1_1linalg_1_1itsolv.html#ae37643fbaca3b182e357855888611778",
+"structmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3_1_1LocalBufferMPI3.html",
+"structmolpro_1_1linalg_1_1itsolv_1_1LinearEigensystemOptions.html#a53f3e69592b027beede7245d484ecfc9",
+"structmolpro_1_1linalg_1_1itsolv_1_1log_1_1NewIteration_1_1Payload.html#a741bfbe74746dc0de3210e626762c71a"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

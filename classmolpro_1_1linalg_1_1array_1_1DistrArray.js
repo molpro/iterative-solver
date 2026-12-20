@@ -41,6 +41,7 @@ var classmolpro_1_1linalg_1_1array_1_1DistrArray =
     [ "get", "classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a315204c97a4b1eac89f03bfb5b654f9a", null ],
     [ "local_buffer", "classmolpro_1_1linalg_1_1array_1_1DistrArray.html#acc95a3e905bd982b22ae527e00393c0c", null ],
     [ "local_buffer", "classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a6eddd4b6d9683979c764db15d4aba048", null ],
+    [ "local_range", "classmolpro_1_1linalg_1_1array_1_1DistrArray.html#ac78e1112a3c4a5cd45e78f7fca396d2c", null ],
     [ "max_abs_n", "classmolpro_1_1linalg_1_1array_1_1DistrArray.html#af4849eb784d0523371f0f4734a2bdba7", null ],
     [ "max_n", "classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a3b82e67df9be2a3d3a54b7ec918f8774", null ],
     [ "min_abs_n", "classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a53135a777219713f48d04eff91a21ac1", null ],

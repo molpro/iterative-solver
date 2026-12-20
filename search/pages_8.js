@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['solver_0',['iterative-solver',['../index.html',1,'']]],
-  ['solvers_1',['Iterative solvers',['../TopicIterativeSolver.html',1,'']]],
-  ['spaces_2',['Spaces',['../TopicSpaces.html',1,'']]]
+  ['memory_20in_20the_20fortran_20interface_0',['Keeping the Q vectors in memory in the Fortran interface',['../TopicFortranQBuffer.html',1,'']]]
 ];

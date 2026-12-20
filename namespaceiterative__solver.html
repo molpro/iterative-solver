@@ -125,6 +125,9 @@ Data Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
+<tr class="memitem:a0c0ac5327dd55ecee7e0f90e4420d51c" id="r_a0c0ac5327dd55ecee7e0f90e4420d51c"><td class="memItemLeft" align="right" valign="top">integer function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a0c0ac5327dd55ecee7e0f90e4420d51c">iterative_solver_q_slots_used</a> ()</td></tr>
+<tr class="memdesc:a0c0ac5327dd55ecee7e0f90e4420d51c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The largest number of slots of the buffer q_buffer that the current solver has had in use at any time, which shows how large the buffer needs to be. Zero if the solver is not using a buffer.  <br /></td></tr>
+<tr class="separator:a0c0ac5327dd55ecee7e0f90e4420d51c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4cb7a504fba8cae538031b42127cb449" id="r_a4cb7a504fba8cae538031b42127cb449"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a4cb7a504fba8cae538031b42127cb449">iterative_solver_gather</a> (local, full)</td></tr>
 <tr class="memdesc:a4cb7a504fba8cae538031b42127cb449"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assemble full vectors from the pieces held by the processes. Collective: every process of the solver's communicator must call it. Needed by a distributed Problem whose methods need the whole of the parameters, for example to multiply by a matrix.  <br /></td></tr>
 <tr class="separator:a4cb7a504fba8cae538031b42127cb449"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -141,26 +144,26 @@ Functions/Subroutines</h2></td></tr>
 <tr class="separator:a2890fe920d167483bcac382af12afe5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a508258aa021cc2d872fba06bd1cff849" id="r_a508258aa021cc2d872fba06bd1cff849"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a508258aa021cc2d872fba06bd1cff849">set_mpicomm_compute</a> (comm)</td></tr>
 <tr class="separator:a508258aa021cc2d872fba06bd1cff849"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afb7d7fac7d17a799fb47bacf44283c71" id="r_afb7d7fac7d17a799fb47bacf44283c71"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#afb7d7fac7d17a799fb47bacf44283c71">solve_linear_eigensystem</a> (parameters, actions, <a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>, nroot, generate_initial_guess, max_iter, max_p, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</td></tr>
-<tr class="separator:afb7d7fac7d17a799fb47bacf44283c71"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c146ce52235a9d24422725fe401689d" id="r_a3c146ce52235a9d24422725fe401689d"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a3c146ce52235a9d24422725fe401689d">solve_linear_equations</a> (parameters, actions, <a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>, generate_initial_guess, max_iter, max_p, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</td></tr>
-<tr class="separator:a3c146ce52235a9d24422725fe401689d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa84ba59ddb831a3c37ce053ee237a0ec" id="r_aa84ba59ddb831a3c37ce053ee237a0ec"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#aa84ba59ddb831a3c37ce053ee237a0ec">solve_nonlinear_equations</a> (parameters, actions, <a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>, generate_initial_guess, max_iter, thresh, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</td></tr>
-<tr class="separator:aa84ba59ddb831a3c37ce053ee237a0ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a830ee19588581e38e12fe175666ef88f" id="r_a830ee19588581e38e12fe175666ef88f"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a830ee19588581e38e12fe175666ef88f">solve_optimization</a> (parameters, actions, <a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>, generate_initial_guess, max_iter, thresh, thresh_value, verbosity, minimize, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)</td></tr>
-<tr class="separator:a830ee19588581e38e12fe175666ef88f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a27b0502c1ae8f6b25246681c9f32ee95" id="r_a27b0502c1ae8f6b25246681c9f32ee95"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a27b0502c1ae8f6b25246681c9f32ee95">iterative_solver_linear_eigensystem_initialize</a> (nq, nroot, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</td></tr>
-<tr class="memdesc:a27b0502c1ae8f6b25246681c9f32ee95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the lowest eigensolutions of a matrix. The default algorithm is Davidson's method, i.e. preconditioned Lanczos. Example of simplest use:  <br /></td></tr>
-<tr class="separator:a27b0502c1ae8f6b25246681c9f32ee95"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a71a7403fd7d310b591f65ea02545ff1f" id="r_a71a7403fd7d310b591f65ea02545ff1f"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a71a7403fd7d310b591f65ea02545ff1f">iterative_solver_linear_equations_initialize</a> (nq, nroot, rhs, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</td></tr>
-<tr class="memdesc:a71a7403fd7d310b591f65ea02545ff1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the solutions of linear equation systems using a generalisation of Davidson's method, i.e. preconditioned Lanczos Example of simplest use:  <br /></td></tr>
-<tr class="separator:a71a7403fd7d310b591f65ea02545ff1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abf87b6391dcfaf27a9c579bb53ea1275" id="r_abf87b6391dcfaf27a9c579bb53ea1275"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#abf87b6391dcfaf27a9c579bb53ea1275">iterative_solver_optimize_initialize</a> (nq, thresh, verbosity, minimize, pname, mpicomm, algorithm, range, thresh_value, options, distributed_buffers)</td></tr>
-<tr class="memdesc:abf87b6391dcfaf27a9c579bb53ea1275"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optimization through the L-BFGS or related methods. Example of simplest use:  <br /></td></tr>
-<tr class="separator:abf87b6391dcfaf27a9c579bb53ea1275"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa52c22d7cd3b4044dd59267ef6e906c4" id="r_aa52c22d7cd3b4044dd59267ef6e906c4"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#aa52c22d7cd3b4044dd59267ef6e906c4">iterative_solver_diis_initialize</a> (nq, thresh, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)</td></tr>
-<tr class="memdesc:aa52c22d7cd3b4044dd59267ef6e906c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accelerated convergence of non-linear equations through the DIIS or related methods. Example of simplest use:  <br /></td></tr>
-<tr class="separator:aa52c22d7cd3b4044dd59267ef6e906c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeecdf9019e52952c22766ae92ac5381a" id="r_aeecdf9019e52952c22766ae92ac5381a"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#aeecdf9019e52952c22766ae92ac5381a">solve_linear_eigensystem</a> (parameters, actions, <a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>, nroot, generate_initial_guess, max_iter, max_p, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)</td></tr>
+<tr class="separator:aeecdf9019e52952c22766ae92ac5381a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8989bb32e2090205846aec3c74c99f81" id="r_a8989bb32e2090205846aec3c74c99f81"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a8989bb32e2090205846aec3c74c99f81">solve_linear_equations</a> (parameters, actions, <a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>, generate_initial_guess, max_iter, max_p, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)</td></tr>
+<tr class="separator:a8989bb32e2090205846aec3c74c99f81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5751920a690901872a85a5deb7ea72cf" id="r_a5751920a690901872a85a5deb7ea72cf"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a5751920a690901872a85a5deb7ea72cf">solve_nonlinear_equations</a> (parameters, actions, <a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>, generate_initial_guess, max_iter, thresh, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)</td></tr>
+<tr class="separator:a5751920a690901872a85a5deb7ea72cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac439937c181f062ac0ec6962331762f6" id="r_ac439937c181f062ac0ec6962331762f6"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#ac439937c181f062ac0ec6962331762f6">solve_optimization</a> (parameters, actions, <a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>, generate_initial_guess, max_iter, thresh, thresh_value, verbosity, minimize, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)</td></tr>
+<tr class="separator:ac439937c181f062ac0ec6962331762f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd3bf5f621545c6d31d0a11e2cca82d1" id="r_acd3bf5f621545c6d31d0a11e2cca82d1"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#acd3bf5f621545c6d31d0a11e2cca82d1">iterative_solver_linear_eigensystem_initialize</a> (nq, nroot, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)</td></tr>
+<tr class="memdesc:acd3bf5f621545c6d31d0a11e2cca82d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the lowest eigensolutions of a matrix. The default algorithm is Davidson's method, i.e. preconditioned Lanczos. Example of simplest use:  <br /></td></tr>
+<tr class="separator:acd3bf5f621545c6d31d0a11e2cca82d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79cb0a15923c95a50b2c315e48e93ada" id="r_a79cb0a15923c95a50b2c315e48e93ada"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a79cb0a15923c95a50b2c315e48e93ada">iterative_solver_linear_equations_initialize</a> (nq, nroot, rhs, augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)</td></tr>
+<tr class="memdesc:a79cb0a15923c95a50b2c315e48e93ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the solutions of linear equation systems using a generalisation of Davidson's method, i.e. preconditioned Lanczos Example of simplest use:  <br /></td></tr>
+<tr class="separator:a79cb0a15923c95a50b2c315e48e93ada"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a372ec163dc96547a83ddb69968f8bbb8" id="r_a372ec163dc96547a83ddb69968f8bbb8"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a372ec163dc96547a83ddb69968f8bbb8">iterative_solver_optimize_initialize</a> (nq, thresh, verbosity, minimize, pname, mpicomm, algorithm, range, thresh_value, options, distributed_buffers, q_buffer)</td></tr>
+<tr class="memdesc:a372ec163dc96547a83ddb69968f8bbb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optimization through the L-BFGS or related methods. Example of simplest use:  <br /></td></tr>
+<tr class="separator:a372ec163dc96547a83ddb69968f8bbb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a206d80621265654fb4db99f5813af45e" id="r_a206d80621265654fb4db99f5813af45e"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a206d80621265654fb4db99f5813af45e">iterative_solver_diis_initialize</a> (nq, thresh, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)</td></tr>
+<tr class="memdesc:a206d80621265654fb4db99f5813af45e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accelerated convergence of non-linear equations through the DIIS or related methods. Example of simplest use:  <br /></td></tr>
+<tr class="separator:a206d80621265654fb4db99f5813af45e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a40a3d04d226f8315ed2a57baa5d78304" id="r_a40a3d04d226f8315ed2a57baa5d78304"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceiterative__solver.html#a40a3d04d226f8315ed2a57baa5d78304">iterative_solver_finalize</a></td></tr>
 <tr class="memdesc:a40a3d04d226f8315ed2a57baa5d78304"><td class="mdescLeft">&#160;</td><td class="mdescRight">Terminate the iterative solver.  <br /></td></tr>
 <tr class="separator:a40a3d04d226f8315ed2a57baa5d78304"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -399,8 +402,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="aa52c22d7cd3b4044dd59267ef6e906c4" name="aa52c22d7cd3b4044dd59267ef6e906c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa52c22d7cd3b4044dd59267ef6e906c4">&#9670;&#160;</a></span>iterative_solver_diis_initialize()</h2>
+<a id="a206d80621265654fb4db99f5813af45e" name="a206d80621265654fb4db99f5813af45e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a206d80621265654fb4db99f5813af45e">&#9670;&#160;</a></span>iterative_solver_diis_initialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -457,7 +460,13 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">logical, intent(in), optional&#160;</td>
-          <td class="paramname"><em>distributed_buffers</em>&#160;</td>
+          <td class="paramname"><em>distributed_buffers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double precision, dimension(..), intent(inout), optional, target&#160;</td>
+          <td class="paramname"><em>q_buffer</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -479,6 +488,7 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, the parameter and action buffers that are passed to the solver hold only this process's range of each vector, as 0-based [begin, end) given by range (or the default distribution, see Iterative_Solver_Default_Range), contiguously, instead of the full vectors, and nothing is gathered by synchronize. Their size is checked. Every process must make the same choice. A Problem that is passed to Iterative_Solver_Solve must declare the same. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
   </dd>
 </dl>
@@ -645,8 +655,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a27b0502c1ae8f6b25246681c9f32ee95" name="a27b0502c1ae8f6b25246681c9f32ee95"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a27b0502c1ae8f6b25246681c9f32ee95">&#9670;&#160;</a></span>iterative_solver_linear_eigensystem_initialize()</h2>
+<a id="acd3bf5f621545c6d31d0a11e2cca82d1" name="acd3bf5f621545c6d31d0a11e2cca82d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd3bf5f621545c6d31d0a11e2cca82d1">&#9670;&#160;</a></span>iterative_solver_linear_eigensystem_initialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -721,7 +731,13 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">logical, intent(in), optional&#160;</td>
-          <td class="paramname"><em>distributed_buffers</em>&#160;</td>
+          <td class="paramname"><em>distributed_buffers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double precision, dimension(..), intent(inout), optional, target&#160;</td>
+          <td class="paramname"><em>q_buffer</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -808,14 +824,15 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, the parameter and action buffers that are passed to the solver hold only this process's range of each vector, as 0-based [begin, end) given by range (or the default distribution, see Iterative_Solver_Default_Range), contiguously, instead of the full vectors, and nothing is gathered by synchronize. Their size is checked. Every process must make the same choice. A Problem that is passed to Iterative_Solver_Solve must declare the same. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a71a7403fd7d310b591f65ea02545ff1f" name="a71a7403fd7d310b591f65ea02545ff1f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71a7403fd7d310b591f65ea02545ff1f">&#9670;&#160;</a></span>iterative_solver_linear_equations_initialize()</h2>
+<a id="a79cb0a15923c95a50b2c315e48e93ada" name="a79cb0a15923c95a50b2c315e48e93ada"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79cb0a15923c95a50b2c315e48e93ada">&#9670;&#160;</a></span>iterative_solver_linear_equations_initialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -902,7 +919,13 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">logical, intent(in), optional&#160;</td>
-          <td class="paramname"><em>distributed_buffers</em>&#160;</td>
+          <td class="paramname"><em>distributed_buffers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double precision, dimension(..), intent(inout), optional, target&#160;</td>
+          <td class="paramname"><em>q_buffer</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1016,14 +1039,15 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, the parameter and action buffers that are passed to the solver hold only this process's range of each vector, as 0-based [begin, end) given by range (or the default distribution, see Iterative_Solver_Default_Range), contiguously, instead of the full vectors, and nothing is gathered by synchronize. Their size is checked. Every process must make the same choice. A Problem that is passed to Iterative_Solver_Solve must declare the same. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="abf87b6391dcfaf27a9c579bb53ea1275" name="abf87b6391dcfaf27a9c579bb53ea1275"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abf87b6391dcfaf27a9c579bb53ea1275">&#9670;&#160;</a></span>iterative_solver_optimize_initialize()</h2>
+<a id="a372ec163dc96547a83ddb69968f8bbb8" name="a372ec163dc96547a83ddb69968f8bbb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a372ec163dc96547a83ddb69968f8bbb8">&#9670;&#160;</a></span>iterative_solver_optimize_initialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1092,7 +1116,13 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">logical, intent(in), optional&#160;</td>
-          <td class="paramname"><em>distributed_buffers</em>&#160;</td>
+          <td class="paramname"><em>distributed_buffers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double precision, dimension(..), intent(inout), optional, target&#160;</td>
+          <td class="paramname"><em>q_buffer</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1215,9 +1245,26 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">thresh_value</td><td>convergence threshold for function value </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, the parameter and action buffers that are passed to the solver hold only this process's range of each vector, as 0-based [begin, end) given by range (or the default distribution, see Iterative_Solver_Default_Range), contiguously, instead of the full vectors, and nothing is gathered by synchronize. Their size is checked. Every process must make the same choice. A Problem that is passed to Iterative_Solver_Solve must declare the same. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a0c0ac5327dd55ecee7e0f90e4420d51c" name="a0c0ac5327dd55ecee7e0f90e4420d51c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c0ac5327dd55ecee7e0f90e4420d51c">&#9670;&#160;</a></span>iterative_solver_q_slots_used()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer function, public iterative_solver::iterative_solver_q_slots_used</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The largest number of slots of the buffer q_buffer that the current solver has had in use at any time, which shows how large the buffer needs to be. Zero if the solver is not using a buffer. </p>
 
 </div>
 </div>
@@ -1480,8 +1527,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="afb7d7fac7d17a799fb47bacf44283c71" name="afb7d7fac7d17a799fb47bacf44283c71"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afb7d7fac7d17a799fb47bacf44283c71">&#9670;&#160;</a></span>solve_linear_eigensystem()</h2>
+<a id="aeecdf9019e52952c22766ae92ac5381a" name="aeecdf9019e52952c22766ae92ac5381a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeecdf9019e52952c22766ae92ac5381a">&#9670;&#160;</a></span>solve_linear_eigensystem()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1592,7 +1639,13 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">logical, intent(in), optional&#160;</td>
-          <td class="paramname"><em>distributed_buffers</em>&#160;</td>
+          <td class="paramname"><em>distributed_buffers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double precision, dimension(..), intent(inout), optional, target&#160;</td>
+          <td class="paramname"><em>q_buffer</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1616,15 +1669,16 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice.</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a3c146ce52235a9d24422725fe401689d" name="a3c146ce52235a9d24422725fe401689d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3c146ce52235a9d24422725fe401689d">&#9670;&#160;</a></span>solve_linear_equations()</h2>
+<a id="a8989bb32e2090205846aec3c74c99f81" name="a8989bb32e2090205846aec3c74c99f81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8989bb32e2090205846aec3c74c99f81">&#9670;&#160;</a></span>solve_linear_equations()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1735,7 +1789,13 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">logical, intent(in), optional&#160;</td>
-          <td class="paramname"><em>distributed_buffers</em>&#160;</td>
+          <td class="paramname"><em>distributed_buffers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double precision, dimension(..), intent(inout), optional, target&#160;</td>
+          <td class="paramname"><em>q_buffer</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1760,15 +1820,16 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice.</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="aa84ba59ddb831a3c37ce053ee237a0ec" name="aa84ba59ddb831a3c37ce053ee237a0ec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa84ba59ddb831a3c37ce053ee237a0ec">&#9670;&#160;</a></span>solve_nonlinear_equations()</h2>
+<a id="a5751920a690901872a85a5deb7ea72cf" name="a5751920a690901872a85a5deb7ea72cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5751920a690901872a85a5deb7ea72cf">&#9670;&#160;</a></span>solve_nonlinear_equations()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1855,7 +1916,13 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">logical, intent(in), optional&#160;</td>
-          <td class="paramname"><em>distributed_buffers</em>&#160;</td>
+          <td class="paramname"><em>distributed_buffers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double precision, dimension(..), intent(inout), optional, target&#160;</td>
+          <td class="paramname"><em>q_buffer</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1875,15 +1942,16 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice.</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a830ee19588581e38e12fe175666ef88f" name="a830ee19588581e38e12fe175666ef88f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a830ee19588581e38e12fe175666ef88f">&#9670;&#160;</a></span>solve_optimization()</h2>
+<a id="ac439937c181f062ac0ec6962331762f6" name="ac439937c181f062ac0ec6962331762f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac439937c181f062ac0ec6962331762f6">&#9670;&#160;</a></span>solve_optimization()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1982,7 +2050,13 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">logical, intent(in), optional&#160;</td>
-          <td class="paramname"><em>distributed_buffers</em>&#160;</td>
+          <td class="paramname"><em>distributed_buffers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double precision, dimension(..), intent(inout), optional, target&#160;</td>
+          <td class="paramname"><em>q_buffer</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -2004,7 +2078,8 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice.</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
   </dd>
 </dl>
