@@ -413,9 +413,9 @@ CONTAINS
       hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)
     USE Iterative_Solver_Problem, only : problem_class => Problem
     IMPLICIT NONE
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: actions
-    CLASS(problem_class), INTENT(inout), TARGET :: problem
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters !< the vectors of the solution, on exit the solution, and on entry the initial guess if generate_initial_guess is false
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: actions !< work space for the actions of the kernel and residuals, of the same shape as parameters
+    CLASS(problem_class), INTENT(inout), TARGET :: problem !< the problem, which provides the kernel action, preconditioner and so on
     INTEGER, INTENT(in), OPTIONAL :: nroot !< number of eigensolutions desired
     LOGICAL, OPTIONAL :: generate_initial_guess !< whether to generate an initial guess (default) or use what is passed in parameters
     INTEGER, OPTIONAL :: max_iter !< maximum number of iterations
@@ -427,7 +427,7 @@ CONTAINS
     !< One gives a summary at the end; two gives a single progress-report line each iteration.
     CHARACTER(len = *), INTENT(in), OPTIONAL :: pname !< Profiler object name
     INTEGER(KIND = mpicomm_kind), INTENT(in), OPTIONAL :: mpicomm !< MPI communicator
-    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< algorithm
+    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< name of the algorithm to use
     !> Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests
     !> that distribution: then every process must supply one, the ranges covering the whole space contiguously in
     !> rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.
@@ -473,9 +473,9 @@ end select
       hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)
     USE Iterative_Solver_Problem, only : problem_class => Problem
     IMPLICIT NONE
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: actions
-    CLASS(problem_class), INTENT(inout) :: problem
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters !< the vectors of the solution, on exit the solution, and on entry the initial guess if generate_initial_guess is false
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: actions !< work space for the actions of the kernel and residuals, of the same shape as parameters
+    CLASS(problem_class), INTENT(inout) :: problem !< the problem, which provides the kernel action, preconditioner and so on
     LOGICAL, OPTIONAL :: generate_initial_guess !< whether to generate an initial guess (default) or use what is passed in parameters
     INTEGER, OPTIONAL :: max_iter !< maximum number of iterations
     INTEGER, OPTIONAL :: max_p !< maximum dimension of generated P space
@@ -546,9 +546,9 @@ end select
       verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)
     USE Iterative_Solver_Problem, only : problem_class => Problem
     IMPLICIT NONE
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: actions
-    CLASS(problem_class), INTENT(inout), TARGET :: problem
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters !< the vectors of the solution, on exit the solution, and on entry the initial guess if generate_initial_guess is false
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: actions !< work space for the actions of the kernel and residuals, of the same shape as parameters
+    CLASS(problem_class), INTENT(inout), TARGET :: problem !< the problem, which provides the kernel action, preconditioner and so on
     LOGICAL, OPTIONAL :: generate_initial_guess !< whether to generate an initial guess (default) or use what is passed in parameters
     INTEGER, OPTIONAL :: max_iter !< maximum number of iterations
     DOUBLE PRECISION, INTENT(in), OPTIONAL :: thresh !< convergence threshold
@@ -556,7 +556,7 @@ end select
     !< One gives a summary at the end; two gives a single progress-report line each iteration.
     CHARACTER(len = *), INTENT(in), OPTIONAL :: pname !< Profiler object name
     INTEGER(KIND = mpicomm_kind), INTENT(in), OPTIONAL :: mpicomm !< MPI communicator
-    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< algorithm
+    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< name of the algorithm to use
     !> Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests
     !> that distribution: then every process must supply one, the ranges covering the whole space contiguously in
     !> rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.
@@ -595,9 +595,9 @@ end select
       verbosity, minimize, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)
     USE Iterative_Solver_Problem, only : problem_class => Problem
     IMPLICIT NONE
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: actions
-    CLASS(problem_class), INTENT(inout), TARGET :: problem
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters !< the vectors of the solution, on exit the solution, and on entry the initial guess if generate_initial_guess is false
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: actions !< work space for the actions of the kernel and residuals, of the same shape as parameters
+    CLASS(problem_class), INTENT(inout), TARGET :: problem !< the problem, which provides the kernel action, preconditioner and so on
     LOGICAL, OPTIONAL :: generate_initial_guess !< whether to generate an initial guess (default) or use what is passed in parameters
     INTEGER, OPTIONAL :: max_iter !< maximum number of iterations
     DOUBLE PRECISION, INTENT(in), OPTIONAL :: thresh !< convergence threshold
@@ -608,7 +608,7 @@ end select
     !< value, gradient and preconditioner are still those of the function being maximized.
     CHARACTER(len = *), INTENT(in), OPTIONAL :: pname !< Profiler object name
     INTEGER(KIND = mpicomm_kind), INTENT(in), OPTIONAL :: mpicomm !< MPI communicator
-    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< algorithm
+    CHARACTER(len = *), INTENT(in), OPTIONAL :: algorithm !< name of the algorithm to use
     !> Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests
     !> that distribution: then every process must supply one, the ranges covering the whole space contiguously in
     !> rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.
@@ -644,7 +644,6 @@ end select
 
   !> \brief Finds the lowest eigensolutions of a matrix. The default algorithm is Davidson's method, i.e. preconditioned Lanczos.
   !> Example of simplest use: @include LinearEigensystemExampleF.F90
-  !> Example including use of P space: @include LinearEigensystemExampleF-Pspace-mpi.F90
   SUBROUTINE Iterative_Solver_Linear_Eigensystem_Initialize(nq, nroot, thresh, thresh_value, hermitian, &
       verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)
     INTEGER, INTENT(in) :: nq !< dimension of matrix
@@ -1009,7 +1008,7 @@ end select
 
   !> \brief Accelerated convergence of non-linear equations
   !> through the DIIS or related methods.
-  !> Example of simplest use: @include DIISExampleF.F90
+  !> Example of simplest use: @include NonLinearExampleF.F90
   SUBROUTINE Iterative_Solver_DIIS_Initialize(nq, thresh, verbosity, pname, mpicomm, algorithm, range, options, &
       distributed_buffers, q_buffer)
     INTEGER, INTENT(in) :: nq !< dimension of parameter space
@@ -1211,7 +1210,7 @@ end select
   !> appropriate.
   !> \param value The value of the objective function for parameters. Used only in non-linear optimization.
   !> \return the size of the working set for the next iteration. The client is expected to apply any preconditioner to this
-  !> number of vectors in \ref action before
+  !> number of vectors in @p action before
   !> the subsequent call to Iterative_Solver_End_Iteration().
   !> In non-linear optimisation, the special value -1 can also be returned, indicating that preconditioning should not be carried out on action.
 
@@ -1302,8 +1301,8 @@ end select
   SUBROUTINE Iterative_Solver_Solution(roots, parameters, action, synchronize)
     USE iso_c_binding
     INTEGER, INTENT(in), DIMENSION(:) :: roots  !< Array containing root indices
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET :: parameters !< On exit, the solutions corresponding to \ref roots. The second dimension must be at least as large as size(roots).
-    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET :: action !< On exit, the residuals corresponding to \ref roots. The second dimension must be at least as large as size(roots).
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET :: parameters !< On exit, the solutions corresponding to @p roots. The second dimension must be at least as large as size(roots).
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET :: action !< On exit, the residuals corresponding to @p roots. The second dimension must be at least as large as size(roots).
     LOGICAL, INTENT(in), OPTIONAL :: synchronize
     !< \param synchronize Whether to synchronize any distributed storage of parameters and action before return.
     !<        Unnecessary if the client preconditioner is diagonal, but otherwise should be done.
@@ -1867,7 +1866,7 @@ end select
 
 END MODULE Iterative_Solver
 
-!> @examples LinearEigensystemExampleF.F90
+!> @example LinearEigensystemExampleF.F90
 !> This is an example of simplest use of the LinearEigensystem framework for iterative
 !> finding of the lowest few eigensolutions of a large matrix.
 

@@ -41,7 +41,7 @@ contains
   !> @param comm The MPI communicator over which the vectors are distributed. The default is the global communicator.
   !> @param distributed If present, sets the component distributed.
   subroutine set_distribution(this, borders, comm, distributed)
-    class(Problem), intent(inout) :: this
+    class(Problem), intent(inout) :: this !< the problem
     integer, dimension(:), intent(in) :: borders
     integer(c_int64_t), intent(in), optional :: comm
     logical, intent(in), optional :: distributed
@@ -79,7 +79,7 @@ contains
   !> @param d On exit, contains the diagonal elements
   !> @return Whether diagonals have been provided.
   logical function diagonals(this, d)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     double precision, intent(inout), dimension(:) :: d
     diagonals = .false.
   end function diagonals
@@ -87,7 +87,7 @@ contains
   !> @brief Apply preconditioning to a residual vector in order to predict a step towards
   !> the solution.
   !> This is a complete implementation provided that the diagonals() function is reimplemented, but can be overridden if desired.
-  !> @param residual On entry, assumed to be the residual. On exit, the negative of the
+  !> @param action On entry, assumed to be the residual. On exit, the negative of the
   !> predicted step.
   !> @param shift When called from LinearEigensystem, contains the corresponding current
   !> eigenvalue estimates for each of the parameter vectors in the set. All other solvers
@@ -98,7 +98,7 @@ contains
   !> If the problem is distributed, action and diagonals hold only this range, and the element at global index
   !> range(1)+i is the i-th element.
   subroutine precondition(this, action, shift, diagonals, range)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     double precision, intent(inout), dimension(:, :) :: action
     double precision, intent(in), dimension(:), optional :: shift
     double precision, intent(in), dimension(:), optional :: diagonals
@@ -129,12 +129,12 @@ contains
   !> @brief Calculate the residual vector. Used by non-linear solvers (NonLinearEquations,
   !> Optimize) only.
   !> @param parameters The trial solution for which the residual is to be calculated
-  !> @param resid The residual vector
+  !> @param residuals The residual vectors
   !> @param range The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver.
   !> @return In the case where the residual is an exact differential, the corresponding
   !> function value. Used by Optimize but not NonLinearEquations.
   function residual(this, parameters, residuals, range) result(value)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     integer, dimension(2), intent(in) :: range
     double precision :: value
     double precision, intent(in), dimension(:, :) :: parameters
@@ -148,7 +148,7 @@ contains
   !> @param actions The action vectors
   !> @param range The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver.
   subroutine action(this, parameters, actions, range)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     double precision, intent(in), dimension(:, :) :: parameters
     double precision, intent(inout), dimension(:, :) :: actions
     integer, dimension(2), intent(in) :: range
@@ -160,7 +160,7 @@ contains
   !> @param range The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver.
   !> @return Whether the requested instance exists
   logical function RHS(this, vector, instance, range)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     double precision, intent(inout), dimension(:) :: vector
     integer, dimension(2), intent(in) :: range
     integer, intent(in) :: instance
@@ -170,7 +170,7 @@ contains
   !> @brief Report progress at the end of each iteration, or at the end of the calculation
   !> @return .true. if the information was used, and therefore the caller should be silent. This is a complete implementation that can be used, but can be overridden if desired.
   logical function report(this, iteration, verbosity, errors, value, eigenvalues)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     integer, intent(in) :: iteration !< The iteration number if positive, or zero indicating successful convergence, or a negative number indicating failure to converge
     integer, intent(in) :: verbosity !< Expected interpretation:
     !< - 0 or less, nothing should be printed
@@ -199,7 +199,7 @@ contains
 
   !> @brief Calculate the representation of the kernel matrix in the P space. Implementation required only for linear hermitian problems for which P-space acceleration is wanted.
   function pp_action_matrix(this) result(matrix)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     double precision, dimension(:, :), allocatable :: matrix
     allocate(matrix(this%p_space%size, this%p_space%size))
     if (this%p_space%size.le.0) return
@@ -221,7 +221,7 @@ contains
   !> @param actions On exit, the computed action has been added to the original contents
   !> @param range The range of the full space for which actions should be computed.
   subroutine p_action(this, p_coefficients, actions, range)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     double precision, dimension(:, :), intent(in) :: p_coefficients
     double precision, dimension(:, :), intent(inout) :: actions
     integer, dimension(2), intent(in) :: range
@@ -246,7 +246,7 @@ contains
   !> @param parameters
   !> @return true if a vector has been provided
   logical function test_parameters(this, instance, parameters)
-    class(Problem), intent(in) :: this
+    class(Problem), intent(in) :: this !< the problem
     integer, intent(in) :: instance
     double precision, dimension(:), intent(inout) :: parameters
     test_parameters = .false.
