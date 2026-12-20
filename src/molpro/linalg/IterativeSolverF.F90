@@ -20,7 +20,7 @@ MODULE Iterative_Solver
   PUBLIC :: Iterative_Solver_Eigenvalues, Iterative_Solver_Working_Set_Eigenvalues
   PUBLIC :: Iterative_Solver_Print_Statistics
   PUBLIC :: Iterative_Solver_Solve
-  PUBLIC :: Iterative_Solver_Default_Range, Iterative_Solver_Gather
+  PUBLIC :: Iterative_Solver_Default_Range, Iterative_Solver_Gather, Iterative_Solver_Q_Slots_Used
   PUBLIC :: Iterative_Solver_Value
   PUBLIC :: Iterative_Solver_Verbosity
   INTEGER, PUBLIC, PARAMETER :: mpicomm_kind = KIND(c_int64_t)
@@ -83,6 +83,19 @@ MODULE Iterative_Solver
       INTEGER(c_int64_t), INTENT(in), VALUE :: fcomm
       INTEGER(c_size_t), INTENT(out) :: range_begin, range_end
     END SUBROUTINE IterativeSolverDefaultRange
+    SUBROUTINE IterativeSolverSetQBuffer(buffer, nslots) BIND(C, name = 'IterativeSolverSetQBuffer')
+      USE iso_c_binding
+      TYPE(c_ptr), INTENT(in), VALUE :: buffer
+      INTEGER(c_size_t), INTENT(in), VALUE :: nslots
+    END SUBROUTINE IterativeSolverSetQBuffer
+    SUBROUTINE IterativeSolverPreserveParameters(preserve) BIND(C, name = 'IterativeSolverPreserveParameters')
+      USE iso_c_binding
+      INTEGER(c_int), INTENT(in), VALUE :: preserve
+    END SUBROUTINE IterativeSolverPreserveParameters
+    FUNCTION IterativeSolverQSlotsHighWater() BIND(C, name = 'IterativeSolverQSlotsHighWater')
+      USE iso_c_binding
+      INTEGER(c_size_t) :: IterativeSolverQSlotsHighWater
+    END FUNCTION IterativeSolverQSlotsHighWater
     FUNCTION IterativeSolverBorders(borders, capacity) BIND(C, name = 'IterativeSolverBorders')
       USE iso_c_binding
       INTEGER(c_size_t) :: IterativeSolverBorders
@@ -201,11 +214,43 @@ CONTAINS
   END SUBROUTINE initial_range
 
   !> @private
-  !> @brief To be called at the end of an Initialize function: records whether the caller's buffers are distributed
-  SUBROUTINE finish_initialize(distributed)
+  !> @brief To be called at the end of an Initialize function: records whether the caller's buffers are distributed, and
+  !> hands the solver the buffer in which to keep its Q vectors
+  SUBROUTINE finish_initialize(caller, distributed, q_buffer)
+    CHARACTER(len = *), INTENT(in) :: caller
     LOGICAL, INTENT(in) :: distributed
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     IF (distributed) CALL IterativeSolverSetDistributedBuffers(1_c_int)
+    IF (PRESENT(q_buffer)) CALL set_q_buffer(caller, q_buffer)
   END SUBROUTINE finish_initialize
+
+  !> @private
+  !> @brief Gives the solver the buffer q_buffer, of (size of this process's range, number of slots), to keep its Q
+  !> vectors in instead of files. The buffer is checked, and the solver stops if it is too small for the algorithm.
+  SUBROUTINE set_q_buffer(caller, q_buffer)
+    CHARACTER(len = *), INTENT(in) :: caller
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET :: q_buffer
+    INTEGER, DIMENSION(2) :: r
+    INTEGER(c_size_t) :: nlocal
+    r = Iterative_Solver_Range()
+    nlocal = INT(r(2) - r(1), c_size_t)
+    IF (RANK(q_buffer) .NE. 2) &
+        ERROR STOP caller // ': q_buffer must have two dimensions, the size of this process''s range of a vector and the number of slots'
+    IF (.NOT. IS_CONTIGUOUS(q_buffer)) &
+        ERROR STOP caller // ': q_buffer must be contiguous, since the solver keeps using it until it is finalized'
+    SELECT RANK (q_buffer)
+    RANK (2)
+      CALL check_buffer(caller, 'q_buffer', q_buffer, nlocal, INT(SIZE(q_buffer, 2), c_size_t), .TRUE.)
+      CALL IterativeSolverSetQBuffer(C_LOC(q_buffer), INT(SIZE(q_buffer, 2), c_size_t))
+    END SELECT
+  END SUBROUTINE set_q_buffer
+
+  !> @brief The largest number of slots of the buffer q_buffer that the current solver has had in use at any time,
+  !> which shows how large the buffer needs to be. Zero if the solver is not using a buffer.
+  FUNCTION Iterative_Solver_Q_Slots_Used()
+    INTEGER :: Iterative_Solver_Q_Slots_Used
+    Iterative_Solver_Q_Slots_Used = INT(IterativeSolverQSlotsHighWater())
+  END FUNCTION Iterative_Solver_Q_Slots_Used
 
   !> @private
   !> @brief Dimension of the whole space for the Solve_* functions: given, or the first dimension of the buffers
@@ -365,7 +410,7 @@ CONTAINS
   END SUBROUTINE set_mpicomm_compute
   SUBROUTINE Solve_Linear_Eigensystem(parameters, actions, problem, nroot, generate_initial_guess, max_iter, max_p, &
       thresh, thresh_value, &
-      hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)
+      hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)
     USE Iterative_Solver_Problem, only : problem_class => Problem
     IMPLICIT NONE
     DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters
@@ -395,13 +440,18 @@ CONTAINS
     !> problem must have been declared distributed (Problem%distributed), so that its methods get ranges too. Their
     !> sizes are checked. Every process must make the same choice.
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
+    !> A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a
+    !> vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver
+    !> limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm.
+    !> Iterative_Solver_Q_Slots_Used() reports how many were used.
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     logical :: guess
     integer :: i
     integer, dimension(2) :: range_
     range_ = requested_range(problem, range)
     call Iterative_Solver_Linear_Eigensystem_Initialize( &
         full_dimension('Solve_Linear_Eigensystem', parameters, nq, distributed_buffers), nroot, thresh, thresh_value, &
-        hermitian, verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers)
+        hermitian, verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers, q_buffer)
     if (present(range)) range = range_
     if (m_nroot.le.0) return
     guess = .true.
@@ -420,7 +470,7 @@ end select
 
   SUBROUTINE Solve_Linear_Equations(parameters, actions, problem, generate_initial_guess, max_iter, max_p, &
       augmented_hessian, thresh, thresh_value, &
-      hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)
+      hermitian, verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)
     USE Iterative_Solver_Problem, only : problem_class => Problem
     IMPLICIT NONE
     DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters
@@ -453,6 +503,11 @@ end select
     !> problem must have been declared distributed (Problem%distributed), so that its methods get ranges too. Their
     !> sizes are checked. Every process must make the same choice.
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
+    !> A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a
+    !> vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver
+    !> limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm.
+    !> Iterative_Solver_Q_Slots_Used() reports how many were used.
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     DOUBLE PRECISION, DIMENSION(1) :: rhs
     DOUBLE PRECISION, POINTER, DIMENSION(:) :: buffer_1
     logical :: guess
@@ -463,7 +518,7 @@ end select
     call Iterative_Solver_Linear_Equations_Initialize( &
         full_dimension('Solve_Linear_Equations', parameters, nq, distributed_buffers), int(m_nroot), rhs, &
         augmented_hessian, thresh, thresh_value, &
-        hermitian, verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers)
+        hermitian, verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers, q_buffer)
     if (present(range)) range = range_
     ! the first dimension of the buffers is the whole space, or only this process's range if they are distributed
     call c_f_pointer(c_loc(actions), buffer_1, [ubound(actions, 1) - lbound(actions, 1) + 1]) ! not parameters, which may hold the initial guess
@@ -488,7 +543,7 @@ end select
 
   SUBROUTINE Solve_Nonlinear_Equations(parameters, actions, problem, generate_initial_guess, max_iter, &
       thresh, &
-      verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)
+      verbosity, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)
     USE Iterative_Solver_Problem, only : problem_class => Problem
     IMPLICIT NONE
     DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters
@@ -514,12 +569,17 @@ end select
     !> problem must have been declared distributed (Problem%distributed), so that its methods get ranges too. Their
     !> sizes are checked. Every process must make the same choice.
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
+    !> A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a
+    !> vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver
+    !> limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm.
+    !> Iterative_Solver_Q_Slots_Used() reports how many were used.
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     logical :: guess
     integer, dimension(2) :: range_
     range_ = requested_range(problem, range)
     call Iterative_Solver_DIIS_Initialize( &
         full_dimension('Solve_Nonlinear_Equations', parameters, nq, distributed_buffers), thresh, &
-        verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers)
+        verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers, q_buffer)
     if (present(range)) range = range_
     m_nroot = 1
     guess = .true.
@@ -532,7 +592,7 @@ end select
 
   SUBROUTINE Solve_Optimization(parameters, actions, problem, generate_initial_guess, max_iter, &
       thresh, thresh_value, &
-      verbosity, minimize, pname, mpicomm, algorithm, range, options, nq, distributed_buffers)
+      verbosity, minimize, pname, mpicomm, algorithm, range, options, nq, distributed_buffers, q_buffer)
     USE Iterative_Solver_Problem, only : problem_class => Problem
     IMPLICIT NONE
     DOUBLE PRECISION, DIMENSION(..), INTENT(inout), target :: parameters
@@ -561,12 +621,17 @@ end select
     !> problem must have been declared distributed (Problem%distributed), so that its methods get ranges too. Their
     !> sizes are checked. Every process must make the same choice.
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
+    !> A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a
+    !> vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver
+    !> limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm.
+    !> Iterative_Solver_Q_Slots_Used() reports how many were used.
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     logical :: guess
     integer, dimension(2) :: range_
     range_ = requested_range(problem, range)
     call Iterative_Solver_Optimize_Initialize( &
         full_dimension('Solve_Optimization', parameters, nq, distributed_buffers), thresh, &
-        verbosity, minimize, pname, mpicomm, algorithm, range_, thresh_value, options, distributed_buffers)
+        verbosity, minimize, pname, mpicomm, algorithm, range_, thresh_value, options, distributed_buffers, q_buffer)
     if (present(range)) range = range_
     m_nroot = 1
     guess = .true.
@@ -581,7 +646,7 @@ end select
   !> Example of simplest use: @include LinearEigensystemExampleF.F90
   !> Example including use of P space: @include LinearEigensystemExampleF-Pspace-mpi.F90
   SUBROUTINE Iterative_Solver_Linear_Eigensystem_Initialize(nq, nroot, thresh, thresh_value, hermitian, &
-      verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)
+      verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)
     INTEGER, INTENT(in) :: nq !< dimension of matrix
     INTEGER, INTENT(in) :: nroot !< number of eigensolutions desired
     DOUBLE PRECISION, INTENT(in), OPTIONAL :: thresh !< Convergence threshold
@@ -602,6 +667,11 @@ end select
     !> contiguously, instead of the full vectors, and nothing is gathered by synchronize. Their size is checked.
     !> Every process must make the same choice. A Problem that is passed to Iterative_Solver_Solve must declare the same.
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
+    !> A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a
+    !> vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver
+    !> limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm.
+    !> Iterative_Solver_Q_Slots_Used() reports how many were used.
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     INTERFACE
       SUBROUTINE Iterative_Solver_Linear_Eigensystem_InitializeC(nq, nroot, range_begin, range_end, thresh, thresh_value, &
           hermitian, verbosity, pname, mpicomm, algorithm, options &
@@ -679,7 +749,7 @@ end select
     CALL Iterative_Solver_Linear_Eigensystem_InitializeC(m_nq, m_nroot, m_range_begin, m_range_end, &
         threshC, thresh_valueC, &
         hermitianC, verbosityC, pnameC, mpicommC, algorithmC, optionsC)
-    CALL finish_initialize(distributed)
+    CALL finish_initialize('Iterative_Solver_Linear_Eigensystem_Initialize', distributed, q_buffer)
     IF (PRESENT(range)) THEN
       range(1) = int(m_range_begin)
       range(2) = int(m_range_end)
@@ -690,7 +760,7 @@ end select
   !> Example of simplest use: @include LinearEquationsExampleF.F90
   !! Example including use of P space: include LinearEquationsExampleF-Pspace.F90
   SUBROUTINE Iterative_Solver_Linear_Equations_Initialize(nq, nroot, rhs, augmented_hessian, thresh, thresh_value, &
-      hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers)
+      hermitian, verbosity, pname, mpicomm, algorithm, range, options, distributed_buffers, q_buffer)
     INTEGER, INTENT(in) :: nq !< dimension of matrix
     INTEGER, INTENT(in) :: nroot !< number of eigensolutions desired
     !> the constant right-hand-side of each equation system, as nq elements for each of the nroot systems, or, if
@@ -718,6 +788,11 @@ end select
     !> contiguously, instead of the full vectors, and nothing is gathered by synchronize. Their size is checked.
     !> Every process must make the same choice. A Problem that is passed to Iterative_Solver_Solve must declare the same.
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
+    !> A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a
+    !> vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver
+    !> limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm.
+    !> Iterative_Solver_Q_Slots_Used() reports how many were used.
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     INTERFACE
       SUBROUTINE Iterative_Solver_Linear_Equations_InitializeC(nq, nroot, range_begin, range_end, rhs, &
           augmented_hessian, thresh, thresh_value, hermitian, verbosity, pname, mpicomm, algorithm, options) &
@@ -799,12 +874,13 @@ end select
     ENDIF
     CALL check_buffer('Iterative_Solver_Linear_Equations_Initialize', 'rhs', rhs, &
         MERGE(m_range_end - m_range_begin, m_nq, distributed), m_nroot, distributed)
-    ! distributed right-hand sides can be read only once the solver knows that they are
-    IF (distributed) THEN
+    ! distributed right-hand sides can be read only once the solver knows that they are, and the solver copies them into
+    ! Q vectors, which are to be in the buffer if there is one
+    IF (distributed .OR. PRESENT(q_buffer)) THEN
       CALL Iterative_Solver_Linear_Equations_InitializeC(m_nq, m_nroot, m_range_begin, m_range_end, &
           c_null_ptr, augmented_hessianC, threshC, thresh_valueC, hermitianC, verbosityC, pnameC, mpicommC, &
           algorithmC, optionsC)
-      CALL finish_initialize(distributed)
+      CALL finish_initialize('Iterative_Solver_Linear_Equations_Initialize', distributed, q_buffer)
       IF (m_nroot .GT. 0) CALL Iterative_Solver_Add_Equations(rhs)
     ELSE
       CALL Iterative_Solver_Linear_Equations_InitializeC(m_nq, m_nroot, m_range_begin, m_range_end, &
@@ -821,7 +897,7 @@ end select
   !> through the L-BFGS or related methods.
   !> Example of simplest use: @include NonLinearExampleF.F90
   SUBROUTINE Iterative_Solver_Optimize_Initialize(nq, thresh, verbosity, minimize, pname, mpicomm, algorithm, range, &
-      thresh_value, options, distributed_buffers)
+      thresh_value, options, distributed_buffers, q_buffer)
     INTEGER, INTENT(in) :: nq !< dimension of parameter space
     DOUBLE PRECISION, INTENT(in), OPTIONAL :: thresh !< convergence threshold
     INTEGER, INTENT(in), OPTIONAL :: verbosity !< how much to print. Default is zero, which prints nothing except errors.
@@ -842,6 +918,11 @@ end select
     !> contiguously, instead of the full vectors, and nothing is gathered by synchronize. Their size is checked.
     !> Every process must make the same choice. A Problem that is passed to Iterative_Solver_Solve must declare the same.
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
+    !> A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a
+    !> vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver
+    !> limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm.
+    !> Iterative_Solver_Q_Slots_Used() reports how many were used.
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     INTERFACE
       !            extern "C" void IterativeSolverOptimizeInitialize(size_t n, size_t* range_begin, size_t* range_end, double thresh,
       !                double thresh_value, int verbosity, int minimize, const char* fname,
@@ -919,7 +1000,7 @@ end select
     ENDIF
     CALL Iterative_Solver_Optimize_InitializeC(m_nq, m_range_begin, m_range_end, threshC, thresh_valueC, verbosityC, &
         minimizeC, pnameC, mpicommC, algorithmC, optionsC)
-    CALL finish_initialize(distributed)
+    CALL finish_initialize('Iterative_Solver_Optimize_Initialize', distributed, q_buffer)
     IF (PRESENT(range)) THEN
       range(1) = int(m_range_begin)
       range(2) = int(m_range_end)
@@ -930,7 +1011,7 @@ end select
   !> through the DIIS or related methods.
   !> Example of simplest use: @include DIISExampleF.F90
   SUBROUTINE Iterative_Solver_DIIS_Initialize(nq, thresh, verbosity, pname, mpicomm, algorithm, range, options, &
-      distributed_buffers)
+      distributed_buffers, q_buffer)
     INTEGER, INTENT(in) :: nq !< dimension of parameter space
     DOUBLE PRECISION, INTENT(in), OPTIONAL :: thresh !< convergence threshold
     INTEGER, INTENT(in), OPTIONAL :: verbosity !< how much to print. Default is zero, which prints nothing except errors.
@@ -948,6 +1029,11 @@ end select
     !> contiguously, instead of the full vectors, and nothing is gathered by synchronize. Their size is checked.
     !> Every process must make the same choice. A Problem that is passed to Iterative_Solver_Solve must declare the same.
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
+    !> A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a
+    !> vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver
+    !> limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm.
+    !> Iterative_Solver_Q_Slots_Used() reports how many were used.
+    DOUBLE PRECISION, DIMENSION(..), INTENT(inout), TARGET, OPTIONAL :: q_buffer
     INTERFACE
       SUBROUTINE Iterative_Solver_DIIS_InitializeC(nq, range_begin, range_end, thresh, verbosity, &
           pname, mpicomm, algorithm, options) BIND(C, name = 'IterativeSolverNonLinearEquationsInitialize')
@@ -1012,7 +1098,7 @@ end select
     ENDIF
     CALL Iterative_Solver_DIIS_InitializeC(m_nq, m_range_begin, m_range_end, threshC, verbosityC, &
         pnameC, mpicommC, algorithmC, optionsC)
-    CALL finish_initialize(distributed)
+    CALL finish_initialize('Iterative_Solver_DIIS_Initialize', distributed, q_buffer)
     IF (PRESENT(range)) THEN
       range(1) = int(m_range_begin)
       range(2) = int(m_range_end)
@@ -1535,6 +1621,12 @@ end select
     end if
     use_diagonals = problem%diagonals(actions_(:, 1))
     if (use_diagonals) call IterativeSolverSetDiagonals(actions_(:, 1))
+    ! the buffer of parameters is used as scratch space only to hand the diagonals to the preconditioner
+    if (use_diagonals) then
+      call IterativeSolverPreserveParameters(0_c_int)
+    else
+      call IterativeSolverPreserveParameters(1_c_int)
+    end if
     if (verbosity .ge. 3) write (6, *) &
         'IterativeSolver_Solve nonlinear=', IterativeSolverNonLinear(), ' use_diagonals=', use_diagonals
     if (IterativeSolverNonLinear() .eq.0 .and. present(max_p) .and. problem%p_space%size.le.0) then

@@ -7,10 +7,12 @@
 
 #include <algorithm>
 #include <iterator>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace molpro::linalg::itsolv {
@@ -20,11 +22,15 @@ namespace molpro::linalg::itsolv {
  * The matrix A must be Hermitian and positive definite, as must the preconditioner, which is that of the Problem,
  * i.e. by default division by the diagonal elements of A. Unlike LinearEquationsDavidson, which keeps all its vectors,
  * only the solution, residual and search direction of each equation are stored, so memory use does not grow with the
- * number of iterations. For a single equation and a zero initial guess, in exact arithmetic the iterates are those of
- * LinearEquationsDavidson without any limit on its subspace. With a non-zero guess, LinearEquationsDavidson also keeps
- * the guess in its subspace and scales it freely, which can save an iteration or two. Several equations are solved
- * independently of each other, in the same iterations, whereas LinearEquationsDavidson shares its subspace between
- * them, which can save more.
+ * number of iterations. The right-hand sides are turned into the initial residuals by the first call of add_vector(),
+ * so that at most three Q vectors per equation exist at any time, and only two if the search directions are kept in
+ * the parameters buffer, see set_search_directions_in_parameters(); then an equation that leaves the working set before
+ * converging, because there are fewer parameters than equations, restarts from its preconditioned residual when it
+ * returns. For a single equation and a
+ * zero initial guess, in exact arithmetic the iterates are those of LinearEquationsDavidson without any limit on its
+ * subspace. With a non-zero guess, LinearEquationsDavidson also keeps the guess in its subspace and scales it freely,
+ * which can save an iteration or two. Several equations are solved independently of each other, in the same iterations,
+ * whereas LinearEquationsDavidson shares its subspace between them, which can save more.
  *
  * The first parameters given to the solver are the initial guesses of the solutions; equations for which none are
  * given start from zero. The residual is scaled down by the norm of the right-hand side, as in LinearEquationsDavidson.
@@ -64,6 +70,26 @@ public:
   void add_equations(const R& rhs) override { add_equations(cwrap_arg(rhs)); }
   void add_equations(const std::vector<R>& rhs) override { add_equations(cwrap(rhs)); }
 
+  /*!
+   * @brief Keeps the search directions in the parameters, instead of in Q vectors of their own, so that only the
+   * solution and residual of each equation are stored
+   *
+   * The parameters given to add_vector() are the search directions that end_iteration() returned, and end_iteration()
+   * updates them in place, so the caller has to leave the parameters alone between the two calls, and keep them
+   * between end_iteration() and the next add_vector(), instead of using them as scratch space. solve() does so unless
+   * the problem provides diagonals(), which it hands to the preconditioner in parameters[0]. The default is to store
+   * the search directions, which makes no demands on the caller.
+   * @throws std::logic_error once the iterations have started
+   */
+  void set_search_directions_in_parameters(bool in_parameters) {
+    if (!m_x.empty())
+      throw std::logic_error("LinearEquationsPCG: the storage of the search directions cannot be changed once the "
+                             "iterations have started");
+    m_p_in_parameters = in_parameters;
+  }
+  bool search_directions_in_parameters() const { return m_p_in_parameters; }
+
+  //! The right-hand sides, which are released by the first call of add_vector(), after which there are none
   CVecRef<Q> rhs() const override { return cwrap(m_rhs); }
 
   //! Only the Hermitian case is supported
@@ -90,7 +116,8 @@ public:
    *
    * The first call takes initial guesses and the actions of A on them. Every further call takes the search directions
    * returned by end_iteration() and the actions of A on them. On exit, actions holds the residuals of the working
-   * set, which are to be preconditioned before they are given to end_iteration(); parameters is undefined.
+   * set, which are to be preconditioned before they are given to end_iteration(); parameters is undefined, unless
+   * the search directions are kept in it, in which case it is unchanged and must remain so until end_iteration()
    *
    * @return the size of the new working set
    */
@@ -99,10 +126,12 @@ public:
     const auto nW = this->n_added_vectors(parameters);
     if (actions.size() < nW)
       throw std::invalid_argument("LinearEquationsPCG::add_vector(): fewer actions than parameters");
+    // the parameters are those of the working set that end_iteration() last returned
+    m_added_working_set = this->m_working_set;
     if (m_x.empty())
       initialise(parameters, actions, nW);
     else
-      step(actions, nW);
+      step(parameters, actions, nW);
     auto& handlers = *this->m_handlers;
     this->m_working_set = detail::select_working_set(std::min(parameters.size(), actions.size()), this->m_errors,
                                                      this->m_convergence_threshold, this->m_value_errors,
@@ -136,16 +165,20 @@ public:
                                  std::to_string(rz[i]) + " for equation " + std::to_string(working_set[i]) +
                                  "; the preconditioned residual must keep the sign of the residual");
     }
-    for (size_t i = 0; i < working_set.size(); ++i) {
-      const auto root = working_set[i];
-      if (m_p[root]) {
-        handlers.qq().scal(rz[i] / m_rz[root], *m_p[root]);
-        handlers.qr().axpy(1, action[i], *m_p[root]);
-      } else
-        m_p[root].emplace(handlers.qr().copy(action[i]));
-      m_rz[root] = rz[i];
-      handlers.rq().copy(parameters[i], *m_p[root]);
-    }
+    if (m_p_in_parameters)
+      update_search_directions_in_parameters(parameters, action, rz);
+    else
+      for (size_t i = 0; i < working_set.size(); ++i) {
+        const auto root = working_set[i];
+        if (m_p[root]) {
+          handlers.qq().scal(rz[i] / m_rz[root], *m_p[root]);
+          handlers.qr().axpy(1, action[i], *m_p[root]);
+        } else
+          m_p[root].emplace(handlers.qr().copy(action[i]));
+        m_p_given[root] = true;
+        m_rz[root] = rz[i];
+        handlers.rq().copy(parameters[i], *m_p[root]);
+      }
     this->m_stats->iterations++;
     read_handler_counts(this->m_stats, this->m_handlers);
     this->m_end_iteration_needed = false;
@@ -205,7 +238,10 @@ public:
 
 protected:
   //! Adds the right-hand sides provided by problem
-  void prepare_solve(const Problem<R>& problem, const VecRef<R>& actions) override {
+  void prepare_solve(const Problem<R>& problem, const VecRef<R>& actions, bool use_diagonals) override {
+    // solve() leaves the parameters alone, except to hand the diagonals to the preconditioner
+    if (m_x.empty())
+      m_p_in_parameters = !use_diagonals;
     R& vector = actions[0];
     for (unsigned int instance = 0; problem.RHS(vector, instance); ++instance)
       add_equations(vector);
@@ -222,19 +258,22 @@ private:
     const auto nroots = m_rhs.size();
     // the working set is all equations, so that the parameters belong to the first ones
     for (size_t root = 0; root < nroots; ++root) {
-      if (root < nW) {
+      // the right-hand side becomes the residual, so that no more than two Q vectors per equation are needed
+      if (root < nW)
         m_x.emplace_back(handlers.qr().copy(parameters[root]));
-        m_g.emplace_back(handlers.qr().copy(actions[root]));
-        handlers.qq().axpy(-1, m_rhs[root], m_g.back());
-      } else {
+      else {
         m_x.emplace_back(handlers.qq().copy(m_rhs[root]));
         handlers.qq().fill(0, m_x.back());
-        m_g.emplace_back(handlers.qq().copy(m_rhs[root]));
-        handlers.qq().scal(-1, m_g.back());
       }
+      m_g.emplace_back(std::move(m_rhs[root]));
+      handlers.qq().scal(-1, m_g.back());
+      if (root < nW)
+        handlers.qr().axpy(1, actions[root], m_g.back());
     }
     m_p.resize(nroots);
+    m_p_given.assign(nroots, false);
     m_rz.assign(nroots, 0);
+    m_rhs.clear(); // only the norms are needed from here on; the vectors themselves were moved to the residuals
     this->m_stats->q_creations += 2 * nroots;
     this->m_errors.assign(nroots, 0);
     for (size_t root = 0; root < nroots; ++root)
@@ -242,17 +281,18 @@ private:
   }
 
   //! Moves the solutions and residuals of the working set along their search directions
-  void step(const VecRef<R>& actions, const size_t nW) {
+  void step(const VecRef<R>& parameters, const VecRef<R>& actions, const size_t nW) {
     auto& handlers = *this->m_handlers;
     const auto& working_set = this->m_working_set;
     // checked before anything changes
     auto curvature = std::vector<value_type_abs>(nW);
     for (size_t i = 0; i < nW; ++i) {
       const auto root = working_set[i];
-      if (!m_p[root])
+      if (!m_p_given[root])
         throw std::logic_error("LinearEquationsPCG::add_vector(): no search direction was given out for equation " +
                                std::to_string(root));
-      curvature[i] = real_part(handlers.qr().dot(*m_p[root], actions[i]));
+      curvature[i] = real_part(m_p_in_parameters ? handlers.rr().dot(parameters[i], actions[i])
+                                                 : handlers.qr().dot(*m_p[root], actions[i]));
       if (!(curvature[i] > 0))
         throw std::runtime_error("LinearEquationsPCG: the matrix is not positive definite, <p|A|p> = " +
                                  std::to_string(curvature[i]) + " for equation " + std::to_string(root));
@@ -260,9 +300,72 @@ private:
     for (size_t i = 0; i < nW; ++i) {
       const auto root = working_set[i];
       const auto alpha = value_type(m_rz[root] / curvature[i]);
-      handlers.qq().axpy(-alpha, *m_p[root], m_x[root]);
+      if (m_p_in_parameters)
+        handlers.qr().axpy(-alpha, parameters[i], m_x[root]);
+      else
+        handlers.qq().axpy(-alpha, *m_p[root], m_x[root]);
       handlers.qr().axpy(-alpha, actions[i], m_g[root]);
       update_error(root);
+    }
+  }
+
+  /*!
+   * @brief Updates the search directions in the parameters, in which those of the equations that were in the previous
+   * working set are, and puts the new search directions in the places of the new working set
+   *
+   * The search directions that stay in the working set are updated where they are, and equations that return to it
+   * after having left it restart from the preconditioned residual. Those that change their place are
+   * then copied, in an order in which no search direction that is still needed is overwritten, which exists because
+   * the equations keep their order. This needs no vector other than the parameters.
+   */
+  void update_search_directions_in_parameters(const VecRef<R>& parameters, const VecRef<R>& action,
+                                              const std::vector<value_type_abs>& rz) {
+    auto& handlers = *this->m_handlers;
+    const auto& working_set = this->m_working_set;
+    const auto& previous = m_added_working_set;
+    constexpr size_t none = std::numeric_limits<size_t>::max();
+    // the place in the parameters of the search direction that each equation of the new working set had, if any
+    auto from = std::vector<size_t>(working_set.size(), none);
+    for (size_t j = 0; j < working_set.size(); ++j) {
+      const auto root = working_set[j];
+      // an equation that was not in the previous working set has lost its search direction, and restarts from the
+      // preconditioned residual
+      const auto found = std::find(previous.begin(), previous.end(), root);
+      if (!m_p_given[root] || found == previous.end())
+        continue;
+      if (size_t(found - previous.begin()) >= parameters.size())
+        throw std::logic_error("LinearEquationsPCG::end_iteration(): the search direction of equation " +
+                               std::to_string(root) + " is not in the parameters");
+      from[j] = found - previous.begin();
+      handlers.rr().scal(value_type(rz[j] / m_rz[root]), parameters[from[j]]);
+      handlers.rr().axpy(1, action[j], parameters[from[j]]);
+    }
+    // a search direction can move once nothing that is still to move needs the place that it moves to
+    auto pending = std::vector<bool>(working_set.size(), false);
+    for (size_t j = 0; j < working_set.size(); ++j)
+      pending[j] = from[j] != none && from[j] != j;
+    for (bool moved = true; moved;) {
+      moved = false;
+      for (size_t j = 0; j < working_set.size(); ++j) {
+        if (!pending[j])
+          continue;
+        bool needed = false;
+        for (size_t k = 0; k < working_set.size(); ++k)
+          needed = needed || (pending[k] && k != j && from[k] == j);
+        if (needed)
+          continue;
+        handlers.rr().copy(parameters[j], parameters[from[j]]);
+        pending[j] = false;
+        moved = true;
+      }
+    }
+    for (size_t j = 0; j < working_set.size(); ++j) {
+      if (pending[j])
+        throw std::logic_error("LinearEquationsPCG::end_iteration(): the search directions cannot be rearranged");
+      if (from[j] == none)
+        handlers.rr().copy(parameters[j], action[j]);
+      m_p_given[working_set[j]] = true;
+      m_rz[working_set[j]] = rz[j];
     }
   }
 
@@ -283,11 +386,14 @@ private:
       throw std::runtime_error("asking for more roots than there are solutions");
   }
 
-  std::vector<Q> m_rhs;                   //!< right-hand sides
+  std::vector<Q> m_rhs;                   //!< right-hand sides, until the first add_vector()
   std::vector<value_type_abs> m_rhs_norm; //!< their norms
   std::vector<Q> m_x;                     //!< current solutions
   std::vector<Q> m_g;                     //!< current residuals, A x - b, not scaled
-  std::vector<std::optional<Q>> m_p;      //!< current search directions, once given out
+  std::vector<std::optional<Q>> m_p;      //!< current search directions, once given out, unless in the parameters
+  std::vector<bool> m_p_given;            //!< whether a search direction has been given out for each equation
+  bool m_p_in_parameters = false;         //!< whether the search directions are kept in the parameters
+  std::vector<int> m_added_working_set;   //!< working set of the parameters passed to the last add_vector()
   std::vector<value_type_abs> m_rz;       //!< <g|M^-1 g> belonging to the search directions
 };
 

@@ -83,6 +83,39 @@ extern "C" void IterativeSolverSetDistributedBuffers(int distributed);
 //! Whether the current instance has distributed buffers
 extern "C" int IterativeSolverDistributedBuffers();
 
+/*!
+ * @brief Keep the Q vectors of the current instance in memory, in the buffer given, instead of in files
+ *
+ * The buffer holds nslots slots, each the size of this process's range of a vector, contiguously, so it has
+ * nslots*(range_end - range_begin) elements. It has to stay allocated until the instance is finalized. Must be called
+ * after Initialize and before any vector or right-hand side is passed.
+ *
+ * The solver fits itself to the slots when it is first given vectors, which is when the number of roots is known. The
+ * Q space of the Davidson, BFGS and DIIS solvers is limited to what the slots allow, if that is less than its maximum
+ * size, and an exception is thrown if there are too few slots for the algorithm. These are the slots in use at any
+ * time:
+ * - two for each vector of the Q space, of which there must be at least one for BFGS and DIIS
+ * - Davidson eigensystem: six for each root; Davidson linear equations: seven for each right-hand side
+ * - PCG: three for each equation, and nothing else, or two if IterativeSolverPreserveParameters() was called
+ *
+ * The use by other algorithms, e.g. RSPT, is not bounded, and it is an exception when the slots run out.
+ */
+extern "C" void IterativeSolverSetQBuffer(double* buffer, size_t nslots);
+
+/*!
+ * @brief Promise that the parameters buffers are neither used as scratch space nor otherwise changed by the caller
+ * from IterativeSolverAddVector() until the next IterativeSolverAddVector(), i.e. through EndIteration().
+ *
+ * The PCG algorithm then keeps its search directions in the parameters buffers, instead of in Q vectors, which needs
+ * two rather than three slots of the buffer for the Q vectors for each equation. Must be called before any vector is
+ * passed. Other algorithms ignore it. The default is not to preserve them.
+ */
+extern "C" void IterativeSolverPreserveParameters(int preserve);
+
+//! The largest number of slots of the buffer for the Q vectors that the current instance has had in use at any time, or
+//! zero if it has no such buffer
+extern "C" size_t IterativeSolverQSlotsHighWater();
+
 //! Add the right-hand side of one more set of linear equations to the current instance
 extern "C" void IterativeSolverAddEquation(double* rhs);
 

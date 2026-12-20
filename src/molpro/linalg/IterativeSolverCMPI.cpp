@@ -23,6 +23,8 @@
 // selection below resolves to; putting it in an #else left it undeclared in precisely
 // those builds that do have HDF5.
 #include <molpro/linalg/array/DistrArrayFile.h>
+#include <molpro/linalg/array/DistrArraySlot.h>
+#include <molpro/linalg/array/DistrArrayTemp.h>
 #ifdef LINEARALGEBRA_ARRAY_HDF5
 #include <molpro/linalg/array/DistrArrayHDF5.h>
 #endif
@@ -34,6 +36,7 @@
 #include <molpro/linalg/array/util/gather_all.h>
 #include <molpro/linalg/itsolv/LinearEigensystemDavidson.h>
 #include <molpro/linalg/itsolv/LinearEquationsDavidson.h>
+#include <molpro/linalg/itsolv/LinearEquationsPCG.h>
 #include <molpro/linalg/itsolv/SolverFactory.h>
 #include <molpro/linalg/itsolv/wrap.h>
 #include <molpro/linalg/itsolv/Logger.h>
@@ -56,12 +59,12 @@ using molpro::linalg::itsolv::wrap;
 
 // using Rvector = molpro::linalg::array::DistrArrayMPI3;
 using Rvector = molpro::linalg::array::DistrArraySpan;
-// Not LINEARALGEBRA_ARRAY_HDF5: see the note on the includes above. Flat files are
-// the faster choice here, so this resolves to DistrArrayFile unless someone opts in.
+// Not LINEARALGEBRA_ARRAY_HDF5: see the note on the includes above. The Q space is held in flat files, or in memory in
+// a buffer provided by the caller (see IterativeSolverSetQBuffer), unless someone opts in to HDF5.
 #ifdef LINEARALGEBRA_Q_HDF5
 using Qvector = molpro::linalg::array::DistrArrayHDF5;
 #else
-using Qvector = molpro::linalg::array::DistrArrayFile;
+using Qvector = molpro::linalg::array::DistrArrayTemp;
 #endif
 using Pvector = std::map<size_t, double>;
 // instantiate the factory
@@ -78,15 +81,38 @@ using molpro::linalg::itsolv::VecRef;
 // finalizes solvers in last-in-first-out order (the Fortran interface) never needs to select explicitly.
 
 namespace {
+//! Where new Q vectors are put: in the slots of a buffer of the caller if there is one, otherwise in files. It is
+//! shared with the array handlers of the solver, which create the Q vectors, so that it can be set after the solver.
+struct QStorage {
+  std::shared_ptr<molpro::linalg::array::SlotPool> pool;
+};
+
+//! The array handlers of the solver, which create the Q vectors in storage
+std::shared_ptr<ArrayHandlers<Rvector, Qvector, Pvector>> make_handlers(const std::shared_ptr<QStorage>& storage) {
+#ifdef LINEARALGEBRA_Q_HDF5
+  return std::make_shared<ArrayHandlers<Rvector, Qvector, Pvector>>();
+#else
+  using namespace molpro::linalg::array;
+  auto qq = std::make_shared<ArrayHandlerDDisk<Qvector, Qvector>>(
+      [storage](const Qvector& source) { return Qvector::CreateTempCopy(storage->pool, source); });
+  auto qr = std::make_shared<ArrayHandlerDDiskDistr<Qvector, Rvector>>(
+      [storage](const Rvector& source) { return Qvector::CreateTempCopy(storage->pool, source); });
+  return std::make_shared<ArrayHandlers<Rvector, Qvector, Pvector>>(
+      ArrayHandlers<Rvector, Qvector, Pvector>::create().qq(qq).qr(qr).build());
+#endif
+}
+
 struct Instance {
   Instance(std::unique_ptr<IterativeSolver<Rvector, Qvector, Pvector>> solver, std::shared_ptr<Profiler> prof,
-           size_t dimension, MPI_Comm comm)
-      : solver(std::move(solver)), prof(std::move(prof)), dimension(dimension), comm(comm){};
+           size_t dimension, MPI_Comm comm, std::shared_ptr<QStorage> q_storage)
+      : solver(std::move(solver)), prof(std::move(prof)), dimension(dimension), comm(comm),
+        q_storage(std::move(q_storage)) {};
   std::unique_ptr<IterativeSolver<Rvector, Qvector, Pvector>> solver;
   std::shared_ptr<Profiler> prof;
   apply_on_p_t apply_on_p_fort;
   size_t dimension;
   MPI_Comm comm;
+  std::shared_ptr<QStorage> q_storage;
   Distribution<size_t> distribution; //!< distribution of the vectors over the processes of comm
   std::unique_ptr<Qvector> diagonals;
   bool has_values = false;
@@ -98,6 +124,9 @@ struct Instance {
   //! The caller's parameter and action buffers hold only this process's range of each vector, contiguously, instead of
   //! the full vectors
   bool distributed_buffers = false;
+  //! Whether the size of the Q space has been fitted to the buffer for the Q vectors, which has to wait until the
+  //! number of roots is known
+  bool q_limits_applied = false;
 };
 class InstanceRegistry {
 public:
@@ -346,8 +375,10 @@ extern "C" void IterativeSolverLinearEigensystemInitialize(size_t nQ, size_t nro
   if (!pname.empty()) {
     profiler = Profiler::single(pname);
   }
-  instances.emplace(Instance{molpro::linalg::itsolv::create_LinearEigensystem<Rvector, Qvector, Pvector>(algorithm, options),
-                             profiler, nQ, comm});
+  auto storage = std::make_shared<QStorage>();
+  instances.emplace(Instance{molpro::linalg::itsolv::create_LinearEigensystem<Rvector, Qvector, Pvector>(
+                                 algorithm, options, make_handlers(storage)),
+                             profiler, nQ, comm, storage});
   auto& instance = instances.top();
   set_distribution(instance, range_begin, range_end);
   instance.solver->set_n_roots(nroot);
@@ -383,9 +414,10 @@ extern "C" void IterativeSolverLinearEquationsInitialize(size_t n, size_t nroot,
   if (!pname.empty()) {
     profiler = Profiler::single(pname);
   }
-  instances.emplace(
-      Instance{molpro::linalg::itsolv::create_LinearEquations<Rvector, Qvector, Pvector>(algorithm, options), profiler,
-               n, comm});
+  auto storage = std::make_shared<QStorage>();
+  instances.emplace(Instance{molpro::linalg::itsolv::create_LinearEquations<Rvector, Qvector, Pvector>(
+                                 algorithm, options, make_handlers(storage)),
+                             profiler, n, comm, storage});
   auto& instance = instances.top();
   set_distribution(instance, range_begin, range_end);
   auto solver = dynamic_cast<LinearEquations<Rvector, Qvector, Pvector>*>(instance.solver.get());
@@ -424,9 +456,10 @@ extern "C" void IterativeSolverNonLinearEquationsInitialize(size_t n, size_t* ra
   if (!pname.empty()) {
     profiler = Profiler::single(pname);
   }
-  instances.emplace(
-      Instance{molpro::linalg::itsolv::create_NonLinearEquations<Rvector, Qvector, Pvector>(algorithm, options),
-               profiler, n, comm});
+  auto storage = std::make_shared<QStorage>();
+  instances.emplace(Instance{molpro::linalg::itsolv::create_NonLinearEquations<Rvector, Qvector, Pvector>(
+                                 algorithm, options, make_handlers(storage)),
+                             profiler, n, comm, storage});
   auto& instance = instances.top();
   set_distribution(instance, range_begin, range_end);
   instance.solver->set_convergence_threshold(thresh);
@@ -456,8 +489,10 @@ extern "C" void IterativeSolverOptimizeInitialize(size_t n, size_t* range_begin,
   if (!pname.empty()) {
     profiler = Profiler::single(pname);
   }
-  instances.emplace(Instance{molpro::linalg::itsolv::create_Optimize<Rvector, Qvector, Pvector>(algorithm, options),
-                             profiler, n, comm});
+  auto storage = std::make_shared<QStorage>();
+  instances.emplace(Instance{
+      molpro::linalg::itsolv::create_Optimize<Rvector, Qvector, Pvector>(algorithm, options, make_handlers(storage)),
+      profiler, n, comm, storage});
   auto& instance = instances.top();
   set_distribution(instance, range_begin, range_end);
   instance.solver->set_n_roots(1);
@@ -480,6 +515,89 @@ extern "C" void IterativeSolverOptimizeInitialize(size_t n, size_t* range_begin,
 
   instance.has_values = true;
   instance.maximise = minimize == 0;
+}
+
+#ifndef LINEARALGEBRA_Q_HDF5
+/*!
+ * @brief Fits the solver to the slots of the buffer for its Q vectors, the first time that it is given vectors
+ *
+ * That is when the number of roots is known, since linear equations are added one at a time. The slots in use at any
+ * time are
+ * - two for each vector of the Q space, which is limited to what the slots allow after the other needs are met,
+ * - for Davidson, six for each root of an eigensystem and seven for each right-hand side of linear equations,
+ *   which are the vectors proposed in the current iteration, those of the D space, and the right-hand sides,
+ * - for PCG, two for each equation, the solution and the residual, plus the search direction if it is not kept in
+ *   the parameters buffer; see IterativeSolverPreserveParameters().
+ * @throws std::runtime_error if the slots are too few for the algorithm
+ */
+void apply_q_limits(Instance& instance) {
+  if (instance.q_limits_applied or not instance.q_storage->pool)
+    return;
+  instance.q_limits_applied = true;
+  const size_t nslots = instance.q_storage->pool->capacity();
+  const size_t nroot = instance.solver->n_roots();
+  auto too_few = [&](size_t needed) {
+    return std::runtime_error("The buffer for the Q vectors has " + std::to_string(nslots) +
+                              " slots, but this algorithm with " + std::to_string(nroot) + " root(s) needs at least " +
+                              std::to_string(needed));
+  };
+  // the largest Q space for which the other slots remain
+  auto q_space_size = [&](size_t overhead, size_t minimum) {
+    if (nslots < overhead + 2 * minimum)
+      throw too_few(overhead + 2 * minimum);
+    return (nslots - overhead) / 2;
+  };
+  auto* solver = instance.solver.get();
+  if (auto* pcg = dynamic_cast<molpro::linalg::itsolv::LinearEquationsPCG<Rvector, Qvector, Pvector>*>(solver)) {
+    const size_t needed = (pcg->search_directions_in_parameters() ? 2 : 3) * nroot;
+    if (nslots < needed)
+      throw too_few(needed);
+  } else if (auto* davidson = dynamic_cast<LinearEquationsDavidson<Rvector, Qvector, Pvector>*>(solver)) {
+    davidson->set_max_size_qspace(
+        std::min(davidson->get_max_size_qspace(), q_space_size(7 * nroot, davidson->get_min_size_qspace())));
+  } else if (auto* davidson = dynamic_cast<LinearEigensystemDavidson<Rvector, Qvector, Pvector>*>(solver)) {
+    davidson->set_max_size_qspace(
+        std::min(davidson->get_max_size_qspace(), q_space_size(6 * nroot, davidson->get_min_size_qspace())));
+  } else if (auto* bfgs = dynamic_cast<molpro::linalg::itsolv::OptimizeBFGS<Rvector, Qvector, Pvector>*>(solver)) {
+    bfgs->set_max_size_qspace(int(std::min<size_t>(bfgs->get_max_size_qspace(), q_space_size(0, 1))));
+  } else if (auto* diis =
+                 dynamic_cast<molpro::linalg::itsolv::NonLinearEquationsDIIS<Rvector, Qvector, Pvector>*>(solver)) {
+    diis->set_max_size_qspace(int(std::min<size_t>(diis->get_max_size_qspace(), q_space_size(0, 1))));
+  }
+  // the use of the other algorithms is not bounded: it is the slots running out that stops them
+}
+#else
+void apply_q_limits(Instance&) {}
+#endif
+
+extern "C" void IterativeSolverSetQBuffer(double* buffer, size_t nslots) {
+  require_instance();
+#ifdef LINEARALGEBRA_Q_HDF5
+  throw std::logic_error("IterativeSolverSetQBuffer: not available when the Q space is held in HDF5 files");
+#else
+  auto& instance = instances.top();
+  if (instance.q_storage->pool)
+    throw std::logic_error("IterativeSolverSetQBuffer: the solver already has a buffer for its Q vectors");
+  int mpi_rank;
+  MPI_Comm_rank(instance.comm, &mpi_rank);
+  const auto range = instance.distribution.range(mpi_rank);
+  const auto slot_size = range.second - range.first;
+  instance.q_storage->pool =
+      std::make_shared<molpro::linalg::array::SlotPool>(Span<double>(buffer, slot_size * nslots), slot_size, nslots);
+#endif
+}
+
+extern "C" size_t IterativeSolverQSlotsHighWater() {
+  require_instance();
+  const auto& pool = instances.top().q_storage->pool;
+  return pool ? pool->high_water_mark() : 0;
+}
+
+extern "C" void IterativeSolverPreserveParameters(int preserve) {
+  require_instance();
+  if (auto* pcg = dynamic_cast<molpro::linalg::itsolv::LinearEquationsPCG<Rvector, Qvector, Pvector>*>(
+          instances.top().solver.get()))
+    pcg->set_search_directions_in_parameters(preserve != 0);
 }
 
 extern "C" void IterativeSolverFinalize() { instances.pop(); }
@@ -522,6 +640,7 @@ extern "C" size_t IterativeSolverAddValue(double value, double* parameters, doub
   if (instances.empty())
     throw std::runtime_error("IterativeSolver not initialised properly");
   auto& instance = instances.top();
+  apply_q_limits(instance);
   if (instance.prof != nullptr)
     instance.prof->start("AddValue");
   auto ccc = CreateDistrArray(1, parameters);
@@ -559,6 +678,7 @@ extern "C" size_t IterativeSolverAddVector(size_t buffer_size, double* parameter
   if (instances.empty())
     throw std::runtime_error("IterativeSolver not initialised properly");
   auto& instance = instances.top();
+  apply_q_limits(instance);
   if (instance.prof != nullptr)
     instance.prof->start("AddVector");
   auto cc = CreateDistrArray(buffer_size, parameters);

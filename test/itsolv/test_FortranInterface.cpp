@@ -3,6 +3,7 @@
 #include "test.h"
 
 #include <cstdlib>
+#include <iostream>
 
 #ifndef NOFORTRAN
 extern "C" int test_verbosityf();
@@ -16,6 +17,14 @@ extern "C" int test_distributed_eigensystemf();
 extern "C" int test_distributed_given_distributionf();
 extern "C" int test_distributed_equationsf();
 extern "C" int test_distributed_nonlinearf();
+extern "C" int test_q_bufferf();
+extern "C" int test_q_buffer_given_distributionf();
+extern "C" int test_q_buffer_too_few_slotsf();
+extern "C" int test_q_buffer_too_few_slots_pcgf();
+extern "C" int test_q_buffer_too_few_slots_leanf();
+extern "C" int test_q_buffer_leanf();
+extern "C" int test_q_buffer_wrong_shapef();
+extern "C" int test_q_buffer_exhaustedf();
 extern "C" int test_default_rangef();
 extern "C" int test_buffer_too_small_fullf();
 extern "C" int test_buffer_too_small_distributedf();
@@ -32,7 +41,22 @@ TEST(FortranInterface, distributed_eigensystem) { EXPECT_NE(test_distributed_eig
 TEST(FortranInterface, distributed_given_distribution) { EXPECT_NE(test_distributed_given_distributionf(), 0); }
 TEST(FortranInterface, distributed_equations) { EXPECT_NE(test_distributed_equationsf(), 0); }
 TEST(FortranInterface, distributed_nonlinear) { EXPECT_NE(test_distributed_nonlinearf(), 0); }
+TEST(FortranInterface, q_buffer) { EXPECT_NE(test_q_bufferf(), 0); }
+TEST(FortranInterface, q_buffer_lean) { EXPECT_NE(test_q_buffer_leanf(), 0); }
+TEST(FortranInterface, q_buffer_given_distribution) { EXPECT_NE(test_q_buffer_given_distributionf(), 0); }
 TEST(FortranInterface, default_range) { EXPECT_NE(test_default_rangef(), 0); }
+
+//! Runs a function that stops with an exception, as an uncaught one does in a Fortran program: it prints the message
+//! and aborts, instead of being caught by the test framework
+template <class F>
+int aborting_on_exception(F function) {
+  try {
+    return function();
+  } catch (const std::exception& e) {
+    std::cerr << e.what() << std::endl;
+    std::abort();
+  }
+}
 
 // Misuse stops the program (ERROR STOP) with a message, so each case runs in a process of its own. The test binary is
 // run again for the purpose, because the solver's global state does not survive a fork. The new process would inherit
@@ -56,5 +80,23 @@ TEST_F(FortranInterfaceDeathTest, buffer_too_small_distributed) {
 TEST_F(FortranInterfaceDeathTest, problem_distribution_mismatch) {
   EXPECT_DEATH(test_problem_distribution_mismatchf(),
                "solver has distributed buffers, but the problem does not declare");
+}
+TEST_F(FortranInterfaceDeathTest, q_buffer_too_few_slots) {
+  EXPECT_DEATH(aborting_on_exception(test_q_buffer_too_few_slotsf),
+               "buffer for the Q vectors has 11 slots, but .* needs at least 12");
+}
+TEST_F(FortranInterfaceDeathTest, q_buffer_too_few_slots_pcg) {
+  EXPECT_DEATH(aborting_on_exception(test_q_buffer_too_few_slots_pcgf),
+               "buffer for the Q vectors has 5 slots, but .* needs at least 6");
+}
+TEST_F(FortranInterfaceDeathTest, q_buffer_too_few_slots_lean) {
+  EXPECT_DEATH(aborting_on_exception(test_q_buffer_too_few_slots_leanf),
+               "buffer for the Q vectors has 3 slots, but .* needs at least 4");
+}
+TEST_F(FortranInterfaceDeathTest, q_buffer_wrong_shape) {
+  EXPECT_DEATH(test_q_buffer_wrong_shapef(), "q_buffer holds");
+}
+TEST_F(FortranInterfaceDeathTest, q_buffer_exhausted) {
+  EXPECT_DEATH(aborting_on_exception(test_q_buffer_exhaustedf), "all 4 slots of the buffer are in use");
 }
 #endif

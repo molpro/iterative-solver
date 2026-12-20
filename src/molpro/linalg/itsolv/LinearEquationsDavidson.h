@@ -100,7 +100,7 @@ public:
 
 protected:
   //! Adds the right-hand sides provided by problem
-  void prepare_solve(const Problem<R>& problem, const VecRef<R>& actions) override {
+  void prepare_solve(const Problem<R>& problem, const VecRef<R>& actions, bool) override {
     R& vector = actions[0];
     for (unsigned int instance = 0; problem.RHS(vector, instance); ++instance)
       add_equations(vector);
