@@ -176,6 +176,10 @@ protected:
 
   /*!
    * @brief Constructs residual for given roots provided their parameters and actions
+   * @param roots the roots whose residuals are constructed
+   * @param params the parameters of the roots
+   * @param actions on input the actions of the parameters, on exit the residuals
+   * @param metric_solutions the actions of the metric on params if it is applied on the fly, otherwise empty
    * @param truncated_partner_residual_norm receives the norm of the residual of the truncated complex pair partner of
    * the last root, if it is among roots, unless it is null
    */

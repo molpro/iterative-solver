@@ -1,4 +1,4 @@
-!> @examples LinearEigensystemDistributedExampleF.F90
+!> @example LinearEigensystemDistributedExampleF.F90
 !> This is an example of finding the lowest few eigensolutions of a large matrix when the solution and residual
 !> vectors that the client holds are distributed over the MPI processes, so that each process allocates only its own
 !> part of every vector, instead of the whole of it.

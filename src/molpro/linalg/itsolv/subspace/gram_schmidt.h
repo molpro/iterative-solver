@@ -14,6 +14,7 @@ namespace molpro::linalg::itsolv::subspace::util {
  * For a vector set {v} with overlap matrix \f$ S_{ij}= v_i . v_j \f$, generate a linear transformation L to a new
  * orthogonal vector set \f$ u_i = \sum_j L_{ij} v_j \f$.
  *
+ * @verbatim
  * u_0 = v_0
  * u_1 = v_1 - <v_1, u_0> / <u_0, u_0>
  * u_i = v_i -\sum_j=0^{i-1} <v_i, u_j> / <u_j, u_j> u_j
@@ -28,7 +29,9 @@ namespace molpro::linalg::itsolv::subspace::util {
  *        = \sum_{km} L_{ik} L_{im} S_{km}
  *
  * L_{0,j} = \delta_{i,j}
+ *
  * L_{i,k} = \delta_{i,k} - (1 + \delta_{i,k})(\sum_{j=0}^{k} W_{ij} / N_{jj} L_{jk})
+ * @endverbatim
  *
  * @param s overlap matrix
  * @param l row matrix with linear transformation into orthonormal basis. Upper triangular component is zero.
@@ -76,6 +79,7 @@ std::vector<T> gram_schmidt(const Matrix<T>& s, Matrix<T>& l, T norm_thresh = pr
  * Let {v} be the original vectors, and {u} their orthogonal set.
  *
  * We can construct {u} from {v} using lower triangular linear transformation matrix L
+ * @verbatim
  * u_0 = v_0
  * u_1 = v_1 + L_{1,0} v_0
  * u_i = \sum_{j=0}^i L_{i,j} v_j
@@ -88,12 +92,12 @@ std::vector<T> gram_schmidt(const Matrix<T>& s, Matrix<T>& l, T norm_thresh = pr
  *         = - \sum_{k=0}^{j} L_{j,k} <v_i,v_k> / <u_j, u_j>
  *
  * T_{i,j} = 0 if i >= j
+ * @endverbatim
  *
  * @param overlap Overlap matrix of original non-orthogonal vectors
  * @param lin_trans Gram-Schmidt linear transformation to an orthogonal set in terms of original vectors
  * @param norm norms of orthogonal vectors constructed from lin_trans
- * @Returns linear transformation set
- * @return
+ * @return linear transformation set
  */
 template <typename value_type, typename value_type_abs>
 Matrix<value_type> construct_lin_trans_in_orthogonal_set(const Matrix<value_type>& overlap,

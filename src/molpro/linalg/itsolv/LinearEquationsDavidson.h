@@ -64,12 +64,12 @@ public:
     return xspace->rhs();
   }
 
-  //!@copydoc subspace::SubspaceSolverLinEig::set_augmented_hessian()
+  //! Set value of augmented hessian parameter. If 0, then augmented Hessian is not used.
   void set_augmented_hessian(const value_type_abs parameter) {
     auto subspace_solver = std::dynamic_pointer_cast<subspace::SubspaceSolverLinEig<R, Q, P>>(this->m_subspace_solver);
     subspace_solver->set_augmented_hessian(parameter);
   }
-  //!@copydoc subspace::SubspaceSolverLinEig::get_augmented_hessian()
+  //! The value of the augmented hessian parameter, see set_augmented_hessian()
   value_type_abs get_augmented_hessian() const {
     auto subspace_solver = std::dynamic_pointer_cast<subspace::SubspaceSolverLinEig<R, Q, P>>(this->m_subspace_solver);
     return subspace_solver->get_augmented_hessian();

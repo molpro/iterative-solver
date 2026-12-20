@@ -276,6 +276,8 @@ int eigensolver_hermitian_kernel(std::true_type /*use_lapack*/, std::span<value_
  * @param[in,out] a on entry the matrix in column-major order; overwritten
  * @param[out] z the eigenvectors as the columns of a column-major dimension x nroots matrix
  * @param[out] w the eigenvalues in ascending order, @p nroots of them
+ * @param dimension dimension of the matrix
+ * @param nroots number of eigenpairs wanted
  */
 template <typename value_type>
 int eigensolver_hermitian_lowest_kernel(std::false_type /*use_lapack*/, std::span<value_type> a,
@@ -393,6 +395,9 @@ real_type_t<value_type> one_norm(std::span<const value_type> a, size_t dimension
  * the margin absorbs. Only the scalar types LAPACK covers are decided; for the others this returns false.
  *
  * @param[in] matrix the matrix, column-major, dimension*dimension elements; only the lower triangle is referenced
+ * @param dimension dimension of the matrix
+ * @param threshold the value that every eigenvalue is to exceed
+ * @param margin the factor by which the estimate of the smallest eigenvalue must exceed @p threshold
  */
 template <typename value_type>
 bool eigenvalues_certainly_above(std::span<const value_type> matrix, size_t dimension,
@@ -431,6 +436,9 @@ bool eigenvalues_certainly_above(std::span<const value_type> matrix, size_t dime
  * @param[in] metric S, column-major, dimension*dimension elements; only the lower triangle is referenced
  * @param[out] eigenvectors the eigenvectors, S-orthonormal, as the columns of a column-major dimension x nroots matrix
  * @param[out] eigenvalues the lowest @p nroots eigenvalues in ascending order
+ * @param dimension dimension of the matrices
+ * @param nroots number of eigenpairs wanted
+ * @param min_rcond the least estimated reciprocal condition number of S for which this route is taken
  * \returns whether the eigenpairs were computed
  */
 template <typename value_type>

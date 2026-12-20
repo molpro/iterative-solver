@@ -32,7 +32,7 @@ contains
   !> @param range The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver.
   !> @return Whether the requested instance exists
   logical function RHS(this, vector, instance, range)
-    class(Matrix_Problem), intent(in) :: this
+    class(Matrix_Problem), intent(in) :: this !< the problem
     double precision, intent(inout), dimension(:) :: vector
     integer, dimension(2), intent(in) :: range
     integer, intent(in) :: instance
@@ -86,7 +86,7 @@ contains
   !> @param actions On exit, the computed action has been added to the original contents
   !> @param range The range of the space for which actions should be computed.
   subroutine p_action(this, p_coefficients, actions, range)
-    class(matrix_problem), intent(in) :: this
+    class(matrix_problem), intent(in) :: this !< the problem
     double precision, dimension(:, :), intent(in) :: p_coefficients
     double precision, dimension(:, :), intent(inout) :: actions
     integer, dimension(2), intent(in) :: range

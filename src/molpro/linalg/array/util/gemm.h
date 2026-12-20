@@ -137,6 +137,9 @@ void gemm_chunk(gemm_type type, size_t n, const T* x, size_t ldx, size_t nx, T* 
         std::copy_n(p[k], n, y[k]);
     return;
   }
+  // The legacy CBLAS interface is used deliberately; Accelerate marks it deprecated
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
   const auto dims = std::to_string(nx) + ", " + std::to_string(ny) + ", " + std::to_string(n);
   if (type == gemm_type::outer) {
     if (y_stride > 0) {
@@ -157,6 +160,7 @@ void gemm_chunk(gemm_type type, size_t n, const T* x, size_t ldx, size_t nx, T* 
         cblas_dgemv(CblasColMajor, CblasTrans, n, nx, 1, x, ldx, y[k], 1, 1, alphadata + k * nx, 1);
     }
   }
+#pragma GCC diagnostic pop
 }
 
 /*!
@@ -167,6 +171,10 @@ void gemm_chunk(gemm_type type, size_t n, const T* x, size_t ldx, size_t nx, T* 
  * to write back yy updated by gemm_type::outer.
  *
  * @param alphadata see gemm_chunk(), with nx = xx.size() and ny the number of yy
+ * @param xx the distributed arrays
+ * @param y_pointers returns, for a chunk [g, g+n), pointers to the elements of each of yy
+ * @param y_done called once the chunk [g, g+n) is complete
+ * @param type whether the product is of the inner or outer kind
  */
 template <class AD, class T = typename AD::value_type>
 void gemm_buffered(T* alphadata, const CVecRef<AD>& xx,

@@ -128,28 +128,16 @@ public:
   }
 
   /*!
-   * @brief Checks that the metric matrix of the subspace is consistent with a positive (semi)definite metric
-   *
-   * The metric matrix M_ij = <b_i|M b_j> of a positive definite metric M is positive definite for linearly independent
-   * subspace vectors b_i, which a Cholesky factorisation confirms cheaply. Where it fails, which nearly linearly
-   * dependent subspace vectors can cause as well, the Rayleigh quotients of M on the span of the subspace vectors
-   * decide. They are the eigenvalues of the metric matrix in the basis orthonormalised with the overlap
-   * S_ij = <b_i|b_j>, leaving out nearly linearly dependent directions. Orthonormalising amplifies the rounding errors
-   * of the metric matrix by up to the inverse of the smallest eigenvalue of the overlap that is kept, so the metric
-   * fails the check only if a Rayleigh quotient is negative by more than positivity_tolerance() times the largest plus
-   * these amplified rounding errors.
-   *
-   * An indefinite metric is noticed only once one of its negative directions enters the subspace.
-   * @param metric the metric matrix of the subspace
-   * @param overlap the overlap matrix of the subspace vectors
-   */
-  /*!
    * @brief Like check_positive(), for the metric matrix of the subspace, whose first nP rows and columns, those of the
    * P space, do not change between calls until reset_pspace()
    *
    * The Cholesky factor of the P-space block is kept, so that only the Schur complement of the other vectors has to be
    * factorised, at a cost of nP^2 times their number, rather than the whole matrix. If that fails, check_positive()
    * decides.
+   *
+   * @param metric the metric matrix of the subspace
+   * @param overlap the overlap matrix of the subspace
+   * @param nP size of the P space
    */
   void check_positive_subspace(const subspace::Matrix<value_type>& metric, const subspace::Matrix<value_type>& overlap,
                                const size_t nP) {
@@ -174,6 +162,22 @@ public:
     check_positive(metric, overlap);
   }
 
+  /*!
+   * @brief Checks that the metric matrix of the subspace is consistent with a positive (semi)definite metric
+   *
+   * The metric matrix M_ij = <b_i|M b_j> of a positive definite metric M is positive definite for linearly independent
+   * subspace vectors b_i, which a Cholesky factorisation confirms cheaply. Where it fails, which nearly linearly
+   * dependent subspace vectors can cause as well, the Rayleigh quotients of M on the span of the subspace vectors
+   * decide. They are the eigenvalues of the metric matrix in the basis orthonormalised with the overlap
+   * S_ij = <b_i|b_j>, leaving out nearly linearly dependent directions. Orthonormalising amplifies the rounding errors
+   * of the metric matrix by up to the inverse of the smallest eigenvalue of the overlap that is kept, so the metric
+   * fails the check only if a Rayleigh quotient is negative by more than positivity_tolerance() times the largest plus
+   * these amplified rounding errors.
+   *
+   * An indefinite metric is noticed only once one of its negative directions enters the subspace.
+   * @param metric the metric matrix of the subspace
+   * @param overlap the overlap matrix of the subspace vectors
+   */
   static void check_positive(const subspace::Matrix<value_type>& metric, const subspace::Matrix<value_type>& overlap) {
     using matrix_type = Eigen::Matrix<value_type, Eigen::Dynamic, Eigen::Dynamic>;
     using row_major_type = Eigen::Matrix<value_type, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>;

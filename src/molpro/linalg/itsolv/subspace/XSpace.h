@@ -21,6 +21,9 @@ namespace xspace {
 //! New sections of equation data
 template <typename T>
 struct NewData {
+  //! @param nQnew number of new Q parameters
+  //! @param nX size of the current X space
+  //! @param nRHS number of right-hand sides
   //! @param metric whether there are also blocks of the metric matrix, EqnData::M
   NewData(size_t nQnew, size_t nX, size_t nRHS, bool metric = false) {
     if (metric)

@@ -1,4 +1,4 @@
-!> @examples LinearEquationsQBufferExampleF.F90
+!> @example LinearEquationsQBufferExampleF.F90
 !> This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, with the
 !> preconditioned conjugate-gradient (PCG) algorithm, keeping the solver's own vectors in memory that the client
 !> provides, instead of in temporary files. See @ref TopicFortranQBuffer.

@@ -64,6 +64,8 @@ size_t get_rank(const std::vector<value_type>& eigenvalues, value_type threshold
  * @param ncols number of columns in the matrix
  * @param m row-wise data buffer for a matrix
  * @param threshold singular values less than threshold will be returned
+ * @param hermitian whether the matrix is hermitian, in which case it is diagonalised
+ * @param reduce_to_rank whether to return no more singular values than the rank of the matrix
  */
 template <typename value_type, typename std::enable_if_t<!is_complex<value_type>{}, std::nullptr_t> = nullptr>
 std::list<SVD<value_type>> svd_system(size_t nrows, size_t ncols, const array::Span<value_type>& m,
@@ -86,6 +88,17 @@ void eigenproblem(std::vector<value_type>& eigenvectors, std::vector<value_type>
                   size_t nroots = std::numeric_limits<size_t>::max());
 
 /*!
+ * @brief Solves the (generalized) eigenproblem H C = S C E
+ *
+ * @param[out] eigenvectors the eigenvectors, as the columns of a column-major matrix
+ * @param[out] eigenvalues the eigenvalues in ascending order
+ * @param matrix H, row-major, as subspace::Matrix stores it
+ * @param metric S, row-major; empty for the standard eigenproblem
+ * @param dimension dimension of the matrices
+ * @param hermitian whether H is hermitian
+ * @param svdThreshold directions of the metric with singular values below this, relative to the largest, are discarded
+ * @param verbosity verbosity of the diagnostic output
+ * @param nroots the number of lowest eigenpairs wanted; all of them by default
  * @param imag_eval_parts if not null, receives a (root, imaginary part) record for every eigenvalue that is a member of a
  * complex conjugate pair. The members of a pair are adjacent roots and their records are consecutive, first member
  * first. Their eigenvalues are set to the common real part and their eigenvectors to the real and imaginary part of the
