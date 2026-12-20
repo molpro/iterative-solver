@@ -2077,15 +2077,15 @@
       <type>size_t</type>
       <name>end_iteration</name>
       <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1DavidsonCommon.html</anchorfile>
-      <anchor>a57e8a747bf0b7042aa493ce1d1f0281c</anchor>
-      <arglist>(const VecRef&lt; R &gt; &amp;parameters, const VecRef&lt; R &gt; &amp;action) override</arglist>
+      <anchor>a8bd9fbde2b2b5784f6c446d1040f75b7</anchor>
+      <arglist>(const VecRef&lt; R &gt; &amp;parameters, const VecRef&lt; R &gt; &amp;actions) override</arglist>
     </member>
     <member kind="function">
       <type>size_t</type>
       <name>end_iteration</name>
       <anchorfile>classmolpro_1_1linalg_1_1itsolv_1_1DavidsonCommon.html</anchorfile>
-      <anchor>a73bcae095dc119d289bf81621eec81fc</anchor>
-      <arglist>(std::vector&lt; R &gt; &amp;parameters, std::vector&lt; R &gt; &amp;action) override</arglist>
+      <anchor>a9a7d75a750fa1b55a93f7166008da333</anchor>
+      <arglist>(std::vector&lt; R &gt; &amp;parameters, std::vector&lt; R &gt; &amp;actions) override</arglist>
     </member>
     <member kind="function">
       <type>size_t</type>
@@ -5479,39 +5479,6 @@
       <name>data_dumps</name>
       <anchorfile>structmolpro_1_1linalg_1_1itsolv_1_1log_1_1Filter.html</anchorfile>
       <anchor>ae895aa25780cdffe6244136699aeb5ac</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>std::formatter&lt; molpro::linalg::itsolv::subspace::Matrix&lt; T &gt; &gt;</name>
-    <filename>structstd_1_1formatter_3_01molpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix_3_01T_01_4_01_4.html</filename>
-    <templarg>typename T</templarg>
-    <member kind="typedef">
-      <type>std::formatter&lt; std::string_view &gt;</type>
-      <name>Base</name>
-      <anchorfile>structstd_1_1formatter_3_01molpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix_3_01T_01_4_01_4.html</anchorfile>
-      <anchor>a86829c18e6b8b9b9b57ebb0d474a1f37</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr auto</type>
-      <name>parse</name>
-      <anchorfile>structstd_1_1formatter_3_01molpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix_3_01T_01_4_01_4.html</anchorfile>
-      <anchor>aa2ee059b21f6fdb8ee5f771313a578dd</anchor>
-      <arglist>(std::format_parse_context &amp;ctx)</arglist>
-    </member>
-    <member kind="function">
-      <type>auto</type>
-      <name>format</name>
-      <anchorfile>structstd_1_1formatter_3_01molpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix_3_01T_01_4_01_4.html</anchorfile>
-      <anchor>a629083f64902d8d0b4c7e00115e3c1ec</anchor>
-      <arglist>(const molpro::linalg::itsolv::subspace::Matrix&lt; T &gt; &amp;mat, FormatContext &amp;ctx) const</arglist>
-    </member>
-    <member kind="variable">
-      <type>std::size_t</type>
-      <name>precision</name>
-      <anchorfile>structstd_1_1formatter_3_01molpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix_3_01T_01_4_01_4.html</anchorfile>
-      <anchor>ac7b8b0f0ae64a455509dfbd3a8ea6755</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -15979,14 +15946,14 @@
     </member>
   </compound>
   <compound kind="page">
-    <name>md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign</name>
+    <name>library-design</name>
     <title>Library Design</title>
-    <filename>md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign.html</filename>
+    <filename>library-design.html</filename>
   </compound>
   <compound kind="page">
-    <name>md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit</name>
+    <name>consistency-audit-playbook</name>
     <title>Consistency audit playbook</title>
-    <filename>md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html</filename>
+    <filename>consistency-audit-playbook.html</filename>
   </compound>
   <compound kind="page">
     <name>TopicIterativeSolver</name>

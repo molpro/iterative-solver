@@ -347,7 +347,7 @@ Variables</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the size of the working set for the next iteration. The client is expected to apply any preconditioner to this number of vectors in action before the subsequent call to Iterative_Solver_End_Iteration(). In non-linear optimisation, the special value -1 can also be returned, indicating that preconditioning should not be carried out on action. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the size of the working set for the next iteration. The client is expected to apply any preconditioner to this number of vectors in <code>action</code> before the subsequent call to Iterative_Solver_End_Iteration(). In non-linear optimisation, the special value -1 can also be returned, indicating that preconditioning should not be carried out on action. </dd></dl>
 
 </div>
 </div>
@@ -477,7 +477,109 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Accelerated convergence of non-linear equations through the DIIS or related methods. Example of simplest use: </p>
-<div class="fragment"></div><!-- fragment --> <dl class="params"><dt>Parameters</dt><dd>
+<div class="fragment"><div class="line"> </div>
+<div class="line"><span class="keyword">module</span> quasinewton_examples</div>
+<div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div>
+<div class="line">  <span class="keywordtype">implicit none</span></div>
+<div class="line">  <span class="keywordtype">private</span></div>
+<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: forced_t</div>
+<div class="line">    <span class="keywordtype">integer</span> :: size</div>
+<div class="line">  <span class="keyword">contains</span></div>
+<div class="line">    <span class="keywordtype">procedure</span>, pass :: residual =&gt; forced_residual</div>
+<div class="line">    <span class="keywordtype">procedure</span>, pass :: diagonals =&gt; forced_diagonals</div>
+<div class="line">  <span class="keyword">end type </span>forced_t</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: quadratic_t</div>
+<div class="line">  <span class="keyword">contains</span></div>
+<div class="line">    <span class="keywordtype">procedure</span>, pass :: residual =&gt; quadratic_residual</div>
+<div class="line">    <span class="keywordtype">procedure</span>, pass :: diagonals =&gt; quadratic_diagonals</div>
+<div class="line">  <span class="keyword">end type </span>quadratic_t</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">contains</span></div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">function </span>forced_residual(this, parameters, residuals, range) <span class="keyword">result</span>(e)</div>
+<div class="line">    <span class="keywordtype">class</span>(forced_t), <span class="keywordtype">intent(in)</span> :: this</div>
+<div class="line">    <span class="keywordtype">double precision</span> :: e</div>
+<div class="line">    <span class="keywordtype">double precision</span>, <span class="keywordtype">intent(in)</span>, <span class="keywordtype">dimension(:, :)</span> :: parameters</div>
+<div class="line">    <span class="keywordtype">double precision</span>, <span class="keywordtype">intent(inout)</span>, <span class="keywordtype">dimension(:, :)</span> :: residuals</div>
+<div class="line">    <span class="keywordtype">integer</span>, <span class="keywordtype">dimension(2)</span>, <span class="keywordtype">intent(in)</span> :: range</div>
+<div class="line">    <span class="keywordtype">integer</span> :: i</div>
+<div class="line">    <span class="comment">! Residuals are needed only in this process&#39;s range, but the function value must be the same on every process,</span></div>
+<div class="line">    <span class="comment">! so compute it from the full parameter vector</span></div>
+<div class="line">    <span class="keywordflow">do</span> i = range(1) + 1, range(2); residuals(i, 1) = sum(parameters(:, 1)) + (3 * i - 1) * parameters(i, 1) - 1;</div>
+<div class="line"><span class="keywordflow">    enddo</span></div>
+<div class="line">    e = 0.5 * (sum(parameters(:, 1))**2 + sum([((3 * i - 1) * parameters(i, 1)**2, i = 1, <span class="keyword">size</span>(parameters, 1))])) &amp;</div>
+<div class="line">        - sum(parameters(:, 1))</div>
+<div class="line">  <span class="keyword">end function </span>forced_residual</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">logical </span><span class="keyword">function </span>forced_diagonals(this, d)</div>
+<div class="line">    <span class="keywordtype">class</span>(forced_t), <span class="keywordtype">intent(in)</span> :: this</div>
+<div class="line">    <span class="keywordtype">double precision</span>, <span class="keywordtype">intent(inout)</span>, <span class="keywordtype">dimension(:)</span> :: d</div>
+<div class="line">    <span class="keywordtype">integer</span> :: i</div>
+<div class="line">    d = [(3 * i, i = 1, <span class="keyword">size</span>(d))]</div>
+<div class="line">    forced_diagonals = .true.</div>
+<div class="line">  <span class="keyword">end function </span>forced_diagonals</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">function </span>quadratic_residual(this, parameters, residuals, range) <span class="keyword">result</span>(e)</div>
+<div class="line">    <span class="keywordtype">class</span>(quadratic_t), <span class="keywordtype">intent(in)</span> :: this</div>
+<div class="line">    <span class="keywordtype">double precision</span> :: e</div>
+<div class="line">    <span class="keywordtype">double precision</span>, <span class="keywordtype">intent(in)</span>, <span class="keywordtype">dimension(:, :)</span> :: parameters</div>
+<div class="line">    <span class="keywordtype">double precision</span>, <span class="keywordtype">intent(inout)</span>, <span class="keywordtype">dimension(:, :)</span> :: residuals</div>
+<div class="line">    <span class="keywordtype">integer</span>, <span class="keywordtype">dimension(2)</span>, <span class="keywordtype">intent(in)</span> :: range</div>
+<div class="line">    <span class="keywordtype">integer</span> :: i</div>
+<div class="line">    <span class="comment">! As in forced_residual, the function value is computed from the full parameter vector</span></div>
+<div class="line">    e = (sum(parameters(:, 1))**2 + sum([((3 * i - 1) * parameters(i, 1)**2, i = 1, <span class="keyword">size</span>(parameters, 1))])) &amp;</div>
+<div class="line">        / dot_product(parameters(:, 1), parameters(:, 1))</div>
+<div class="line">    <span class="keywordflow">do</span> i = range(1) + 1, range(2)</div>
+<div class="line">      residuals(i, 1) = (sum(parameters(:, 1)) + (3 * i - 1) * parameters(i, 1) - e * parameters(i, 1)) &amp;</div>
+<div class="line">          / dot_product(parameters(:, 1), parameters(:, 1))</div>
+<div class="line"><span class="keywordflow">    enddo</span></div>
+<div class="line">  <span class="keyword">end function </span>quadratic_residual</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">logical </span><span class="keyword">function </span>quadratic_diagonals(this, d)</div>
+<div class="line">    <span class="keywordtype">class</span>(quadratic_t), <span class="keywordtype">intent(in)</span> :: this</div>
+<div class="line">    <span class="keywordtype">double precision</span>, <span class="keywordtype">intent(inout)</span>, <span class="keywordtype">dimension(:)</span> :: d</div>
+<div class="line">    <span class="keywordtype">integer</span> :: i</div>
+<div class="line">    d = [(3 * i, i = 1, <span class="keyword">size</span>(d))]</div>
+<div class="line">    quadratic_diagonals = .true.</div>
+<div class="line">  <span class="keyword">end function </span>quadratic_diagonals</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">end module </span>quasinewton_examples</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">PROGRAM</span> quasinewton_example</div>
+<div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a></div>
+<div class="line">  <span class="keywordtype">USE </span>quasinewton_examples</div>
+<div class="line">  <span class="keywordtype">IMPLICIT NONE</span></div>
+<div class="line">  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">PARAMETER</span> :: n = 100, verbosity = 2</div>
+<div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION (n)</span> :: c, g</div>
+<div class="line">  <span class="comment">! quadratic_t is the alternative problem: a normalised quadratic form, equivalent to finding an eigenvector</span></div>
+<div class="line">  <span class="keywordtype">type</span>(forced_t) :: problem</div>
+<div class="line">  <span class="comment">! The same problem is solved by minimisation (BFGS) and as non-linear equations (DIIS)</span></div>
+<div class="line">  <span class="keyword">call </span>solve_optimization(c, g, problem, thresh = 1d-6, verbosity = verbosity)</div>
+<div class="line">  <span class="keyword">call </span>report_and_check(<span class="stringliteral">&#39;Solve_Optimization&#39;</span>)</div>
+<div class="line">  <span class="keyword">call </span>solve_nonlinear_equations(c, g, problem, thresh = 1d-6, verbosity = verbosity)</div>
+<div class="line">  <span class="keyword">call </span>report_and_check(<span class="stringliteral">&#39;Solve_Nonlinear_Equations&#39;</span>)</div>
+<div class="line">  <span class="keyword">call </span>mpi_finalize</div>
+<div class="line"><span class="keyword">contains</span></div>
+<div class="line">  <span class="keyword">subroutine </span>report_and_check(driver)</div>
+<div class="line">    <span class="keywordtype">character(*)</span>, <span class="keywordtype">intent(in)</span> :: driver</div>
+<div class="line">    <span class="keywordtype">double precision</span> :: error</div>
+<div class="line">    <span class="keywordtype">integer</span> :: i</div>
+<div class="line">    <span class="keywordflow">if</span> (verbosity.gt.1) <span class="keywordflow">then</span></div>
+<div class="line">      <span class="keyword">call </span>iterative_solver_solution([1], c, g)</div>
+<div class="line">      print *, <span class="stringliteral">&#39;solution &#39;</span>, c(1:min(n, 10))</div>
+<div class="line">      print *, <span class="stringliteral">&#39;residual &#39;</span>, g(1:min(n, 10))</div>
+<div class="line"><span class="keywordflow">    end if</span></div>
+<div class="line">    error = maxval([(abs(sum(c) + (3 * i - 1) * c(i) - 1), i = 1, n)])</div>
+<div class="line">    print *, driver, <span class="stringliteral">&#39;: converged &#39;</span>, iterative_solver_converged(), <span class="stringliteral">&#39;, stationarity error &#39;</span>, error</div>
+<div class="line">    <span class="keywordflow">if</span> (.not. iterative_solver_converged() .or. error .gt. 1d-5) error stop <span class="stringliteral">&#39;NonLinearExampleF: wrong solution&#39;</span></div>
+<div class="line">    <span class="keyword">CALL </span>iterative_solver_finalize</div>
+<div class="line">  <span class="keyword">end subroutine </span>report_and_check</div>
+<div class="line"><span class="keyword">END PROGRAM </span>quasinewton_example</div>
+<div class="ttc" id="anamespaceiterative__solver__problem_html"><div class="ttname"><a href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:1</div></div>
+<div class="ttc" id="anamespaceiterative__solver_html"><div class="ttname"><a href="namespaceiterative__solver.html">iterative_solver</a></div><div class="ttdoc">IterativeSolver Fortran binding.</div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:2</div></div>
+<div class="ttc" id="astructiterative__solver__problem_1_1problem_html"><div class="ttname"><a href="structiterative__solver__problem_1_1problem.html">iterative_solver_problem::problem</a></div><div class="ttdoc">Abstract class defining the problem-specific interface for the simplified solver interface to Iterati...</div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:9</div></div>
+</div><!-- fragment --> <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of parameter space </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">thresh</td><td>convergence threshold </td></tr>
@@ -808,9 +910,8 @@ Variables</h2></td></tr>
 <div class="ttc" id="ainterfaceiterative__solver_1_1iterative__solver__print__statistics_html"><div class="ttname"><a href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver::iterative_solver_print_statistics</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:38</div></div>
 <div class="ttc" id="ainterfaceiterative__solver_1_1mpi__rank__global_html"><div class="ttname"><a href="interfaceiterative__solver_1_1mpi__rank__global.html">iterative_solver::mpi_rank_global</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:67</div></div>
 <div class="ttc" id="anamespaceiterative__solver__matrix__problem_html"><div class="ttname"><a href="namespaceiterative__solver__matrix__problem.html">iterative_solver_matrix_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Matrix_Problem.F90:1</div></div>
-<div class="ttc" id="anamespaceiterative__solver_html"><div class="ttname"><a href="namespaceiterative__solver.html">iterative_solver</a></div><div class="ttdoc">IterativeSolver Fortran binding.</div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:2</div></div>
 <div class="ttc" id="astructiterative__solver__matrix__problem_1_1matrix__problem_html"><div class="ttname"><a href="structiterative__solver__matrix__problem_1_1matrix__problem.html">iterative_solver_matrix_problem::matrix_problem</a></div><div class="ttdoc">A specialisation of the Problem class for linear problems in which the kernel matrix is stored in ful...</div><div class="ttdef"><b>Definition</b> Iterative_Solver_Matrix_Problem.F90:6</div></div>
-</div><!-- fragment --><p> Example including use of P space: </p><div class="fragment"></div><!-- fragment --> <dl class="params"><dt>Parameters</dt><dd>
+</div><!-- fragment --> <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of matrix </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nroot</td><td>number of eigensolutions desired </td></tr>
@@ -1021,8 +1122,6 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordflow">  END DO</span></div>
 <div class="line">  <span class="keyword">CALL </span>mpi_finalize</div>
 <div class="line"><span class="keyword">END PROGRAM </span>linear_equations_example</div>
-<div class="ttc" id="anamespaceiterative__solver__problem_html"><div class="ttname"><a href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:1</div></div>
-<div class="ttc" id="astructiterative__solver__problem_1_1problem_html"><div class="ttname"><a href="structiterative__solver__problem_1_1problem.html">iterative_solver_problem::problem</a></div><div class="ttdoc">Abstract class defining the problem-specific interface for the simplified solver interface to Iterati...</div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:9</div></div>
 </div><!-- fragment --><p> Example including use of P space: include LinearEquationsExampleF-Pspace.F90 </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of matrix </td></tr>
@@ -1310,8 +1409,8 @@ Variables</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">roots</td><td>Array containing root indices </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">parameters</td><td>On exit, the solutions corresponding to roots. The second dimension must be at least as large as size(roots). </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">action</td><td>On exit, the residuals corresponding to roots. The second dimension must be at least as large as size(roots). </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">parameters</td><td>On exit, the solutions corresponding to <code>roots</code>. The second dimension must be at least as large as size(roots). </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">action</td><td>On exit, the residuals corresponding to <code>roots</code>. The second dimension must be at least as large as size(roots). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">synchronize</td><td>synchronize Whether to synchronize any distributed storage of parameters and action before return. Unnecessary if the client preconditioner is diagonal, but otherwise should be done. The default is the safe .TRUE. but can be .FALSE. if appropriate. </td></tr>
   </table>
   </dd>
@@ -1656,6 +1755,9 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">parameters</td><td>the vectors of the solution, on exit the solution, and on entry the initial guess if generate_initial_guess is false</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">actions</td><td>work space for the actions of the kernel and residuals, of the same shape as parameters</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">problem</td><td>the problem, which provides the kernel action, preconditioner and so on</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nroot</td><td>number of eigensolutions desired</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">generate_initial_guess</td><td>whether to generate an initial guess (default) or use what is passed in parameters</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">max_iter</td><td>maximum number of iterations</td></tr>
@@ -1666,6 +1768,7 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">verbosity</td><td>how much to print. Default is zero, which prints nothing except errors. One gives a summary at the end; two gives a single progress-report line each iteration.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">pname</td><td>Profiler object name</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mpicomm</td><td>MPI communicator</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">algorithm</td><td>name of the algorithm to use</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
@@ -1806,6 +1909,9 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">parameters</td><td>the vectors of the solution, on exit the solution, and on entry the initial guess if generate_initial_guess is false</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">actions</td><td>work space for the actions of the kernel and residuals, of the same shape as parameters</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">problem</td><td>the problem, which provides the kernel action, preconditioner and so on</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">generate_initial_guess</td><td>whether to generate an initial guess (default) or use what is passed in parameters</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">max_iter</td><td>maximum number of iterations</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">max_p</td><td>maximum dimension of generated P space</td></tr>
@@ -1933,12 +2039,16 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">parameters</td><td>the vectors of the solution, on exit the solution, and on entry the initial guess if generate_initial_guess is false</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">actions</td><td>work space for the actions of the kernel and residuals, of the same shape as parameters</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">problem</td><td>the problem, which provides the kernel action, preconditioner and so on</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">generate_initial_guess</td><td>whether to generate an initial guess (default) or use what is passed in parameters</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">max_iter</td><td>maximum number of iterations</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">thresh</td><td>convergence threshold</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">verbosity</td><td>how much to print. Default is zero, which prints nothing except errors. One gives a summary at the end; two gives a single progress-report line each iteration.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">pname</td><td>Profiler object name</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mpicomm</td><td>MPI communicator</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">algorithm</td><td>name of the algorithm to use</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
@@ -2067,6 +2177,9 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">parameters</td><td>the vectors of the solution, on exit the solution, and on entry the initial guess if generate_initial_guess is false</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">actions</td><td>work space for the actions of the kernel and residuals, of the same shape as parameters</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">problem</td><td>the problem, which provides the kernel action, preconditioner and so on</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">generate_initial_guess</td><td>whether to generate an initial guess (default) or use what is passed in parameters</td></tr>
     <tr><td class="paramdir"></td><td class="paramname">max_iter</td><td>maximum number of iterations</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">thresh</td><td>convergence threshold</td></tr>
@@ -2075,6 +2188,7 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">minimize</td><td>whether to minimize (default) or maximize. When maximizing, the value, gradient and preconditioner are still those of the function being maximized.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">pname</td><td>Profiler object name</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">mpicomm</td><td>MPI communicator</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">algorithm</td><td>name of the algorithm to use</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>

@@ -998,6 +998,8 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <p>Implements <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#aa5ed89e3da36e7f9e4b065213826e703">add_vector()</a> </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">parameters</td><td>the current solution or expansion vectors </td></tr>
+    <tr><td class="paramname">actions</td><td>the actions of the kernel on parameters, on exit vectors to be preconditioned </td></tr>
     <tr><td class="paramname">metric_actions</td><td>For a problem with a metric, the actions of the metric on the first <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#ab08d333abe7698c9e4695c47b10eea65" title="The number of the given parameters that add_vector() takes up: no more than there are in the working ...">n_added_vectors()</a> of parameters, followed by any further vectors, which serve as scratch space, otherwise empty </td></tr>
   </table>
   </dd>
@@ -1275,7 +1277,11 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <p>Computes the errors of roots, given their parameters and residuals; by default the norms of the residuals. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">roots</td><td>the roots whose errors are computed </td></tr>
+    <tr><td class="paramname">params</td><td>the parameters of the roots </td></tr>
+    <tr><td class="paramname">residuals</td><td>the residuals of the roots </td></tr>
     <tr><td class="paramname">solution_norms</td><td>the Euclidean norms of all solutions if there is a metric, otherwise empty. The errors are then those of the solutions scaled to unit length. </td></tr>
+    <tr><td class="paramname">errors</td><td>receives the errors </td></tr>
   </table>
   </dd>
 </dl>
@@ -1387,6 +1393,9 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <p>Constructs residual for given roots provided their parameters and actions. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">roots</td><td>the roots whose residuals are constructed </td></tr>
+    <tr><td class="paramname">params</td><td>the parameters of the roots </td></tr>
+    <tr><td class="paramname">actions</td><td>on input the actions of the parameters, on exit the residuals </td></tr>
     <tr><td class="paramname">metric_solutions</td><td>the actions of the metric on params if it is applied on the fly, otherwise empty </td></tr>
   </table>
   </dd>
@@ -3008,6 +3017,9 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <p>Implements <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#af4e0f137f12bf9731d347f9dcc451b0b">solution()</a> </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">roots</td><td>the roots whose solutions are wanted </td></tr>
+    <tr><td class="paramname">parameters</td><td>receives the solutions </td></tr>
+    <tr><td class="paramname">residual</td><td>receives the residuals of the solutions </td></tr>
     <tr><td class="paramname">scratch</td><td>R vectors that may be overwritten, for the actions of a metric applied on the fly; if there are fewer than roots, Q vectors are used instead </td></tr>
   </table>
   </dd>

@@ -214,8 +214,5 @@ var annotated =
         [ "real_type", "structmolpro_1_1linalg_1_1real__type.html", "structmolpro_1_1linalg_1_1real__type" ],
         [ "real_type< std::complex< T > >", "structmolpro_1_1linalg_1_1real__type_3_01std_1_1complex_3_01T_01_4_01_4.html", "structmolpro_1_1linalg_1_1real__type_3_01std_1_1complex_3_01T_01_4_01_4" ]
       ] ]
-    ] ],
-    [ "std", null, [
-      [ "formatter< molpro::linalg::itsolv::subspace::Matrix< T > >", "structstd_1_1formatter_3_01molpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix_3_01T_01_4_01_4.html", "structstd_1_1formatter_3_01molpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix_3_01T_01_4_01_4" ]
     ] ]
 ];

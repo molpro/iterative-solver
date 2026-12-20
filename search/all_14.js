@@ -14,8 +14,8 @@ var searchData=
   ['update_5fqspace_5fdata_11',['update_qspace_data',['../namespacemolpro_1_1linalg_1_1itsolv_1_1subspace_1_1xspace.html#a17cfea2ae1fec19c57d18641f699015e',1,'molpro::linalg::itsolv::subspace::xspace']]],
   ['update_5frhs_5fwith_5fpspace_12',['update_rhs_with_pspace',['../classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1XSpace.html#ac92c8b77befb04daa22114fea51b0453',1,'molpro::linalg::itsolv::subspace::XSpace']]],
   ['upl_13',['upl',['../classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix_1_1Slice.html#a0769807933c25ef3dffa52ccfd16b832',1,'molpro::linalg::itsolv::subspace::Matrix::Slice']]],
-  ['usage_14',['Usage',['../index.html#autotoc_md10',1,'']]],
-  ['use_20cases_15',['Use cases',['../classmolpro_1_1linalg_1_1array_1_1ArrayHandler.html#autotoc_md7',1,'']]],
+  ['usage_14',['Usage',['../index.html#usage',1,'']]],
+  ['use_20cases_15',['Use cases',['../classmolpro_1_1linalg_1_1array_1_1ArrayHandler.html#use-cases',1,'']]],
   ['using_20it_16',['using it',['../TopicFortranDistributed.html#TopicFortranDistributedUse',1,'Using it'],['../TopicFortranQBuffer.html#TopicFortranQBufferUse',1,'Using it']]],
-  ['using_20the_20factory_17',['Using the factory',['../classmolpro_1_1linalg_1_1itsolv_1_1SolverFactory.html#autotoc_md6',1,'']]]
+  ['using_20the_20factory_17',['Using the factory',['../classmolpro_1_1linalg_1_1itsolv_1_1SolverFactory.html#using-the-factory',1,'']]]
 ];

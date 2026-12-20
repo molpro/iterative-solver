@@ -110,7 +110,7 @@ $(document).ready(function(){initNavTree('classmolpro_1_1linalg_1_1itsolv_1_1Sol
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> R, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> Q = R, <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">class</a> P = std::map&lt;size_t, typename R::value_type&gt;&gt;<br />
 class molpro::linalg::itsolv::SolverFactory&lt; R, Q, P &gt;</div><p>Factory for creating instances of specific solver implementations from the corresponding <a class="el" href="structmolpro_1_1linalg_1_1itsolv_1_1Options.html" title="Access point for different options in iterative solvers.">Options</a> object. </p>
 <dl class="section note"><dt>Note</dt><dd>The factory has to be instantiated for specific R,Q and P vector types</dd></dl>
-<h2><a class="anchor" id="autotoc_md5"></a>
+<h2><a class="anchor" id="instantiating-the-factory"></a>
 Instantiating the factory</h2>
 <p>Assuming user defined containers are declared in <code>UserDefinedVectors.h</code> than the user can include the following explicit instantiation for the factory in a <code>.cpp</code> file,</p>
 <div class="fragment"><div class="line"><span class="comment">// &quot;solver_factory_instantiation.cpp&quot;</span></div>
@@ -122,7 +122,7 @@ Instantiating the factory</h2>
 <div class="line">}</div>
 <div class="ttc" id="aclassmolpro_1_1linalg_1_1itsolv_1_1SolverFactory_html"><div class="ttname"><a href="classmolpro_1_1linalg_1_1itsolv_1_1SolverFactory.html">molpro::linalg::itsolv::SolverFactory</a></div><div class="ttdoc">Factory for creating instances of specific solver implementations from the corresponding Options obje...</div><div class="ttdef"><b>Definition</b> SolverFactory.h:75</div></div>
 <div class="ttc" id="anamespacemolpro_1_1linalg_1_1itsolv_html"><div class="ttname"><a href="namespacemolpro_1_1linalg_1_1itsolv.html">molpro::linalg::itsolv</a></div><div class="ttdoc">4-parameter interpolation of a 1-dimensional function given two points for which function values and ...</div><div class="ttdef"><b>Definition</b> helper.h:14</div></div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md6"></a>
+</div><!-- fragment --><h2><a class="anchor" id="using-the-factory"></a>
 Using the factory</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;molpro/linalg/itsolv/SolverFactory.h&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &quot;UserDefinedVectors.h&quot;</span></div>
@@ -155,7 +155,7 @@ Using the factory</h2>
 <div class="line">     <span class="keyword">auto</span> <a class="code hl_function" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">minimiser</a> = <a class="code hl_function" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">create_Optimize&lt;R, Q, P&gt;</a>(<span class="stringliteral">&quot;BFGS&quot;</span>,<span class="stringliteral">&quot;convergence_threshold=1e-5&quot;</span>);</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassmolpro_1_1linalg_1_1itsolv_1_1SolverFactory_html_a642c9f3fe829bd137e0eb65ea32801cc"><div class="ttname"><a href="classmolpro_1_1linalg_1_1itsolv_1_1SolverFactory.html#a642c9f3fe829bd137e0eb65ea32801cc">molpro::linalg::itsolv::SolverFactory::create</a></div><div class="ttdeci">virtual std::unique_ptr&lt; IterativeSolver&lt; R, Q, P &gt; &gt; create(const Options &amp;options, const std::shared_ptr&lt; ArrayHandlers&lt; R, Q, P &gt; &gt; &amp;handlers)</div><div class="ttdef"><b>Definition</b> SolverFactory-implementation.h:20</div></div>
-<div class="ttc" id="anamespacemolpro_1_1linalg_1_1itsolv_html_a616a52291a7ab62bf83431afe0d0b24f"><div class="ttname"><a href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">molpro::linalg::itsolv::create_LinearEigensystem</a></div><div class="ttdeci">std::unique_ptr&lt; LinearEigensystem&lt; R, Q, P &gt; &gt; create_LinearEigensystem(const LinearEigensystemOptions &amp;options, const std::shared_ptr&lt; ArrayHandlers&lt; R, Q, P &gt; &gt; &amp;handlers=std::make_shared&lt; molpro::linalg::itsolv::ArrayHandlers&lt; R, Q, P &gt; &gt;())</div><div class="ttdef"><b>Definition</b> SolverFactory.h:112</div></div>
+<div class="ttc" id="anamespacemolpro_1_1linalg_1_1itsolv_html_a616a52291a7ab62bf83431afe0d0b24f"><div class="ttname"><a href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52291a7ab62bf83431afe0d0b24f">molpro::linalg::itsolv::create_LinearEigensystem</a></div><div class="ttdeci">std::unique_ptr&lt; LinearEigensystem&lt; R, Q, P &gt; &gt; create_LinearEigensystem(const LinearEigensystemOptions &amp;options, const std::shared_ptr&lt; ArrayHandlers&lt; R, Q, P &gt; &gt; &amp;handlers=std::make_shared&lt; molpro::linalg::itsolv::ArrayHandlers&lt; R, Q, P &gt; &gt;())</div><div class="ttdef"><b>Definition</b> SolverFactory.h:114</div></div>
 <div class="ttc" id="anamespacemolpro_1_1linalg_html_abd04a7feed3604605815d55678fc2369"><div class="ttname"><a href="namespacemolpro_1_1linalg.html#abd04a7feed3604605815d55678fc2369">molpro::linalg::options</a></div><div class="ttdeci">const std::shared_ptr&lt; const molpro::Options &gt; options()</div><div class="ttdoc">Get the Options object associated with iterative-solver.</div><div class="ttdef"><b>Definition</b> linalg_options.cpp:4</div></div>
 </div><!-- fragment --> <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="GeneralizedEigensystemExample_8cpp-example.html#_a7">GeneralizedEigensystemExample.cpp</a>, <a class="el" href="LinearEigensystemDistrArrayExample_8cpp-example.html#_a4">LinearEigensystemDistrArrayExample.cpp</a>, <a class="el" href="LinearEigensystemExample_8cpp-example.html#_a2">LinearEigensystemExample.cpp</a>, <a class="el" href="LinearEigensystemMultirootExample_8cpp-example.html#_a2">LinearEigensystemMultirootExample.cpp</a>, <a class="el" href="LinearEquationsExample_8cpp-example.html#_a2">LinearEquationsExample.cpp</a>, <a class="el" href="NonLinearEquationsExample_8cpp-example.html#_a2">NonLinearEquationsExample.cpp</a>, <a class="el" href="OptimizeDistrArrayExample_8cpp-example.html#_a4">OptimizeDistrArrayExample.cpp</a>, and <a class="el" href="OptimizeExample_8cpp-example.html#_a2">OptimizeExample.cpp</a>.</dd>
 </dl>
@@ -440,6 +440,8 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <p>Create a solver of the given kind, using its default algorithm (Davidson, Davidson, DIIS or BFGS respectively). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">method</td><td>one of "LinearEigensystem", "LinearEquations", "NonLinearEquations" or "Optimize" </td></tr>
+    <tr><td class="paramname">options</td><td>options for the solver </td></tr>
+    <tr><td class="paramname">handlers</td><td>array handlers for the solver </td></tr>
   </table>
   </dd>
 </dl>

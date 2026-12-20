@@ -342,9 +342,10 @@ Public Attributes</h2></td></tr>
 <p>Calculate the action of the kernel matrix on a set of vectors in the P space. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">p_coefficients</td><td>The projection of the vectors onto to the P space </td></tr>
-    <tr><td class="paramname">actions</td><td>On exit, the computed action has been added to the original contents </td></tr>
-    <tr><td class="paramname">range</td><td>The range of the space for which actions should be computed. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">p_coefficients</td><td>The projection of the vectors onto to the P space </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">actions</td><td>On exit, the computed action has been added to the original contents </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">range</td><td>The range of the space for which actions should be computed. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
   </table>
   </dd>
 </dl>
@@ -419,6 +420,12 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the requested instance exists </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

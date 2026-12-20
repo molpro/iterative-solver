@@ -214,9 +214,10 @@ Public Attributes</h2></td></tr>
 <p>Calculate the action of the kernel matrix on a set of parameters. Used by linear solvers, but not by the non-linear solvers (NonLinearEquations, Optimize). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">parameters</td><td>The trial solutions for which the action is to be calculated </td></tr>
-    <tr><td class="paramname">actions</td><td>The action vectors </td></tr>
-    <tr><td class="paramname">range</td><td>The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">parameters</td><td>The trial solutions for which the action is to be calculated </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">actions</td><td>The action vectors </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">range</td><td>The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
   </table>
   </dd>
 </dl>
@@ -257,6 +258,12 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether diagonals have been provided. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -301,9 +308,10 @@ Public Attributes</h2></td></tr>
 <p>Calculate the action of the kernel matrix on a set of vectors in the P space. Implementation required only for linear hermitian problems for which P-space acceleration is wanted. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">p_coefficients</td><td>The projection of the vectors onto to the P space </td></tr>
-    <tr><td class="paramname">actions</td><td>On exit, the computed action has been added to the original contents </td></tr>
-    <tr><td class="paramname">range</td><td>The range of the full space for which actions should be computed. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">p_coefficients</td><td>The projection of the vectors onto to the P space </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">actions</td><td>On exit, the computed action has been added to the original contents </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">range</td><td>The range of the full space for which actions should be computed. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
   </table>
   </dd>
 </dl>
@@ -327,6 +335,12 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Calculate the representation of the kernel matrix in the P space. Implementation required only for linear hermitian problems for which P-space acceleration is wanted. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -377,10 +391,11 @@ Public Attributes</h2></td></tr>
 <p>Apply preconditioning to a residual vector in order to predict a step towards the solution. This is a complete implementation provided that the <a class="el" href="structiterative__solver__problem_1_1problem.html#ae523975636cab68ad489ce1c6b3f80a3" title="Optionally provide the diagonal elements of the underlying kernel. If implemented and returning true,...">diagonals()</a> function is reimplemented, but can be overridden if desired. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">residual</td><td>On entry, assumed to be the residual. On exit, the negative of the predicted step. </td></tr>
-    <tr><td class="paramname">shift</td><td>When called from LinearEigensystem, contains the corresponding current eigenvalue estimates for each of the parameter vectors in the set. All other solvers should pass a vector of zeroes, which is the default if omitted. </td></tr>
-    <tr><td class="paramname">diagonals</td><td>The diagonal elements of the underlying kernel. If passed, they will be used, otherwise the default preconditioner does nothing. </td></tr>
-    <tr><td class="paramname">range</td><td>The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver. If the problem is distributed, action and diagonals hold only this range, and the element at global index range(1)+i is the i-th element. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">action</td><td>On entry, assumed to be the residual. On exit, the negative of the predicted step. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">shift</td><td>When called from LinearEigensystem, contains the corresponding current eigenvalue estimates for each of the parameter vectors in the set. All other solvers should pass a vector of zeroes, which is the default if omitted. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">diagonals</td><td>The diagonal elements of the underlying kernel. If passed, they will be used, otherwise the default preconditioner does nothing. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">range</td><td>The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver. If the problem is distributed, action and diagonals hold only this range, and the element at global index range(1)+i is the i-th element. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
   </table>
   </dd>
 </dl>
@@ -441,6 +456,7 @@ Public Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>.true. if the information was used, and therefore the caller should be silent. This is a complete implementation that can be used, but can be overridden if desired. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">iteration</td><td>The iteration number if positive, or zero indicating successful convergence, or a negative number indicating failure to converge </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">verbosity</td><td>Expected interpretation:<ul>
 <li>0 or less, nothing should be printed</li>
@@ -499,12 +515,18 @@ Public Attributes</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">parameters</td><td>The trial solution for which the residual is to be calculated </td></tr>
-    <tr><td class="paramname">resid</td><td>The residual vector </td></tr>
+    <tr><td class="paramname">residuals</td><td>The residual vectors </td></tr>
     <tr><td class="paramname">range</td><td>The range of the space for which actions should be computed. It's OK to provide also the values outside this range (which will happen in a multiprocessing context), but they will be ignored by the solver. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>In the case where the residual is an exact differential, the corresponding function value. Used by Optimize but not NonLinearEquations. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -556,6 +578,12 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the requested instance exists </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -600,9 +628,10 @@ Public Attributes</h2></td></tr>
 <p>Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">borders</td><td>The full distribution: process r of the communicator owns the 0-based range [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. </td></tr>
-    <tr><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
-    <tr><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">borders</td><td>The full distribution: process r of the communicator owns the 0-based range [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>the problem </td></tr>
   </table>
   </dd>
 </dl>
@@ -650,6 +679,12 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if a vector has been provided </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

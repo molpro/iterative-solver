@@ -25,35 +25,35 @@
 var NAVTREE =
 [
   [ "iterative-solver", "index.html", [
-    [ "Overview", "index.html#autotoc_md8", null ],
-    [ "Installation", "index.html#autotoc_md9", null ],
-    [ "Usage", "index.html#autotoc_md10", [
-      [ "Interfaces", "index.html#autotoc_md11", null ],
-      [ "Example", "index.html#autotoc_md12", null ],
-      [ "Containers and array handlers", "index.html#autotoc_md13", null ],
-      [ "Arbitrary precision", "index.html#autotoc_md14", null ],
-      [ "Complex arithmetic", "index.html#autotoc_md15", null ]
+    [ "Overview", "index.html#overview", null ],
+    [ "Installation", "index.html#installation", null ],
+    [ "Usage", "index.html#usage", [
+      [ "Interfaces", "index.html#interfaces", null ],
+      [ "Example", "index.html#example", null ],
+      [ "Containers and array handlers", "index.html#containers-and-array-handlers", null ],
+      [ "Arbitrary precision", "index.html#arbitrary-precision", null ],
+      [ "Complex arithmetic", "index.html#complex-arithmetic", null ]
     ] ],
-    [ "Contributing", "index.html#autotoc_md16", null ],
-    [ "Citing", "index.html#autotoc_md17", null ],
-    [ "List of Contributors", "index.html#autotoc_md18", null ],
-    [ "Library Design", "md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign.html", [
-      [ "Iterative solvers", "md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign.html#autotoc_md19", [
-        [ "Solver interfaces and implementations", "md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign.html#autotoc_md20", null ],
-        [ "Dependency inversion mechanism", "md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign.html#autotoc_md21", null ],
-        [ "Setting solver Options", "md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign.html#autotoc_md22", null ],
-        [ "Solver Factory", "md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign.html#autotoc_md23", null ]
+    [ "Contributing", "index.html#contributing", null ],
+    [ "Citing", "index.html#citing", null ],
+    [ "List of Contributors", "index.html#list-of-contributors", null ],
+    [ "Library Design", "library-design.html", [
+      [ "Iterative solvers", "library-design.html#iterative-solvers", [
+        [ "Solver interfaces and implementations", "library-design.html#solver-interfaces-and-implementations", null ],
+        [ "Dependency inversion mechanism", "library-design.html#dependency-inversion-mechanism", null ],
+        [ "Setting solver Options", "library-design.html#setting-solver-options", null ],
+        [ "Solver Factory", "library-design.html#solver-factory", null ]
       ] ],
-      [ "Distributed Arrays", "md__2____w_2iterative-solver_2iterative-solver_2doc_2LibraryDesign.html#autotoc_md24", null ]
+      [ "Distributed Arrays", "library-design.html#distributed-arrays", null ]
     ] ],
-    [ "Consistency audit playbook", "md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html", [
-      [ "Setup", "md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html#autotoc_md25", null ],
-      [ "The shape of a pass", "md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html#autotoc_md26", null ],
-      [ "How to drive a single pass", "md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html#autotoc_md27", null ],
-      [ "Lessons from the first round", "md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html#autotoc_md28", null ],
-      [ "Lessons from later rounds", "md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html#autotoc_md29", null ],
-      [ "Suggested PR shape", "md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html#autotoc_md30", null ],
-      [ "What to expect from the LLM", "md__2____w_2iterative-solver_2iterative-solver_2doc_2contributing_2ConsistencyAudit.html#autotoc_md31", null ]
+    [ "Consistency audit playbook", "consistency-audit-playbook.html", [
+      [ "Setup", "consistency-audit-playbook.html#setup", null ],
+      [ "The shape of a pass", "consistency-audit-playbook.html#the-shape-of-a-pass", null ],
+      [ "How to drive a single pass", "consistency-audit-playbook.html#how-to-drive-a-single-pass", null ],
+      [ "Lessons from the first round", "consistency-audit-playbook.html#lessons-from-the-first-round", null ],
+      [ "Lessons from later rounds", "consistency-audit-playbook.html#lessons-from-later-rounds", null ],
+      [ "Suggested PR shape", "consistency-audit-playbook.html#suggested-pr-shape", null ],
+      [ "What to expect from the LLM", "consistency-audit-playbook.html#what-to-expect-from-the-llm", null ]
     ] ],
     [ "Iterative solvers", "TopicIterativeSolver.html", [
       [ "Generalised eigenproblems", "TopicIterativeSolver.html#TopicGeneralisedEigenproblems", [
@@ -113,23 +113,23 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ExampleProblemDistrArray_8h-example.html",
-"classmolpro_1_1linalg_1_1array_1_1ArrayHandlerDistr.html#ab68a3f85e09928e1e49268cc37cef9d2",
-"classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a13953b59c18f19d9b2afaf024f0363d9",
-"classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a55d88a467e07e596ee0c6ccf14df169e",
-"classmolpro_1_1linalg_1_1array_1_1DistrArray_1_1LocalBuffer.html#a3b07639f83164a1d7879314fd179ec82",
-"classmolpro_1_1linalg_1_1array_1_1util_1_1DistrFlags.html#a358e561aa75b337399aa09a08ff8f48e",
-"classmolpro_1_1linalg_1_1itsolv_1_1DavidsonCommon.html#aa762971e8bcb33a447a2154c5c905579",
-"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#a29bf98a5481f1c462b4533c70c12dd91",
-"classmolpro_1_1linalg_1_1itsolv_1_1LinearEigensystemRSPT.html#a364903f7d2778386f00377457bba6a7d",
-"classmolpro_1_1linalg_1_1itsolv_1_1OptimizeBFGS.html#a06006188007b3f5240f089a813019b39",
-"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1DSpace.html#a7f5f883d26c6f6049ab7c066fc8f9378",
-"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1PSpace.html#aa79849c9fd557a4d1cda0f8972f9c886",
-"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1XSpace.html#a99ccb72188ce9c164ab5acedeff7b561",
-"namespaceiterative__solver.html#a8989bb32e2090205846aec3c74c99f81",
-"namespacemolpro_1_1linalg_1_1itsolv.html#ae37643fbaca3b182e357855888611778",
-"structmolpro_1_1linalg_1_1array_1_1DistrArrayMPI3_1_1LocalBufferMPI3.html",
-"structmolpro_1_1linalg_1_1itsolv_1_1LinearEigensystemOptions.html#a53f3e69592b027beede7245d484ecfc9",
-"structmolpro_1_1linalg_1_1itsolv_1_1log_1_1NewIteration_1_1Payload.html#a741bfbe74746dc0de3210e626762c71a"
+"classmolpro_1_1linalg_1_1array_1_1ArrayHandlerDistr.html#a9f8d6eb8d0538129a3e28700bed3a17f",
+"classmolpro_1_1linalg_1_1array_1_1DistrArray.html#a134005a9cacb96ab592211c9c5e75d77",
+"classmolpro_1_1linalg_1_1array_1_1DistrArrayGA.html#a4e0a346daa4e3965ad514529143fba58",
+"classmolpro_1_1linalg_1_1array_1_1DistrArray_1_1LocalBuffer.html#a0b4b81e98471147d50a68c6001a73fe4",
+"classmolpro_1_1linalg_1_1array_1_1util_1_1DistrFlags.html#a13fccab663f22b7db084437533404099",
+"classmolpro_1_1linalg_1_1itsolv_1_1DavidsonCommon.html#a9a7d75a750fa1b55a93f7166008da333",
+"classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolverTemplate.html#a299dcb9375077a5dffdda06b83a7ea22",
+"classmolpro_1_1linalg_1_1itsolv_1_1LinearEigensystemRSPT.html#a340cd13fa9e2d978e896595086001e52",
+"classmolpro_1_1linalg_1_1itsolv_1_1OptimizeBFGS.html",
+"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1DSpace.html#a71ea048ac9313c9a8c6501bbe5aaaebd",
+"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1PSpace.html#aa34744b4a0522bd2d428fd01bd735057",
+"classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1XSpace.html#a8d1bf0139d948557efd047df432c81cc",
+"namespaceiterative__solver.html#a8771b451fe4f3381b22d6a64d96f23bd",
+"namespacemolpro_1_1linalg_1_1itsolv.html#ae20486ad3a90d99c4b5d2d24beaac100",
+"structmolpro_1_1linalg_1_1array_1_1DistrArrayGA_1_1LocalBufferGA.html#a7863496278549fd06b432e5b2b435d54",
+"structmolpro_1_1linalg_1_1itsolv_1_1LinearEigensystemOptions.html",
+"structmolpro_1_1linalg_1_1itsolv_1_1log_1_1NewIteration_1_1Payload.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

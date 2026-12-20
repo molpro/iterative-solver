@@ -156,9 +156,10 @@ Functions/Subroutines</h2></td></tr>
 <p>Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">borders</td><td>The full distribution: process r of the communicator owns the 0-based range [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. </td></tr>
-    <tr><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
-    <tr><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">borders</td><td>The full distribution: process r of the communicator owns the 0-based range [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>the problem </td></tr>
   </table>
   </dd>
 </dl>

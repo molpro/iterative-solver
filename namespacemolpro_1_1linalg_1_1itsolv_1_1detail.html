@@ -292,7 +292,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <p>Constructs overlap of the full subspace by appending overlap with new parameters to the overlap of previous subspace. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ov</td><td>overlap of P+Q+D </td></tr>
+    <tr><td class="paramname">overlap</td><td>overlap of P+Q+D </td></tr>
     <tr><td class="paramname">params</td><td>new parameters </td></tr>
     <tr><td class="paramname">pparams</td><td>P space parameters </td></tr>
     <tr><td class="paramname">qparams</td><td>Q space parameters </td></tr>
@@ -366,6 +366,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <p>Constructs the new D space by projecting the solutions onto Qd+D subspace and ensuring they are well conditioned. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">solutions</td><td>solution matrix in the full subspace </td></tr>
     <tr><td class="paramname">xspace</td><td>X space container </td></tr>
     <tr><td class="paramname">q_delete</td><td>Q parameters marked for deletion </td></tr>
     <tr><td class="paramname">norm_thresh</td><td>norm threshold for parameters to be considered null </td></tr>
@@ -564,6 +565,8 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
     <tr><td class="paramdir">[in,out]</td><td class="paramname">a</td><td>on entry the matrix in column-major order; overwritten </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">z</td><td>the eigenvectors as the columns of a column-major dimension x nroots matrix </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">w</td><td>the eigenvalues in ascending order, <code>nroots</code> of them </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">dimension</td><td>dimension of the matrix </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">nroots</td><td>number of eigenpairs wanted </td></tr>
   </table>
   </dd>
 </dl>
@@ -741,8 +744,13 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <p>Applies only to the scalar types LAPACK covers, and only when fewer roots than the dimension are wanted, so a caller asking for the whole spectrum keeps the behaviour it had.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">matrix</td><td>H, row-major, as <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html" title="Matrix container that allows simple data access, slicing, copying and resizing without loosing data.">subspace::Matrix</a> stores it </td></tr>
-    <tr><td class="paramname">metric</td><td>S, row-major, as <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html" title="Matrix container that allows simple data access, slicing, copying and resizing without loosing data.">subspace::Matrix</a> stores it </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">matrix</td><td>H, row-major, as <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html" title="Matrix container that allows simple data access, slicing, copying and resizing without loosing data.">subspace::Matrix</a> stores it </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">metric</td><td>S, row-major, as <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html" title="Matrix container that allows simple data access, slicing, copying and resizing without loosing data.">subspace::Matrix</a> stores it </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">dimension</td><td>dimension of the matrices </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">nroots</td><td>number of eigenpairs wanted </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">svdThreshold</td><td>the rank threshold of the metric, as for <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv_1_1detail.html#aeefde5321c2241da42bb5f1dda879a2b" title="Reduce H C = S C E to the standard eigenproblem Hbar U = U E, whose solution is C = X U.">orthogonalise_subspace()</a> </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">eigenvectors</td><td>the eigenvectors </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">eigenvalues</td><td>the eigenvalues </td></tr>
   </table>
   </dd>
 </dl>
@@ -794,7 +802,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dims</td><td>dimensions of current P+Q+D subspace </td></tr>
-    <tr><td class="paramname">max_size_qspace</td><td>maximum size of Q space </td></tr>
+    <tr><td class="paramname">opts</td><td>Q space options, giving the limits on its size </td></tr>
     <tr><td class="paramname">solutions</td><td>solutions matrix </td></tr>
     <tr><td class="paramname">logger</td><td>logger </td></tr>
   </table>
@@ -951,6 +959,9 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
   <table class="params">
     <tr><td class="paramname">matrix</td><td>H, row-major, as <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html" title="Matrix container that allows simple data access, slicing, copying and resizing without loosing data.">subspace::Matrix</a> stores it </td></tr>
     <tr><td class="paramname">metric</td><td>S, row-major, as <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1Matrix.html" title="Matrix container that allows simple data access, slicing, copying and resizing without loosing data.">subspace::Matrix</a> stores it </td></tr>
+    <tr><td class="paramname">dimension</td><td>dimension of the matrices </td></tr>
+    <tr><td class="paramname">svdThreshold</td><td>directions of the metric with singular values below this, relative to the largest, are discarded </td></tr>
+    <tr><td class="paramname">verbosity</td><td>verbosity of the diagnostic output </td></tr>
   </table>
   </dd>
 </dl>
@@ -1238,6 +1249,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
     <tr><td class="paramname">dparams</td><td>D space parameters </td></tr>
     <tr><td class="paramname">handlers</td><td>array handlers </td></tr>
     <tr><td class="paramname">norm_thresh</td><td>parameters with norm less than threshold are considered null and won't be orthogonalised against </td></tr>
+    <tr><td class="paramname">logger</td><td>logger </td></tr>
   </table>
   </dd>
 </dl>
@@ -1322,7 +1334,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 </div><div class="memdoc">
 
 <p>Proposes new parameters for the subspace from the preconditioned residuals. </p>
-<h2><a class="anchor" id="autotoc_md0"></a>
+<h2><a class="anchor" id="outline"></a>
 Outline</h2>
 <ol type="1">
 <li>If the Q space is larger than allowed, or holds vectors contributing too little to all solutions (see QSpaceOptions), the Q vectors with the smallest contributions are removed. Their part of the current solutions is preserved in a new D space: the solutions are projected onto the removed Q vectors and the old D space, and made normalised and linearly independent (<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv_1_1detail.html#aaf70adb15e11786f878400d6a794df3e" title="Constructs the new D space by projecting the solutions onto Qd+D subspace and ensuring they are well ...">construct_dspace()</a>). The subspace problem is then solved again.</li>
@@ -1456,6 +1468,9 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">solutions</td><td>the solutions whose coefficients measure the contributions (see <a class="el" href="namespacemolpro_1_1linalg_1_1itsolv_1_1detail.html#a821ec085b57bcce17ea1943520e956ab" title="The solutions scaled to unit length, as needed wherever thresholds apply to their coefficients or to ...">contribution_solutions()</a>), with columns for the current subspace </td></tr>
+    <tr><td class="paramname">xspace</td><td>X space container </td></tr>
+    <tr><td class="paramname">max_size</td><td>maximum size of the Q space </td></tr>
+    <tr><td class="paramname">logger</td><td>logger </td></tr>
   </table>
   </dd>
 </dl>

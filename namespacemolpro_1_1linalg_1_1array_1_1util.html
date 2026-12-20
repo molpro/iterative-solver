@@ -712,6 +712,10 @@ n) returns pointers to the same elements of each of yy, and y_done(g, n) is call
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">alphadata</td><td>see <a class="el" href="namespacemolpro_1_1linalg_1_1array_1_1util.html#a8e3aae11809976496645c6b705d5e745" title="One chunk of n elements of a gemm between the arrays xx, which are the nx columns of x with leading d...">gemm_chunk()</a>, with nx = xx.size() and ny the number of yy </td></tr>
+    <tr><td class="paramname">xx</td><td>the distributed arrays </td></tr>
+    <tr><td class="paramname">y_pointers</td><td>returns, for a chunk [g, g+n), pointers to the elements of each of yy </td></tr>
+    <tr><td class="paramname">y_done</td><td>called once the chunk [g, g+n) is complete </td></tr>
+    <tr><td class="paramname">type</td><td>whether the product is of the inner or outer kind </td></tr>
   </table>
   </dd>
 </dl>
@@ -1841,24 +1845,6 @@ template&lt;class X , typename value_type , typename std::enable_if&lt; std::is_
 </div><div class="memdoc">
 
 <p>Select n indices with largest (or smallest) actual (or absolute) value. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">X</td><td>type of array, must be iterable complete array </td></tr>
-    <tr><td class="paramname">value_type</td><td>type for X elements </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">n</td><td>number of indices to select </td></tr>
-    <tr><td class="paramname">x</td><td>array to examine </td></tr>
-    <tr><td class="paramname">max</td><td>If true, select largest values, otherwise smallest </td></tr>
-    <tr><td class="paramname">ignore_sign</td><td>If true, consider std::abs() of elements </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>map of indices and corresponding x,y product</dd></dl>
-<p>Select n indices with largest (or smallest) actual (or absolute) value</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">X</td><td>type of array, must be iterable complete array </td></tr>

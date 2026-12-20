@@ -642,7 +642,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <dl class="section note"><dt>Note</dt><dd>the apply_p function is stored and used by the solver internally. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">Pparams</td><td>the vectors to add. Each Pvector specifies a sparse vector in the underlying space. The size of the P space must be at least the number of roots to be sought. </td></tr>
+    <tr><td class="paramname">pparams</td><td>the vectors to add. Each Pvector specifies a sparse vector in the underlying space. The size of the P space must be at least the number of roots to be sought. </td></tr>
     <tr><td class="paramname">pp_action_matrix</td><td>Matrix projected onto the existing+new, new P space. It should be provided as a 1-dimensional array, with the existing+new index running fastest. </td></tr>
     <tr><td class="paramname">parameters</td><td>Used as scratch working space </td></tr>
     <tr><td class="paramname">action</td><td>On exit, the residual of the interpolated solution. The contribution from the new, and any existing, P parameters is missing, and should be added in subsequently. </td></tr>
@@ -770,8 +770,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">parameters</td><td>On input, the current solution or expansion vector. On exit, undefined.</td></tr>
-    <tr><td class="paramname">actions</td><td>On input, the residual for parameters (non-linear), or action of matrix on parameters (linear). On exit, a vector set that should be preconditioned before returning to <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolver.html#acfce319e750a3e3a925c489b91dbf7e2" title="Behaviour depends on the solver.">end_iteration()</a>.</td></tr>
-    <tr><td class="paramname">value</td><td>The value of the objective function for parameters. Used only in <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1Optimize.html">Optimize</a> classes. </td></tr>
+    <tr><td class="paramname">actions</td><td>On input, the residual for parameters (non-linear), or action of matrix on parameters (linear). On exit, a vector set that should be preconditioned before returning to <a class="el" href="classmolpro_1_1linalg_1_1itsolv_1_1IterativeSolver.html#acfce319e750a3e3a925c489b91dbf7e2" title="Behaviour depends on the solver.">end_iteration()</a>. </td></tr>
   </table>
   </dd>
 </dl>

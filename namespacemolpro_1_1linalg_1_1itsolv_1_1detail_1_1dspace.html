@@ -247,7 +247,7 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
     <tr><td class="paramname">solutions</td><td>solution matrix in the full subspace </td></tr>
     <tr><td class="paramname">dims</td><td>dimensions for partitioning of subspace </td></tr>
     <tr><td class="paramname">remove_qspace</td><td>indices to remove from current Q space and move into Q_{delete} </td></tr>
-    <tr><td class="paramname">norm_thresh</td><td>vectors with norm less than this threshold are considered null </td></tr>
+    <tr><td class="paramname">logger</td><td>logger </td></tr>
   </table>
   </dd>
 </dl>
@@ -396,8 +396,9 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 </div><div class="memdoc">
 
 <p>Constructs the overlap matrix of projected solutions among themselves. </p>
-<p>x_i = \sum_k C_ik u_k &lt;x_i, x_j&gt; = \sum_kl conj(C_ik) C_jl &lt;u_k, u_l&gt;</p>
-<dl class="params"><dt>Parameters</dt><dd>
+<pre class="fragment">* x_i = \sum_k C_ik u_k
+* &lt;x_i, x_j&gt; = \sum_kl conj(C_ik) C_jl &lt;u_k, u_l&gt;
+* </pre><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">solutions_proj</td><td>projected solutions C, with columns referring to the subspace vectors basis </td></tr>
     <tr><td class="paramname">overlap</td><td>overlap matrix of the current subspace </td></tr>
@@ -450,8 +451,9 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 </div><div class="memdoc">
 
 <p>Constructs overlaps of projected solutions with subspace vectors. </p>
-<p>x_i = \sum_k C_ik u_k &lt;x_i, v_m&gt; = \sum_k conj(C_ik) &lt;u_k, v_m&gt;</p>
-<dl class="params"><dt>Parameters</dt><dd>
+<pre class="fragment">* x_i = \sum_k C_ik u_k
+* &lt;x_i, v_m&gt; = \sum_k conj(C_ik) &lt;u_k, v_m&gt;
+* </pre><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">solutions_proj</td><td>projected solutions C, with columns referring to the subspace vectors basis </td></tr>
     <tr><td class="paramname">overlap</td><td>overlap matrix of the current subspace, S(k, l) = &lt;v_k, v_l&gt; </td></tr>
@@ -562,10 +564,9 @@ template&lt;<a class="el" href="namespacemolpro_1_1linalg_1_1itsolv.html#a616a52
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">solutions_proj</td><td>solutions projected onto Qd+D space </td></tr>
-    <tr><td class="paramname">solutions</td><td>solutions in the current subspace </td></tr>
     <tr><td class="paramname">overlap_proj</td><td>overlap matrix of projected solutions </td></tr>
-    <tr><td class="paramname">norm_thresh</td><td></td></tr>
-    <tr><td class="paramname">logger</td><td></td></tr>
+    <tr><td class="paramname">svd_thresh</td><td>singular values of the overlap matrix below this threshold mark the null space </td></tr>
+    <tr><td class="paramname">logger</td><td>logger </td></tr>
   </table>
   </dd>
 </dl>
