@@ -21,6 +21,8 @@ extern "C" int test_q_bufferf();
 extern "C" int test_q_buffer_given_distributionf();
 extern "C" int test_q_buffer_too_few_slotsf();
 extern "C" int test_q_buffer_too_few_slots_pcgf();
+extern "C" int test_q_buffer_too_few_slots_leanf();
+extern "C" int test_q_buffer_leanf();
 extern "C" int test_q_buffer_wrong_shapef();
 extern "C" int test_q_buffer_exhaustedf();
 extern "C" int test_default_rangef();
@@ -40,6 +42,7 @@ TEST(FortranInterface, distributed_given_distribution) { EXPECT_NE(test_distribu
 TEST(FortranInterface, distributed_equations) { EXPECT_NE(test_distributed_equationsf(), 0); }
 TEST(FortranInterface, distributed_nonlinear) { EXPECT_NE(test_distributed_nonlinearf(), 0); }
 TEST(FortranInterface, q_buffer) { EXPECT_NE(test_q_bufferf(), 0); }
+TEST(FortranInterface, q_buffer_lean) { EXPECT_NE(test_q_buffer_leanf(), 0); }
 TEST(FortranInterface, q_buffer_given_distribution) { EXPECT_NE(test_q_buffer_given_distributionf(), 0); }
 TEST(FortranInterface, default_range) { EXPECT_NE(test_default_rangef(), 0); }
 
@@ -85,6 +88,10 @@ TEST_F(FortranInterfaceDeathTest, q_buffer_too_few_slots) {
 TEST_F(FortranInterfaceDeathTest, q_buffer_too_few_slots_pcg) {
   EXPECT_DEATH(aborting_on_exception(test_q_buffer_too_few_slots_pcgf),
                "buffer for the Q vectors has 5 slots, but .* needs at least 6");
+}
+TEST_F(FortranInterfaceDeathTest, q_buffer_too_few_slots_lean) {
+  EXPECT_DEATH(aborting_on_exception(test_q_buffer_too_few_slots_leanf),
+               "buffer for the Q vectors has 3 slots, but .* needs at least 4");
 }
 TEST_F(FortranInterfaceDeathTest, q_buffer_wrong_shape) {
   EXPECT_DEATH(test_q_buffer_wrong_shapef(), "q_buffer holds");

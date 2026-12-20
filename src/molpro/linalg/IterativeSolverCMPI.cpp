@@ -526,7 +526,8 @@ extern "C" void IterativeSolverOptimizeInitialize(size_t n, size_t* range_begin,
  * - two for each vector of the Q space, which is limited to what the slots allow after the other needs are met,
  * - for Davidson, six for each root of an eigensystem and seven for each right-hand side of linear equations,
  *   which are the vectors proposed in the current iteration, those of the D space, and the right-hand sides,
- * - for PCG, three for each equation: the solution, the residual and the search direction.
+ * - for PCG, two for each equation, the solution and the residual, plus the search direction if it is not kept in
+ *   the parameters buffer; see IterativeSolverPreserveParameters().
  * @throws std::runtime_error if the slots are too few for the algorithm
  */
 void apply_q_limits(Instance& instance) {
@@ -547,9 +548,10 @@ void apply_q_limits(Instance& instance) {
     return (nslots - overhead) / 2;
   };
   auto* solver = instance.solver.get();
-  if (dynamic_cast<molpro::linalg::itsolv::LinearEquationsPCG<Rvector, Qvector, Pvector>*>(solver)) {
-    if (nslots < 3 * nroot)
-      throw too_few(3 * nroot);
+  if (auto* pcg = dynamic_cast<molpro::linalg::itsolv::LinearEquationsPCG<Rvector, Qvector, Pvector>*>(solver)) {
+    const size_t needed = (pcg->search_directions_in_parameters() ? 2 : 3) * nroot;
+    if (nslots < needed)
+      throw too_few(needed);
   } else if (auto* davidson = dynamic_cast<LinearEquationsDavidson<Rvector, Qvector, Pvector>*>(solver)) {
     davidson->set_max_size_qspace(
         std::min(davidson->get_max_size_qspace(), q_space_size(7 * nroot, davidson->get_min_size_qspace())));
@@ -589,6 +591,13 @@ extern "C" size_t IterativeSolverQSlotsHighWater() {
   require_instance();
   const auto& pool = instances.top().q_storage->pool;
   return pool ? pool->high_water_mark() : 0;
+}
+
+extern "C" void IterativeSolverPreserveParameters(int preserve) {
+  require_instance();
+  if (auto* pcg = dynamic_cast<molpro::linalg::itsolv::LinearEquationsPCG<Rvector, Qvector, Pvector>*>(
+          instances.top().solver.get()))
+    pcg->set_search_directions_in_parameters(preserve != 0);
 }
 
 extern "C" void IterativeSolverFinalize() { instances.pop(); }

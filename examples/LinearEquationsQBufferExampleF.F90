@@ -4,8 +4,12 @@
 !> provides, instead of in temporary files. See @ref TopicFortranQBuffer.
 !>
 !> The only difference from LinearEquationsExampleF.F90 is the optional argument `q_buffer`. It is a rank-two array
-!> with one column, a slot, for each vector that the solver keeps: PCG keeps three for each right-hand side, the
-!> solution, the residual and the search direction, and never more, so the buffer here is exactly large enough.
+!> with one column, a slot, for each vector that the solver keeps: PCG keeps two for each right-hand side, the
+!> solution and the residual, and never more, so the buffer here is exactly large enough. Its search directions are
+!> held in the array of parameters, which the solver therefore needs to be left alone. That is the case here because the
+!> problem does not provide diagonals(), which the solver would have to keep in a Q vector, in a file, and hand over
+!> in the array of parameters. Instead, the problem overrides precondition(), and computes the diagonal elements of A
+!> from its own data when it needs them.
 !> The first dimension is the size of this process's range of a vector, which Iterative_Solver_Default_Range() gives.
 !> The buffer has to stay allocated until Iterative_Solver_Finalize().
 !> Iterative_Solver_Q_Slots_Used() reports how many slots were needed.
@@ -18,7 +22,7 @@ module mod_linear_qbuffer_problem
   contains
     procedure, pass :: action
     procedure, pass :: RHS
-    procedure, pass :: diagonals
+    procedure, pass :: precondition
   end type linear_problem
 contains
   subroutine action(this, parameters, actions, range)
@@ -36,15 +40,20 @@ contains
       end do
     end do
   end subroutine action
-  logical function diagonals(this, d)
+  !> Divides this process's range of each residual by the diagonal elements of A, which are calculated here
+  subroutine precondition(this, action, shift, diagonals, range)
     class(linear_problem), intent(in) :: this
-    double precision, intent(inout), dimension(:) :: d
-    integer :: i
-    do i = 1, this%n
-      d(i) = alpha * i + 2 * i - 2
+    double precision, intent(inout), dimension(:, :) :: action
+    double precision, intent(in), dimension(:), optional :: shift
+    double precision, intent(in), dimension(:), optional :: diagonals
+    integer, dimension(2), intent(in) :: range
+    integer :: i, k
+    do k = 1, size(action, 2)
+      do i = range(1) + 1, range(2)
+        action(i, k) = action(i, k) / (alpha * i + 2 * i - 2)
+      end do
     end do
-    diagonals = .true.
-  end function diagonals
+  end subroutine precondition
   logical function RHS(this, vector, instance, range)
     class(linear_problem), intent(in) :: this
     double precision, intent(inout), dimension(:) :: vector
@@ -74,11 +83,16 @@ PROGRAM Linear_Equations_QBuffer_Example
   IF (mpi_rank_global() .gt. 0) close(6)
   problem%n = n
   problem%nroot = nroot
-  ! the range of each vector that this process holds is what a slot has to hold; PCG needs 3 slots for each equation
+  ! the range of each vector that this process holds is what a slot has to hold; PCG needs 2 slots for each equation
   range = Iterative_Solver_Default_Range(n)
-  ALLOCATE(q(range(2) - range(1), 3 * nroot))
+  ALLOCATE(q(range(2) - range(1), 2 * nroot))
+  ! without diagonals(), the solver cannot generate an initial guess, so give it the unit vectors
+  c = 0
+  DO k = 1, nroot
+    c(k, k) = 1
+  END DO
   CALL Solve_Linear_Equations(c, g, problem, thresh = 1d-11, verbosity = 2, hermitian = .true., algorithm = 'PCG', &
-      q_buffer = q)
+      generate_initial_guess = .false., q_buffer = q)
   PRINT *, 'convergence?', Iterative_Solver_Converged(), ', slots of q_buffer used: ', Iterative_Solver_Q_Slots_Used(), &
       ' of ', SIZE(q, 2)
   ! check the solution independently of the solver: relative residual of A x = b
@@ -90,7 +104,7 @@ PROGRAM Linear_Equations_QBuffer_Example
   END DO
   PRINT *, 'relative residual ', error
   IF (.NOT. Iterative_Solver_Converged() .OR. error .GT. 1d-8) ERROR STOP 'LinearEquationsQBufferExampleF: wrong solution'
-  IF (Iterative_Solver_Q_Slots_Used() .NE. 3 * nroot) ERROR STOP 'LinearEquationsQBufferExampleF: unexpected use of slots'
+  IF (Iterative_Solver_Q_Slots_Used() .NE. 2 * nroot) ERROR STOP 'LinearEquationsQBufferExampleF: unexpected use of slots'
   CALL Iterative_Solver_Finalize
   DEALLOCATE(q) ! only now that the solver has been finalized
   CALL mpi_finalize

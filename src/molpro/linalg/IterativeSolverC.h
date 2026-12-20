@@ -96,11 +96,21 @@ extern "C" int IterativeSolverDistributedBuffers();
  * time:
  * - two for each vector of the Q space, of which there must be at least one for BFGS and DIIS
  * - Davidson eigensystem: six for each root; Davidson linear equations: seven for each right-hand side
- * - PCG: three for each equation, and nothing else
+ * - PCG: three for each equation, and nothing else, or two if IterativeSolverPreserveParameters() was called
  *
  * The use by other algorithms, e.g. RSPT, is not bounded, and it is an exception when the slots run out.
  */
 extern "C" void IterativeSolverSetQBuffer(double* buffer, size_t nslots);
+
+/*!
+ * @brief Promise that the parameters buffers are neither used as scratch space nor otherwise changed by the caller
+ * from IterativeSolverAddVector() until the next IterativeSolverAddVector(), i.e. through EndIteration().
+ *
+ * The PCG algorithm then keeps its search directions in the parameters buffers, instead of in Q vectors, which needs
+ * two rather than three slots of the buffer for the Q vectors for each equation. Must be called before any vector is
+ * passed. Other algorithms ignore it. The default is not to preserve them.
+ */
+extern "C" void IterativeSolverPreserveParameters(int preserve);
 
 //! The largest number of slots of the buffer for the Q vectors that the current instance has had in use at any time, or
 //! zero if it has no such buffer

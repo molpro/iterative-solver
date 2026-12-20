@@ -535,8 +535,10 @@ protected:
    * by taking over data of the problem
    * @param problem the problem to be solved
    * @param actions buffers that may be used as scratch space
+   * @param use_diagonals whether the problem provides diagonals(), which solve() hands to the preconditioner in
+   * parameters[0]
    */
-  virtual void prepare_solve(const Problem<R>& problem, const VecRef<R>& actions) {}
+  virtual void prepare_solve(const Problem<R>& problem, const VecRef<R>& actions, bool use_diagonals) {}
 
   //! Implements both overloads of solve(), with empty metric_actions for a problem without a metric
   bool solve_impl(const VecRef<R>& parameters, const VecRef<R>& actions, const VecRef<R>& metric_actions,
@@ -588,7 +590,7 @@ protected:
     if (use_diagonals and m_max_p > 0)
       pspace = select_pspace(*selection);
     auto pspace_matrices = pspace_problem_matrices(pspace, problem, metric, store_metric_actions);
-    prepare_solve(problem, actions);
+    prepare_solve(problem, actions, use_diagonals);
     if (metric and not store_metric_actions)
       set_metric(kind, MetricStorage::OnTheFly,
                  [&problem](const CVecRef<R>& parameters, const VecRef<R>& metric_actions) {

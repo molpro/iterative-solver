@@ -88,6 +88,10 @@ MODULE Iterative_Solver
       TYPE(c_ptr), INTENT(in), VALUE :: buffer
       INTEGER(c_size_t), INTENT(in), VALUE :: nslots
     END SUBROUTINE IterativeSolverSetQBuffer
+    SUBROUTINE IterativeSolverPreserveParameters(preserve) BIND(C, name = 'IterativeSolverPreserveParameters')
+      USE iso_c_binding
+      INTEGER(c_int), INTENT(in), VALUE :: preserve
+    END SUBROUTINE IterativeSolverPreserveParameters
     FUNCTION IterativeSolverQSlotsHighWater() BIND(C, name = 'IterativeSolverQSlotsHighWater')
       USE iso_c_binding
       INTEGER(c_size_t) :: IterativeSolverQSlotsHighWater
@@ -1617,6 +1621,12 @@ end select
     end if
     use_diagonals = problem%diagonals(actions_(:, 1))
     if (use_diagonals) call IterativeSolverSetDiagonals(actions_(:, 1))
+    ! the buffer of parameters is used as scratch space only to hand the diagonals to the preconditioner
+    if (use_diagonals) then
+      call IterativeSolverPreserveParameters(0_c_int)
+    else
+      call IterativeSolverPreserveParameters(1_c_int)
+    end if
     if (verbosity .ge. 3) write (6, *) &
         'IterativeSolver_Solve nonlinear=', IterativeSolverNonLinear(), ' use_diagonals=', use_diagonals
     if (IterativeSolverNonLinear() .eq.0 .and. present(max_p) .and. problem%p_space%size.le.0) then

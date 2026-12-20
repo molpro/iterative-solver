@@ -24,6 +24,13 @@ module fortran_interface_test_problems
     procedure, pass :: RHS => counting_rhs
   end type counting_problem
 
+  !> As counting_problem, but without diagonals(), so that the preconditioner in counting_problem, which uses the matrix
+  !> directly, is the only one, and the solver is free to keep its own data in the parameters
+  type, extends(counting_problem), public :: lean_problem
+  contains
+    procedure, pass :: diagonals => lean_diagonals
+  end type lean_problem
+
   !> f(c) = sign * ((1/2) c.m.c - sum(c)), stationary where m.c = 1
   type, extends(Problem), public :: forced_problem
     double precision :: sign = 1
@@ -42,6 +49,13 @@ module fortran_interface_test_problems
     procedure, pass :: pp_action_matrix => distributed_pp_action_matrix
     procedure, pass :: p_action => distributed_p_action
   end type distributed_matrix_problem
+
+  !> As distributed_matrix_problem, but without diagonals(), and with a preconditioner that uses the matrix directly
+  type, extends(distributed_matrix_problem), public :: distributed_lean_problem
+  contains
+    procedure, pass :: diagonals => distributed_lean_diagonals
+    procedure, pass :: precondition => distributed_lean_precondition
+  end type distributed_lean_problem
 
   !> As forced_problem, but distributed. Must have distributed = .true.
   type, extends(Problem), public :: distributed_forced_problem
@@ -175,6 +189,33 @@ contains
       end do
     end do
   end subroutine distributed_action
+
+  logical function lean_diagonals(this, d)
+    class(lean_problem), intent(in) :: this
+    double precision, intent(inout), dimension(:) :: d
+    lean_diagonals = .false.
+  end function lean_diagonals
+
+  logical function distributed_lean_diagonals(this, d)
+    class(distributed_lean_problem), intent(in) :: this
+    double precision, intent(inout), dimension(:) :: d
+    distributed_lean_diagonals = .false.
+  end function distributed_lean_diagonals
+
+  !> action holds only this process's range, whose first element is number range(1) + 1
+  subroutine distributed_lean_precondition(this, action, shift, diagonals, range)
+    class(distributed_lean_problem), intent(in) :: this
+    double precision, intent(inout), dimension(:, :) :: action
+    double precision, intent(in), dimension(:), optional :: shift
+    double precision, intent(in), dimension(:), optional :: diagonals
+    integer, dimension(2), intent(in) :: range
+    integer :: i, k
+    do k = 1, size(action, 2)
+      do i = 1, range(2) - range(1)
+        action(i, k) = action(i, k) / (matrix_element(range(1) + i, range(1) + i) + 1d-12)
+      end do
+    end do
+  end subroutine distributed_lean_precondition
 
   logical function distributed_diagonals(this, d)
     class(distributed_matrix_problem), intent(in) :: this
@@ -857,6 +898,64 @@ function test_q_buffer_given_distributionF() bind(C)
   call Iterative_Solver_Finalize
 end function test_q_buffer_given_distributionF
 
+!> PCG without diagonals() keeps its search directions in the parameters, so needs two slots for each equation, in full
+!> and in distributed buffers
+function test_q_buffer_leanF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems
+  implicit none
+  integer(c_int) :: test_q_buffer_leanF
+  integer, parameter :: nroot = 2
+  double precision :: full(n, nroot), c_full(n, nroot), g_full(n, nroot), r(n)
+  double precision, allocatable :: c(:, :), g(:, :), q(:, :)
+  type(lean_problem) :: problem
+  type(distributed_lean_problem) :: distributed_problem
+  integer :: nlocal(2), nslots, extra, mode, i, j, k
+  test_q_buffer_leanF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(c(nlocal(2) - nlocal(1), nroot), g(nlocal(2) - nlocal(1), nroot))
+  distributed_problem%distributed = .true.
+  do extra = 0, 5, 5
+    nslots = 2 * nroot + extra
+    allocate(q(nlocal(2) - nlocal(1), nslots))
+    do mode = 1, 2
+      ! no diagonals, so no generated initial guess: start from unit vectors
+      c_full = 0
+      c = 0
+      do k = 1, nroot
+        c_full(k, k) = 1
+        if (k .gt. nlocal(1) .and. k .le. nlocal(2)) c(k - nlocal(1), k) = 1
+      end do
+      if (mode .eq. 1) then
+        call Solve_Linear_Equations(c_full, g_full, problem, thresh = 1d-10, hermitian = .true., algorithm = 'PCG', &
+            generate_initial_guess = .false., q_buffer = q)
+        full = c_full
+      else
+        call Solve_Linear_Equations(c, g, distributed_problem, thresh = 1d-10, hermitian = .true., algorithm = 'PCG', &
+            generate_initial_guess = .false., nq = n, distributed_buffers = .true., q_buffer = q)
+        call Iterative_Solver_Gather(c, full)
+      end if
+      do k = 1, nroot
+        do i = 1, n
+          r(i) = sum([(matrix_element(i, j) * full(j, k), j = 1, n)]) - 1d0 / dble(i + k)
+        end do
+        if (norm2(r) .gt. 1d-8) then
+          write (6, *) 'test_q_buffer_leanF: mode ', mode, ' root ', k, ' residual ', norm2(r)
+          test_q_buffer_leanF = 0
+        end if
+      end do
+      if (.not. Iterative_Solver_Converged() .or. Iterative_Solver_Q_Slots_Used() .ne. 2 * nroot) then
+        write (6, *) 'test_q_buffer_leanF: mode ', mode, ' slots ', nslots, ' used ', Iterative_Solver_Q_Slots_Used(), &
+            ' converged ', Iterative_Solver_Converged()
+        test_q_buffer_leanF = 0
+      end if
+      call Iterative_Solver_Finalize
+    end do
+    deallocate(q)
+  end do
+end function test_q_buffer_leanF
+
 !> Each of these is a misuse that has to stop with a message; they are run in a process of their own
 function test_buffer_too_small_fullF() bind(C)
   use iso_c_binding
@@ -971,3 +1070,25 @@ function test_q_buffer_exhaustedF() bind(C)
   allocate(q(nlocal(2) - nlocal(1), 4))
   call Solve_Linear_Eigensystem(c, g, problem, 1, thresh = 1d-14, hermitian = .true., algorithm = 'RSPT', q_buffer = q)
 end function test_q_buffer_exhaustedF
+
+!> One slot too few for PCG without diagonals(), which needs two for each equation
+function test_q_buffer_too_few_slots_leanF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, lean_problem
+  implicit none
+  integer(c_int) :: test_q_buffer_too_few_slots_leanF
+  integer, parameter :: nroot = 2
+  double precision :: c(n, nroot), g(n, nroot)
+  double precision, allocatable :: q(:, :)
+  type(lean_problem) :: problem
+  integer :: nlocal(2)
+  test_q_buffer_too_few_slots_leanF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(q(nlocal(2) - nlocal(1), 2 * nroot - 1))
+  c = 0
+  c(1, 1) = 1
+  c(2, 2) = 1
+  call Solve_Linear_Equations(c, g, problem, hermitian = .true., algorithm = 'PCG', generate_initial_guess = .false., &
+      q_buffer = q)
+end function test_q_buffer_too_few_slots_leanF

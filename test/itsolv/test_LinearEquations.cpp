@@ -503,6 +503,70 @@ TYPED_TEST(LinearEquationsPCG, solves_like_unlimited_Davidson) {
   }
 }
 
+//! Without diagonals(), solve() lets PCG keep its search directions in the parameters, which gives the same solutions,
+//! also when there are fewer buffers than equations, so that equations enter the working set later
+TYPED_TEST(LinearEquationsPCG, search_directions_in_parameters) {
+  using R = std::vector<TypeParam>;
+  using PCG = molpro::linalg::itsolv::LinearEquationsPCG<R, std::deque<TypeParam>, std::map<size_t, TypeParam>>;
+  //! the same equations and preconditioner, but without diagonals()
+  struct NoDiagonals : HermitianEquations<TypeParam> {
+    using HermitianEquations<TypeParam>::HermitianEquations;
+    bool diagonals(R&) const override { return false; }
+    void precondition(const molpro::linalg::itsolv::VecRef<R>& residual, const std::vector<TypeParam>&) const override {
+      for (auto& r : residual)
+        for (size_t i = 0; i < this->n; ++i)
+          r.get()[i] /= this->element(i, i) + TypeParam(1e-15);
+    }
+  };
+  const size_t nrhs = 3;
+  for (const size_t nbuffer : {nrhs, size_t(2), size_t(1)}) {
+    auto solve = [&](const auto& problem) {
+      auto solver = TestFixture::create("convergence_threshold=1e-9,verbosity=0");
+      auto params = std::vector<R>(nbuffer, R(problem.n));
+      for (size_t i = 0; i < nbuffer; ++i)
+        params[i][i] = 1;
+      auto actions = params;
+      EXPECT_TRUE(solver->solve(params, actions, problem));
+      auto x = std::vector<R>(nrhs, R(problem.n));
+      auto residual = x;
+      solver->solution({0, 1, 2}, x, residual);
+      return std::make_pair(std::move(solver), x);
+    };
+    const auto [with_diagonals, x_diagonals] = solve(HermitianEquations<TypeParam>(nrhs));
+    const auto [without_diagonals, x_lean] = solve(NoDiagonals(nrhs));
+    const auto classic = dynamic_cast<PCG*>(with_diagonals.get());
+    const auto lean = dynamic_cast<PCG*>(without_diagonals.get());
+    ASSERT_TRUE(classic && lean);
+    EXPECT_FALSE(classic->search_directions_in_parameters());
+    EXPECT_TRUE(lean->search_directions_in_parameters());
+    // equations that leave the working set before they have converged restart, which can cost iterations
+    if (nbuffer == nrhs)
+      EXPECT_EQ(lean->statistics().iterations, classic->statistics().iterations);
+    for (size_t k = 0; k < nrhs; ++k) {
+      EXPECT_LT(TestFixture::relative_residual(HermitianEquations<TypeParam>(nrhs), x_lean[k], k), 1e-8)
+          << "buffers " << nbuffer << ", equation " << k;
+      for (size_t i = 0; i < x_lean[k].size(); ++i)
+        EXPECT_NEAR(std::abs(x_lean[k][i] - x_diagonals[k][i]), 0, 1e-7);
+    }
+  }
+}
+
+//! The storage of the search directions cannot be changed once the iterations have started
+TYPED_TEST(LinearEquationsPCG, search_directions_in_parameters_fixed_after_start) {
+  using R = std::vector<TypeParam>;
+  using PCG = molpro::linalg::itsolv::LinearEquationsPCG<R, std::deque<TypeParam>, std::map<size_t, TypeParam>>;
+  HermitianEquations<TypeParam> problem(1);
+  auto solver = TestFixture::create("verbosity=0");
+  auto* pcg = dynamic_cast<PCG*>(solver.get());
+  ASSERT_TRUE(pcg);
+  pcg->set_search_directions_in_parameters(true);
+  auto params = std::vector<R>(1, R(problem.n));
+  params[0][0] = 1;
+  auto actions = params;
+  solver->solve(params, actions, problem);
+  EXPECT_THROW(pcg->set_search_directions_in_parameters(false), std::logic_error);
+}
+
 //! Equations for which no initial guess is given start from zero, and an exact initial guess converges at once
 TYPED_TEST(LinearEquationsPCG, initial_guess) {
   using R = std::vector<TypeParam>;
