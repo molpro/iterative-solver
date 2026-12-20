@@ -170,6 +170,7 @@ concept stringifiable = detail::is_stringifiable<T>();
  * Ranges are printed as [a, b, ...], pair-like objects as { first: second }. Anything else is formatted via
  * std::format or, failing that, operator<<.
  *
+ * @param t the object to convert
  * @param precision Number of significant digits for floating-point values (and complex numbers of them). Types
  * whose std::formatter understands a ".N" precision specification (e.g. subspace::Matrix) receive it as well.
  */
@@ -410,6 +411,9 @@ public:
   /*!
    * @brief Emits an event of context Ctx
    *
+   * @param severity severity of the event
+   * @param verbosity verbosity level at which the event is reported
+   * @param message text of the event
    * @param make Callable creating the payload. It is only invoked if some sink is interested in the event.
    */
   template <log::event_context Ctx, typename MakePayload>

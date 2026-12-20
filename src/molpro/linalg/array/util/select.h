@@ -56,17 +56,6 @@ auto select(size_t n, const X& x, bool max = false, bool ignore_sign = false) {
   return selection_map;
 }
 
-/*!
- * @brief Select n indices with largest (or smallest) actual (or absolute) value
- *
- * @tparam X type of array, must be iterable complete array
- * @tparam value_type type for X elements
- * @param n number of indices to select
- * @param x array to examine
- * @param max If true, select largest values, otherwise smallest
- * @param ignore_sign If true, consider std::abs() of elements
- * @return map of indices and corresponding x,y product
- */
 // template <class X, typename value_type>
 // auto select_iter_sparse(size_t n, const X& x, bool max = false, bool ignore_sign = false) {
 //  return select<X,value_type>(n, x, max, ignore_sign);

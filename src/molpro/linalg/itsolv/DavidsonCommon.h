@@ -60,10 +60,10 @@ public:
    * Once all roots have converged, the subspace is left unchanged.
    *
    * @param parameters output new parameters for the subspace.
-   * @param action preconditioned residuals.
+   * @param actions preconditioned residuals.
    * @return number of significant parameters to calculate the action for
    */
-  size_t end_iteration(const VecRef<R>& parameters, const VecRef<R>& action) override {
+  size_t end_iteration(const VecRef<R>& parameters, const VecRef<R>& actions) override {
     auto prof = this->profiler();
     auto m_prof = prof->push("itsolv::end_iteration");
     if (this->m_working_set.empty() && !m_dspace_resetter.in_progress()) {
@@ -83,7 +83,7 @@ public:
       m_resetting_in_progress = false;
       prof->start("end_iteration (propose_rspace)");
       this->m_working_set =
-          detail::propose_rspace(*this, parameters, action, *this->m_xspace, *this->m_subspace_solver,
+          detail::propose_rspace(*this, parameters, actions, *this->m_xspace, *this->m_subspace_solver,
                                  *this->m_handlers, *this->m_logger, rspace_opts, qspace_opts, *this->profiler().get());
       prof->stop();
     }
@@ -93,8 +93,8 @@ public:
     return this->working_set().size();
   }
   //! @copydoc end_iteration(const VecRef<R>&, const VecRef<R>&)
-  size_t end_iteration(std::vector<R>& parameters, std::vector<R>& action) override {
-    return end_iteration(wrap(parameters), wrap(action));
+  size_t end_iteration(std::vector<R>& parameters, std::vector<R>& actions) override {
+    return end_iteration(wrap(parameters), wrap(actions));
   }
   //! @copydoc end_iteration(const VecRef<R>&, const VecRef<R>&)
   size_t end_iteration(R& parameters, R& actions) override {

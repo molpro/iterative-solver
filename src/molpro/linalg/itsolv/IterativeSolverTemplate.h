@@ -713,6 +713,9 @@ protected:
 
   /*!
    * @brief Implements solution()
+   * @param roots the roots whose solutions are wanted
+   * @param parameters receives the solutions
+   * @param residual receives the residuals of the solutions
    * @param scratch R vectors that may be overwritten, for the actions of a metric applied on the fly; if there are
    * fewer than roots, Q vectors are used instead
    */
@@ -878,14 +881,21 @@ protected:
   virtual void set_value_errors() {}
   /*!
    * @brief Constructs residual for given roots provided their parameters and actions
+   * @param roots the roots whose residuals are constructed
+   * @param params the parameters of the roots
+   * @param actions on input the actions of the parameters, on exit the residuals
    * @param metric_solutions the actions of the metric on params if it is applied on the fly, otherwise empty
    */
   virtual void construct_residual(const std::vector<int>& roots, const CVecRef<R>& params, const VecRef<R>& actions,
                                   const detail::MetricSolutions<R, Q>& metric_solutions) = 0;
   /*!
    * @brief Computes the errors of roots, given their parameters and residuals; by default the norms of the residuals
+   * @param roots the roots whose errors are computed
+   * @param params the parameters of the roots
+   * @param residuals the residuals of the roots
    * @param solution_norms the Euclidean norms of all solutions if there is a metric, otherwise empty. The errors are
    * then those of the solutions scaled to unit length.
+   * @param errors receives the errors
    */
   virtual void compute_errors(const std::vector<int>& roots, const CVecRef<R>& params, const CVecRef<R>& residuals,
                               const std::vector<value_type_abs>& solution_norms, std::vector<value_type_abs>& errors) {
@@ -972,6 +982,8 @@ protected:
 
   /*!
    * @brief Implements add_vector()
+   * @param parameters the current solution or expansion vectors
+   * @param actions the actions of the kernel on parameters, on exit vectors to be preconditioned
    * @param metric_actions For a problem with a metric, the actions of the metric on the first n_added_vectors() of
    * parameters, followed by any further vectors, which serve as scratch space, otherwise empty
    */

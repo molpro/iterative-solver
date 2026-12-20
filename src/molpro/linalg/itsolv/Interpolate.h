@@ -63,6 +63,8 @@ public:
    * @param bracket_grid number of intervals in |xa-xb|, to be considered in initial bracketing of the minimum. Large
    * values result in many function evaluations, but if set too small in cases of multiple minima, the global minimum
    * may not be found.
+   * @param max_bracket_grid the number of intervals is doubled until the minimum is bracketed, up to this limit
+   * @param analytic whether to locate the minimum of a cubic interpolant analytically
    * @return The minimum point. The result may be one of Interpolate(xa), Interpolate(xb) with non-zero first
    * derivative, if no other minimum was found in the interval
    */

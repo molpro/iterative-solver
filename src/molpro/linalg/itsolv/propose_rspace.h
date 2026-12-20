@@ -77,7 +77,7 @@ inline std::vector<std::size_t> projected_solutions_basis(const subspace::Dimens
  * @param solutions solution matrix in the full subspace
  * @param dims dimensions for partitioning of subspace
  * @param remove_qspace indices to remove from current Q space and move into Q_{delete}
- * @param norm_thresh vectors with norm less than this threshold are considered null
+ * @param logger logger
  * @return projected solutions, and their overlap matrix
  */
 template <typename value_type>
@@ -98,8 +98,10 @@ auto construct_projected_solution(const subspace::Matrix<value_type>& solutions,
 /*!
  * @brief Constructs overlaps of projected solutions with subspace vectors
  *
+ * @verbatim
  * x_i = \sum_k C_ik u_k
  * <x_i, v_m> = \sum_k conj(C_ik) <u_k, v_m>
+ * @endverbatim
  *
  * @param solutions_proj projected solutions C, with columns referring to the subspace vectors basis
  * @param overlap overlap matrix of the current subspace, S(k, l) = <v_k, v_l>
@@ -124,8 +126,10 @@ auto projected_solutions_overlap(const subspace::Matrix<value_type>& solutions_p
 /*!
  * @brief Constructs the overlap matrix of projected solutions among themselves
  *
+ * @verbatim
  * x_i = \sum_k C_ik u_k
  * <x_i, x_j> = \sum_kl conj(C_ik) C_jl <u_k, u_l>
+ * @endverbatim
  *
  * @param solutions_proj projected solutions C, with columns referring to the subspace vectors basis
  * @param overlap overlap matrix of the current subspace
@@ -206,10 +210,9 @@ void remove_null_norm_and_normalise(subspace::Matrix<value_type>& parameters, su
  * Performs SVD and transforms to right-singular vectors with singular values greater than threshold.
  *
  * @param solutions_proj solutions projected onto Qd+D space
- * @param solutions solutions in the current subspace
  * @param overlap_proj overlap matrix of projected solutions
- * @param norm_thresh
- * @param logger
+ * @param svd_thresh singular values of the overlap matrix below this threshold mark the null space
+ * @param logger logger
  * @returns stable subspace of projected solutions
  */
 template <typename value_type, typename value_type_abs>
@@ -321,7 +324,7 @@ auto construct_full_subspace_overlap(const subspace::Matrix<value_type>& solutio
  * @brief Constructs overlap of the full subspace by appending overlap with new parameters to the overlap of previous
  * subspace
  *
- * @param ov overlap of P+Q+D
+ * @param overlap overlap of P+Q+D
  * @param params new parameters
  * @param pparams P space parameters
  * @param qparams Q space parameters
@@ -374,7 +377,7 @@ subspace::Matrix<value_type> contribution_solutions(const subspace::Matrix<value
 /*!
  * @brief Ensures that size Q space is within limit by proposing Q parameters for deletion
  * @param dims dimensions of current P+Q+D subspace
- * @param max_size_qspace maximum size of Q space
+ * @param opts Q space options, giving the limits on its size
  * @param solutions solutions matrix
  * @param logger logger
  * @return q parameters marked for deletions
@@ -443,6 +446,7 @@ std::vector<std::size_t> limit_qspace_size(const subspace::Dimensions& dims, con
 /*!
  * @brief Constructs the new D space by projecting the solutions onto Qd+D subspace and ensuring they are well
  * conditioned.
+ * @param solutions solution matrix in the full subspace
  * @param xspace X space container
  * @param q_delete Q parameters marked for deletion
  * @param norm_thresh norm threshold for parameters to be considered null
@@ -558,6 +562,7 @@ auto construct_dspace(const subspace::Matrix<value_type>& solutions, const subsp
  * @param dparams D space parameters
  * @param handlers array handlers
  * @param norm_thresh  parameters with norm less than threshold are considered null and won't be orthogonalised against
+ * @param logger logger
  * @return indices of null parameters
  */
 template <class R, class Q, class P, typename value_type, typename value_type_abs>

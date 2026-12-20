@@ -553,8 +553,7 @@ public:
    * space. \param parameters On input, the current solution or expansion vector. On exit,
    * undefined. \param actions On input, the residual for parameters (non-linear), or
    * action of matrix on parameters (linear). On exit, a vector set that should be
-   * preconditioned before returning to end_iteration(). \param value The value of the
-   * objective function for parameters. Used only in Optimize classes. \return The size of
+   * preconditioned before returning to end_iteration(). \return The size of
    * the new working set. In non-linear optimisation, the special value -1 can also be
    * returned, indicating that preconditioning should not be carried out on action.
    */
@@ -588,7 +587,7 @@ public:
   /*!
    * \brief Add P-space vectors to the expansion set for linear methods.
    * \note the apply_p function is stored and used by the solver internally.
-   * \param Pparams the vectors to add. Each Pvector specifies a sparse vector in the
+   * \param pparams the vectors to add. Each Pvector specifies a sparse vector in the
    * underlying space. The size of the P space must be at least the number of roots to be sought.
    * \param pp_action_matrix Matrix projected onto the existing+new, new
    * P space. It should be provided as a 1-dimensional array, with the existing+new index

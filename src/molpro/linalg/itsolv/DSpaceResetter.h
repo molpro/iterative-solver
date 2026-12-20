@@ -21,6 +21,9 @@ namespace molpro::linalg::itsolv::detail {
  * @brief Removes Q parameters that have smallest contribution to any solution until Q space size is within limit
  * @param solutions the solutions whose coefficients measure the contributions (see contribution_solutions()), with
  * columns for the current subspace
+ * @param xspace X space container
+ * @param max_size maximum size of the Q space
+ * @param logger logger
  */
 template <class R, class Q, class P, typename value_type>
 void resize_qspace(subspace::IXSpace<R, Q, P>& xspace, const subspace::Matrix<value_type>& solutions,

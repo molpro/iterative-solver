@@ -33,7 +33,7 @@ struct real_type<std::complex<T>> {
 };
 
 /*!
- * @brief The real type underlying @p T, i.e. @p T itself for a real type and @c U for @c std::complex<U>.
+ * @brief The real type underlying @p T, i.e. @p T itself for a real type and @c U for @c std::complex\<U\>.
  *
  * Quantities that are real by construction -- eigenvalues of a hermitian matrix, singular values,
  * norms and the thresholds they are compared against -- are expressed in this type rather than in

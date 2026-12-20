@@ -326,6 +326,9 @@ struct orthogonalised_subspace {
  *
  * @param matrix H, row-major, as subspace::Matrix stores it
  * @param metric S, row-major, as subspace::Matrix stores it
+ * @param dimension dimension of the matrices
+ * @param svdThreshold directions of the metric with singular values below this, relative to the largest, are discarded
+ * @param verbosity verbosity of the diagnostic output
  */
 template <typename value_type>
 orthogonalised_subspace<value_type> orthogonalise_subspace(const std::vector<value_type>& matrix,
@@ -397,6 +400,11 @@ orthogonalised_subspace<value_type> orthogonalise_subspace(const std::vector<val
  *
  * @param matrix H, row-major, as subspace::Matrix stores it
  * @param metric S, row-major, as subspace::Matrix stores it
+ * @param dimension dimension of the matrices
+ * @param nroots number of eigenpairs wanted
+ * @param svdThreshold the rank threshold of the metric, as for orthogonalise_subspace()
+ * @param[out] eigenvectors the eigenvectors
+ * @param[out] eigenvalues the eigenvalues
  * \returns whether @p eigenvectors (dimension x wanted, S-orthonormal) and @p eigenvalues (ascending) were computed
  */
 template <typename value_type, typename matrix_type, typename vector_type>

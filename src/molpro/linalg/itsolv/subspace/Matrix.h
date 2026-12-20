@@ -330,6 +330,7 @@ std::string as_string(const Mat& m, int precision = 6) {
 
 } // namespace molpro::linalg::itsolv::subspace
 
+/// @cond
 template<typename T>
 struct std::formatter<molpro::linalg::itsolv::subspace::Matrix<T>> : std::formatter<std::string_view> {
   using Base = std::formatter<std::string_view>;
@@ -375,5 +376,6 @@ struct std::formatter<molpro::linalg::itsolv::subspace::Matrix<T>> : std::format
     return Base::format(tmp, ctx);
   }
 };
+/// @endcond
 
 #endif // LINEARALGEBRA_SRC_MOLPRO_LINALG_ITSOLV_SUBSPACE_MATRIX_H
