@@ -1,8 +1,8 @@
 !> @example NonLinearExampleF.F90
-!> This is an example of use of either the Optimize (BFGS) or NonlinearEquations (DIIS) framework for iterative
-!> minimisation of a non-linear function using the simplified driver.
-!> The first example makes stationary a normalised quadratic form, so is equivalent to finding an eigenvector.
-!> The second example makes stationary a quadratic form plus a linear force.
+! This is an example of use of either the Optimize (BFGS) or NonlinearEquations (DIIS) framework for iterative
+! minimisation of a non-linear function using the simplified driver.
+! The first example makes stationary a normalised quadratic form, so is equivalent to finding an eigenvector.
+! The second example makes stationary a quadratic form plus a linear force.
 module QuasiNewton_Examples
   USE Iterative_Solver_Problem
   implicit none

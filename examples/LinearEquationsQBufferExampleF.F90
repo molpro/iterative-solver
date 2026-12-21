@@ -1,18 +1,18 @@
 !> @example LinearEquationsQBufferExampleF.F90
-!> This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, with the
-!> preconditioned conjugate-gradient (PCG) algorithm, keeping the solver's own vectors in memory that the client
-!> provides, instead of in temporary files. See @ref TopicFortranQBuffer.
-!>
-!> The only difference from LinearEquationsExampleF.F90 is the optional argument `q_buffer`. It is a rank-two array
-!> with one column, a slot, for each vector that the solver keeps: PCG keeps two for each right-hand side, the
-!> solution and the residual, and never more, so the buffer here is exactly large enough. Its search directions are
-!> held in the array of parameters, which the solver therefore needs to be left alone. That is the case here because the
-!> problem does not provide diagonals(), which the solver would have to keep in a Q vector, in a file, and hand over
-!> in the array of parameters. Instead, the problem overrides precondition(), and computes the diagonal elements of A
-!> from its own data when it needs them.
-!> The first dimension is the size of this process's range of a vector, which Iterative_Solver_Default_Range() gives.
-!> The buffer has to stay allocated until Iterative_Solver_Finalize().
-!> Iterative_Solver_Q_Slots_Used() reports how many slots were needed.
+! This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, with the
+! preconditioned conjugate-gradient (PCG) algorithm, keeping the solver's own vectors in memory that the client
+! provides, instead of in temporary files. See "Keeping the Q vectors in memory in the Fortran interface" in the documentation.
+!
+! The only difference from LinearEquationsExampleF.F90 is the optional argument `q_buffer`. It is a rank-two array
+! with one column, a slot, for each vector that the solver keeps: PCG keeps two for each right-hand side, the
+! solution and the residual, and never more, so the buffer here is exactly large enough. Its search directions are
+! held in the array of parameters, which the solver therefore needs to be left alone. That is the case here because the
+! problem does not provide diagonals(), which the solver would have to keep in a Q vector, in a file, and hand over
+! in the array of parameters. Instead, the problem overrides precondition(), and computes the diagonal elements of A
+! from its own data when it needs them.
+! The first dimension is the size of this process's range of a vector, which Iterative_Solver_Default_Range() gives.
+! The buffer has to stay allocated until Iterative_Solver_Finalize().
+! Iterative_Solver_Q_Slots_Used() reports how many slots were needed.
 module mod_linear_qbuffer_problem
   use Iterative_Solver_Problem, only : Problem
   DOUBLE PRECISION, PARAMETER :: alpha = 300
