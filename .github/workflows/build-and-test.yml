@@ -60,6 +60,9 @@ jobs:
             cmake-options: "-DFORTRAN_INTEGER8=OFF"
           - image: -debian-mpich
             cmake-options: "-DCMAKE_Fortran_FLAGS=-std=f2023"
+          # Molpro compiles the free-form sources with -std=f2018, which limits lines to 132 characters.
+          - image: -debian-mpich
+            cmake-options: "-DCMAKE_Fortran_FLAGS=-std=f2018"
           # clang is installed in the image but was never used, so clang-only
           # errors reached review (#593).
           - image: -debian-mpich
