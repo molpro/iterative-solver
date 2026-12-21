@@ -30,12 +30,17 @@ jobs:
         with:
           fetch-depth: 0 # the version is taken from git tags
 
+      - name: Allow git to read the checkout
+        # CMake takes the version from git tags, which needs the repository to be a safe directory
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git describe --tags
+
       - name: Configure CMake
         run: cmake -B ${{github.workspace}}/build
 
       - name: Build
         run: |
-          git config --global --add safe.directory ${{github.workspace}}
           cmake --build ${{github.workspace}}/build --target DependencyManagerDocs
           rsync -av ${{github.workspace}}/build/docs/${{ github.event.repository.name }}/html .
           mkdir -p html/DoxygenTagFiles
