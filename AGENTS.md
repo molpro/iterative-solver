@@ -36,7 +36,7 @@ Guidance for AI agents (and humans) working on the iterative-solver repository.
 - Tests are registered with `ctest` (`gtest_discover_tests` plus the examples). Run with
   `ctest --output-on-failure` from the build directory; use `-R <regex>` to select subsets.
 - With MPI, solver tests run with `$MPIPROCS` processes (default 1); Fortran-backed tests additionally run as
-  `*_3procs` (and some `*_2procs` or `*_4procs`) to exercise uneven distributions.
+  `*_3procs` (and some `*_2procs` or `*_6procs`) to exercise uneven distributions.
 - Platform-dependent tests are skipped with `GTEST_SKIP()` and a reason (e.g. when `long double` is not wider than
   `double`), never silently passed.
 - Python bindings: `python/build.sh`, then `python -m unittest discover -s python/test` (see `python/test-linux.sh`).
