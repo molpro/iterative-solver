@@ -58,6 +58,10 @@ foreach (fil ${EXAMPLES})
         if (fil MATCHES "\\.F90$")
             # the Fortran examples check their results, so also run them distributed over three processes
             add_test(${nam}_3procs ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 3 ${MPIEXEC_PREFLAGS} ${PROJECT_BINARY_DIR}/${test_name} ${MPIEXEC_POSTFLAGS})
+            if (nam STREQUAL "LinearEquationsQBufferExampleF")
+                # the distribution of the example is very uneven for four processes: 1, 6, 9 and 14 of the 30 elements
+                add_test(${nam}_4procs ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 4 ${MPIEXEC_PREFLAGS} ${PROJECT_BINARY_DIR}/${test_name} ${MPIEXEC_POSTFLAGS})
+            endif ()
         endif ()
     else ()
         add_test(${nam} ${PROJECT_BINARY_DIR}/${test_name})
