@@ -1,6 +1,6 @@
 !> @example LinearEquationsDistributedExampleF.F90
 ! This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, when the
-! vectors that the client holds are distributed over the MPI processes, and the client chooses the distribution.
+! vectors that the client holds are distributed over the MPI processes, in the default distribution.
 ! Each process allocates only its own part of every vector, and supplies only that part of every right-hand side.
 !
 ! The steps that differ from LinearEquationsExampleF.F90 are:
