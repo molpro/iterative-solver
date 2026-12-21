@@ -1,0 +1,7 @@
+<map id="distributed_linear_module::distributed_linear_problem" name="distributed_linear_module::distributed_linear_problem">
+<area shape="rect" id="Node000001" title="The matrix A(i,j) = alpha*i*delta(i,j) + i + j &#45; 2, which is never stored, and the right&#45;hand sides 1..." alt="" coords="20,197,176,252"/>
+<area shape="rect" id="Node000002" href="$structiterative__solver__problem_1_1problem.html" title="Abstract class defining the problem&#45;specific interface for the simplified solver interface to Iterati..." alt="" coords="5,108,191,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,162,101,197,95,197,95,162"/>
+<area shape="rect" id="Node000003" href="$structiterative__solver__pspace_1_1pspace.html" title=" " alt="" coords="9,5,187,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,59,101,108,95,108,95,59"/>
+</map>

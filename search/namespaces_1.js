@@ -1,25 +1,7 @@
 var searchData=
 [
-  ['molpro_0',['molpro',['https://molpro.github.io/profiler/namespacemolpro.html',1,'']]],
-  ['molpro_3a_3alinalg_1',['linalg',['../namespacemolpro_1_1linalg.html',1,'molpro']]],
-  ['molpro_3a_3alinalg_3a_3aarray_2',['array',['../namespacemolpro_1_1linalg_1_1array.html',1,'molpro::linalg']]],
-  ['molpro_3a_3alinalg_3a_3aarray_3a_3adetail_3',['detail',['../namespacemolpro_1_1linalg_1_1array_1_1detail.html',1,'molpro::linalg::array']]],
-  ['molpro_3a_3alinalg_3a_3aarray_3a_3aspan_4',['span',['../namespacemolpro_1_1linalg_1_1array_1_1span.html',1,'molpro::linalg::array']]],
-  ['molpro_3a_3alinalg_3a_3aarray_3a_3autil_5',['util',['../namespacemolpro_1_1linalg_1_1array_1_1util.html',1,'molpro::linalg::array']]],
-  ['molpro_3a_3alinalg_3a_3aiterativesolver_6',['iterativesolver',['../namespacemolpro_1_1linalg_1_1iterativesolver.html',1,'molpro::linalg']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_7',['itsolv',['../namespacemolpro_1_1linalg_1_1itsolv.html',1,'molpro::linalg']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3adetail_8',['detail',['../namespacemolpro_1_1linalg_1_1itsolv_1_1detail.html',1,'molpro::linalg::itsolv']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3adetail_3a_3adspace_9',['dspace',['../namespacemolpro_1_1linalg_1_1itsolv_1_1detail_1_1dspace.html',1,'molpro::linalg::itsolv::detail']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3ainterpolate_5fdetail_10',['interpolate_detail',['../namespacemolpro_1_1linalg_1_1itsolv_1_1interpolate__detail.html',1,'molpro::linalg::itsolv']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3alog_11',['log',['../namespacemolpro_1_1linalg_1_1itsolv_1_1log.html',1,'molpro::linalg::itsolv']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3alog_3a_3adetail_12',['detail',['../namespacemolpro_1_1linalg_1_1itsolv_1_1log_1_1detail.html',1,'molpro::linalg::itsolv::log']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3asubspace_13',['subspace',['../namespacemolpro_1_1linalg_1_1itsolv_1_1subspace.html',1,'molpro::linalg::itsolv']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3asubspace_3a_3aqspace_14',['qspace',['../namespacemolpro_1_1linalg_1_1itsolv_1_1subspace_1_1qspace.html',1,'molpro::linalg::itsolv::subspace']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3asubspace_3a_3autil_15',['util',['../namespacemolpro_1_1linalg_1_1itsolv_1_1subspace_1_1util.html',1,'molpro::linalg::itsolv::subspace']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3asubspace_3a_3autil_3a_3adetail_16',['detail',['../namespacemolpro_1_1linalg_1_1itsolv_1_1subspace_1_1util_1_1detail.html',1,'molpro::linalg::itsolv::subspace::util']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3asubspace_3a_3axspace_17',['xspace',['../namespacemolpro_1_1linalg_1_1itsolv_1_1subspace_1_1xspace.html',1,'molpro::linalg::itsolv::subspace']]],
-  ['molpro_3a_3alinalg_3a_3aitsolv_3a_3autil_18',['util',['../namespacemolpro_1_1linalg_1_1itsolv_1_1util.html',1,'molpro::linalg::itsolv']]],
-  ['molpro_3a_3aprofiler_19',['profiler',['https://molpro.github.io/profiler/namespacemolpro_1_1profiler.html',1,'molpro']]],
-  ['molpro_3a_3aprofiler_3a_3adetail_20',['detail',['https://molpro.github.io/profiler/namespacemolpro_1_1profiler_1_1detail.html',1,'molpro::profiler']]],
-  ['molpro_3a_3aprofiler_3a_3adotgraph_21',['dotgraph',['https://molpro.github.io/profiler/namespacemolpro_1_1profiler_1_1dotgraph.html',1,'molpro::profiler']]]
+  ['iterative_5fsolver_0',['iterative_solver',['../namespaceiterative__solver.html',1,'']]],
+  ['iterative_5fsolver_5fmatrix_5fproblem_1',['iterative_solver_matrix_problem',['../namespaceiterative__solver__matrix__problem.html',1,'']]],
+  ['iterative_5fsolver_5fproblem_2',['iterative_solver_problem',['../namespaceiterative__solver__problem.html',1,'']]],
+  ['iterative_5fsolver_5fpspace_3',['iterative_solver_pspace',['../namespaceiterative__solver__pspace.html',1,'']]]
 ];

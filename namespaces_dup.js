@@ -1,9 +1,13 @@
 var namespaces_dup =
 [
+    [ "distributed_linear_module", "namespacedistributed__linear__module.html", "namespacedistributed__linear__module" ],
+    [ "distributed_matrix_module", "namespacedistributed__matrix__module.html", "namespacedistributed__matrix__module" ],
     [ "iterative_solver", "namespaceiterative__solver.html", "namespaceiterative__solver" ],
     [ "iterative_solver_matrix_problem", "namespaceiterative__solver__matrix__problem.html", "namespaceiterative__solver__matrix__problem" ],
     [ "iterative_solver_problem", "namespaceiterative__solver__problem.html", "namespaceiterative__solver__problem" ],
     [ "iterative_solver_pspace", "namespaceiterative__solver__pspace.html", "namespaceiterative__solver__pspace" ],
+    [ "mod_linear_problem", "namespacemod__linear__problem.html", "namespacemod__linear__problem" ],
+    [ "mod_linear_qbuffer_problem", "namespacemod__linear__qbuffer__problem.html", "namespacemod__linear__qbuffer__problem" ],
     [ "molpro", "https://molpro.github.io/profiler/namespacemolpro.html", "namespacemolpro" ],
     [ "profilerf", "https://molpro.github.io/profiler/namespaceprofilerf.html", [
       [ "profiler", "https://molpro.github.io/profiler/structprofilerf_1_1profiler.html", "structprofilerf_1_1profiler" ],
@@ -16,5 +20,6 @@ var namespaces_dup =
       [ "profilerstartf", "https://molpro.github.io/profiler/namespaceprofilerf.html#a21bb07e910aa5210f417a96b52860dfa", null ],
       [ "profilerstopf", "https://molpro.github.io/profiler/namespaceprofilerf.html#a3c76c1bffda627c4154fef4057c9f2cc", null ],
       [ "mpicomm_kind", "https://molpro.github.io/profiler/namespaceprofilerf.html#ae2af48b1d9953f76238633b906291c04", null ]
-    ] ]
+    ] ],
+    [ "quasinewton_examples", "namespacequasinewton__examples.html", "namespacequasinewton__examples" ]
 ];

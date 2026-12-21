@@ -31,9 +31,11 @@ var searchData=
   ['distrarraytemp_28',['DistrArrayTemp',['../classmolpro_1_1linalg_1_1array_1_1DistrArrayTemp.html',1,'molpro::linalg::array']]],
   ['distrchunks_29',['DistrChunks',['../structmolpro_1_1linalg_1_1array_1_1util_1_1DistrChunks.html',1,'molpro::linalg::array::util']]],
   ['distrflags_30',['DistrFlags',['../classmolpro_1_1linalg_1_1array_1_1util_1_1DistrFlags.html',1,'molpro::linalg::array::util']]],
-  ['distribution_31',['Distribution',['../classmolpro_1_1linalg_1_1array_1_1util_1_1Distribution.html',1,'molpro::linalg::array::util']]],
-  ['dspace_32',['DSpace',['../classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1DSpace.html',1,'molpro::linalg::itsolv::subspace']]],
-  ['dspace_3c_20q_20_3e_33',['DSpace&lt; Q &gt;',['../classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1DSpace.html',1,'molpro::linalg::itsolv::subspace']]],
-  ['dspaceresetter_34',['DSpaceResetter',['../classmolpro_1_1linalg_1_1itsolv_1_1detail_1_1DSpaceResetter.html',1,'molpro::linalg::itsolv::detail']]],
-  ['dspaceresetter_3c_20r_20_3e_35',['DSpaceResetter&lt; R &gt;',['../classmolpro_1_1linalg_1_1itsolv_1_1detail_1_1DSpaceResetter.html',1,'molpro::linalg::itsolv::detail']]]
+  ['distributed_5flinear_5fproblem_31',['distributed_linear_problem',['../structdistributed__linear__module_1_1distributed__linear__problem.html',1,'distributed_linear_module']]],
+  ['distributed_5fmatrix_5fproblem_32',['distributed_matrix_problem',['../structdistributed__matrix__module_1_1distributed__matrix__problem.html',1,'distributed_matrix_module']]],
+  ['distribution_33',['Distribution',['../classmolpro_1_1linalg_1_1array_1_1util_1_1Distribution.html',1,'molpro::linalg::array::util']]],
+  ['dspace_34',['DSpace',['../classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1DSpace.html',1,'molpro::linalg::itsolv::subspace']]],
+  ['dspace_3c_20q_20_3e_35',['DSpace&lt; Q &gt;',['../classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1DSpace.html',1,'molpro::linalg::itsolv::subspace']]],
+  ['dspaceresetter_36',['DSpaceResetter',['../classmolpro_1_1linalg_1_1itsolv_1_1detail_1_1DSpaceResetter.html',1,'molpro::linalg::itsolv::detail']]],
+  ['dspaceresetter_3c_20r_20_3e_37',['DSpaceResetter&lt; R &gt;',['../classmolpro_1_1linalg_1_1itsolv_1_1detail_1_1DSpaceResetter.html',1,'molpro::linalg::itsolv::detail']]]
 ];

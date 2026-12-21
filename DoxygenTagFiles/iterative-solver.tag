@@ -5080,6 +5080,72 @@
       <arglist>(DistrFlags &amp;x, DistrFlags &amp;y)</arglist>
     </member>
   </compound>
+  <compound kind="struct">
+    <name>distributed_linear_module::distributed_linear_problem</name>
+    <filename>structdistributed__linear__module_1_1distributed__linear__problem.html</filename>
+    <base>iterative_solver_problem::problem</base>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>action</name>
+      <anchorfile>structdistributed__linear__module_1_1distributed__linear__problem.html</anchorfile>
+      <anchor>a3718c19f0553bf63e49da70a5ffec0ee</anchor>
+      <arglist>(this, parameters, actions, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>diagonals</name>
+      <anchorfile>structdistributed__linear__module_1_1distributed__linear__problem.html</anchorfile>
+      <anchor>a01a161e26acf1055c183dcaf2d039331</anchor>
+      <arglist>(this, d)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>rhs</name>
+      <anchorfile>structdistributed__linear__module_1_1distributed__linear__problem.html</anchorfile>
+      <anchor>a315e0f73d3dea910b98eb955df984a08</anchor>
+      <arglist>(this, vector, instance, range)</arglist>
+    </member>
+    <member kind="variable">
+      <type>integer</type>
+      <name>n</name>
+      <anchorfile>structdistributed__linear__module_1_1distributed__linear__problem.html</anchorfile>
+      <anchor>a4193149be8155b7e4446175219ceea2d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>integer</type>
+      <name>nroot</name>
+      <anchorfile>structdistributed__linear__module_1_1distributed__linear__problem.html</anchorfile>
+      <anchor>ae5ef773bd124f08c310a5c77398ac883</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>distributed_matrix_module::distributed_matrix_problem</name>
+    <filename>structdistributed__matrix__module_1_1distributed__matrix__problem.html</filename>
+    <base>iterative_solver_problem::problem</base>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>action</name>
+      <anchorfile>structdistributed__matrix__module_1_1distributed__matrix__problem.html</anchorfile>
+      <anchor>a9c0b133fa0f4252bb640e3636f27ac3f</anchor>
+      <arglist>(this, parameters, actions, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>diagonals</name>
+      <anchorfile>structdistributed__matrix__module_1_1distributed__matrix__problem.html</anchorfile>
+      <anchor>ab91ab0c773ce8db821905de6cb3ecd5c</anchor>
+      <arglist>(this, d)</arglist>
+    </member>
+    <member kind="variable">
+      <type>double precision, dimension(:, :), pointer</type>
+      <name>matrix</name>
+      <anchorfile>structdistributed__matrix__module_1_1distributed__matrix__problem.html</anchorfile>
+      <anchor>aa504a81f6ff7c6cb59c28a00a722ebc1</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
   <compound kind="class">
     <name>molpro::linalg::array::util::Distribution</name>
     <filename>classmolpro_1_1linalg_1_1array_1_1util_1_1Distribution.html</filename>
@@ -5479,6 +5545,32 @@
       <name>data_dumps</name>
       <anchorfile>structmolpro_1_1linalg_1_1itsolv_1_1log_1_1Filter.html</anchorfile>
       <anchor>ae895aa25780cdffe6244136699aeb5ac</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>quasinewton_examples::forced_t</name>
+    <filename>structquasinewton__examples_1_1forced__t.html</filename>
+    <base>iterative_solver_problem::problem</base>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>residual</name>
+      <anchorfile>structquasinewton__examples_1_1forced__t.html</anchorfile>
+      <anchor>ab73db005cbb9c8bcb33a011281c4d75b</anchor>
+      <arglist>(this, parameters, residuals, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>diagonals</name>
+      <anchorfile>structquasinewton__examples_1_1forced__t.html</anchorfile>
+      <anchor>a141570c240dd9940beedc43ea3bee69d</anchor>
+      <arglist>(this, d)</arglist>
+    </member>
+    <member kind="variable">
+      <type>integer</type>
+      <name>size</name>
+      <anchorfile>structquasinewton__examples_1_1forced__t.html</anchorfile>
+      <anchor>a95da24fe258f259f1b5d74982c45c5f8</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -7784,6 +7876,86 @@
       <name>m_invalid</name>
       <anchorfile>classmolpro_1_1linalg_1_1array_1_1ArrayHandler_1_1LazyHandle.html</anchorfile>
       <anchor>ad8f638facc5830ee0ccfe381c189da34</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>mod_linear_problem::linear_problem</name>
+    <filename>structmod__linear__problem_1_1linear__problem.html</filename>
+    <base>iterative_solver_problem::problem</base>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>action</name>
+      <anchorfile>structmod__linear__problem_1_1linear__problem.html</anchorfile>
+      <anchor>a332dee18fdaa5f0185ae2056a18fa742</anchor>
+      <arglist>(this, parameters, actions, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>rhs</name>
+      <anchorfile>structmod__linear__problem_1_1linear__problem.html</anchorfile>
+      <anchor>a28486231a9c69c3c6a2ad771f8709b77</anchor>
+      <arglist>(this, vector, instance, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>diagonals</name>
+      <anchorfile>structmod__linear__problem_1_1linear__problem.html</anchorfile>
+      <anchor>a5f1ec69554d7b245e86668e8c514df3c</anchor>
+      <arglist>(this, d)</arglist>
+    </member>
+    <member kind="variable">
+      <type>integer</type>
+      <name>n</name>
+      <anchorfile>structmod__linear__problem_1_1linear__problem.html</anchorfile>
+      <anchor>aaad7d0e3cafe9fe03bca18de9e6bf725</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>integer</type>
+      <name>nroot</name>
+      <anchorfile>structmod__linear__problem_1_1linear__problem.html</anchorfile>
+      <anchor>aa977afc56a32a4238b63c5f142275203</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>mod_linear_qbuffer_problem::linear_problem</name>
+    <filename>structmod__linear__qbuffer__problem_1_1linear__problem.html</filename>
+    <base>iterative_solver_problem::problem</base>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>action</name>
+      <anchorfile>structmod__linear__qbuffer__problem_1_1linear__problem.html</anchorfile>
+      <anchor>ae1976c4bd5afd0f63c956c2756823c72</anchor>
+      <arglist>(this, parameters, actions, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>rhs</name>
+      <anchorfile>structmod__linear__qbuffer__problem_1_1linear__problem.html</anchorfile>
+      <anchor>ab10a89cca9776c162fe994c09da74b7d</anchor>
+      <arglist>(this, vector, instance, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>precondition</name>
+      <anchorfile>structmod__linear__qbuffer__problem_1_1linear__problem.html</anchorfile>
+      <anchor>a7da263f44b72195de8248fa93a8fccb1</anchor>
+      <arglist>(this, action, shift, diagonals, range)</arglist>
+    </member>
+    <member kind="variable">
+      <type>integer</type>
+      <name>n</name>
+      <anchorfile>structmod__linear__qbuffer__problem_1_1linear__problem.html</anchorfile>
+      <anchor>a61df8e51322fe520ca80c7ae3baa64e5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>integer</type>
+      <name>nroot</name>
+      <anchorfile>structmod__linear__qbuffer__problem_1_1linear__problem.html</anchorfile>
+      <anchor>aefa04310ea5d692eb2bcca299f3a7c39</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -11514,6 +11686,25 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>quasinewton_examples::quadratic_t</name>
+    <filename>structquasinewton__examples_1_1quadratic__t.html</filename>
+    <base>iterative_solver_problem::problem</base>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>residual</name>
+      <anchorfile>structquasinewton__examples_1_1quadratic__t.html</anchorfile>
+      <anchor>ac77d0a701b8a1a5315bfc46d7b0b0ad9</anchor>
+      <arglist>(this, parameters, residuals, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>diagonals</name>
+      <anchorfile>structquasinewton__examples_1_1quadratic__t.html</anchorfile>
+      <anchor>a92f02356b8536a36066ba338991c35af</anchor>
+      <arglist>(this, d)</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>molpro::linalg::real_type</name>
     <filename>structmolpro_1_1linalg_1_1real__type.html</filename>
     <templarg>typename T</templarg>
@@ -13675,6 +13866,37 @@
     <filename>conceptmolpro_1_1linalg_1_1itsolv_1_1log_1_1stringifiable.html</filename>
   </compound>
   <compound kind="namespace">
+    <name>distributed_linear_module</name>
+    <filename>namespacedistributed__linear__module.html</filename>
+    <class kind="type">distributed_linear_module::distributed_linear_problem</class>
+    <member kind="function">
+      <type>subroutine</type>
+      <name>action</name>
+      <anchorfile>namespacedistributed__linear__module.html</anchorfile>
+      <anchor>a475cd6b4e7e00a55683aa405fef915b9</anchor>
+      <arglist>(this, parameters, actions, range)</arglist>
+    </member>
+    <member kind="variable">
+      <type>double precision, parameter, public</type>
+      <name>alpha</name>
+      <anchorfile>namespacedistributed__linear__module.html</anchorfile>
+      <anchor>acfebf591a8b5b0e57b3c95735c78ce34</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>distributed_matrix_module</name>
+    <filename>namespacedistributed__matrix__module.html</filename>
+    <class kind="type">distributed_matrix_module::distributed_matrix_problem</class>
+    <member kind="function">
+      <type>subroutine</type>
+      <name>action</name>
+      <anchorfile>namespacedistributed__matrix__module.html</anchorfile>
+      <anchor>a81d39ed99ab921841e722dc4aefc9dc2</anchor>
+      <arglist>(this, parameters, actions, range)</arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
     <name>iterative_solver</name>
     <filename>namespaceiterative__solver.html</filename>
     <class kind="interface">iterative_solver::iterative_solver_print_statistics</class>
@@ -13936,6 +14158,72 @@
       <anchorfile>namespaceiterative__solver__pspace.html</anchorfile>
       <anchor>a2783f91d094f117bfdabfb21b3d97864</anchor>
       <arglist>(this)</arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>mod_linear_problem</name>
+    <filename>namespacemod__linear__problem.html</filename>
+    <class kind="type">mod_linear_problem::linear_problem</class>
+    <member kind="function">
+      <type>subroutine</type>
+      <name>action</name>
+      <anchorfile>namespacemod__linear__problem.html</anchorfile>
+      <anchor>a49c7772427df1176bd4089dd5f0209eb</anchor>
+      <arglist>(this, parameters, actions, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>logical function</type>
+      <name>diagonals</name>
+      <anchorfile>namespacemod__linear__problem.html</anchorfile>
+      <anchor>ae6f95bd62286f74026d0cd905ae39528</anchor>
+      <arglist>(this, d)</arglist>
+    </member>
+    <member kind="function">
+      <type>logical function</type>
+      <name>rhs</name>
+      <anchorfile>namespacemod__linear__problem.html</anchorfile>
+      <anchor>a10d34ce749415599b3560a665ba0e166</anchor>
+      <arglist>(this, vector, instance, range)</arglist>
+    </member>
+    <member kind="variable">
+      <type>double precision, parameter</type>
+      <name>alpha</name>
+      <anchorfile>namespacemod__linear__problem.html</anchorfile>
+      <anchor>a099902e82a3ecc019d5c4f415ddf6e07</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>mod_linear_qbuffer_problem</name>
+    <filename>namespacemod__linear__qbuffer__problem.html</filename>
+    <class kind="type">mod_linear_qbuffer_problem::linear_problem</class>
+    <member kind="function">
+      <type>subroutine</type>
+      <name>action</name>
+      <anchorfile>namespacemod__linear__qbuffer__problem.html</anchorfile>
+      <anchor>a5031c414b69058a9e802d2bafde4b09c</anchor>
+      <arglist>(this, parameters, actions, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>subroutine</type>
+      <name>precondition</name>
+      <anchorfile>namespacemod__linear__qbuffer__problem.html</anchorfile>
+      <anchor>a722f1fa334ac2c0ecad9a256b2ec4076</anchor>
+      <arglist>(this, action, shift, diagonals, range)</arglist>
+    </member>
+    <member kind="function">
+      <type>logical function</type>
+      <name>rhs</name>
+      <anchorfile>namespacemod__linear__qbuffer__problem.html</anchorfile>
+      <anchor>a24b29c929b39a65984a43f7af7eb21d2</anchor>
+      <arglist>(this, vector, instance, range)</arglist>
+    </member>
+    <member kind="variable">
+      <type>double precision, parameter</type>
+      <name>alpha</name>
+      <anchorfile>namespacemod__linear__qbuffer__problem.html</anchorfile>
+      <anchor>a2d341465b4ab90484e20f25677f0afcd</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="namespace">
@@ -15943,6 +16231,19 @@
       <anchorfile>namespacemolpro_1_1linalg_1_1itsolv_1_1util.html</anchorfile>
       <anchor>ac0bacf18c027192016f7aa6dd5fc077d</anchor>
       <arglist>(const std::string &amp;key, const std::string &amp;value)</arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>quasinewton_examples</name>
+    <filename>namespacequasinewton__examples.html</filename>
+    <class kind="type">quasinewton_examples::forced_t</class>
+    <class kind="type">quasinewton_examples::quadratic_t</class>
+    <member kind="function">
+      <type>double precision function</type>
+      <name>forced_residual</name>
+      <anchorfile>namespacequasinewton__examples.html</anchorfile>
+      <anchor>a725cfe9490ae961a1f0290aa0cda5e41</anchor>
+      <arglist>(this, parameters, residuals, range)</arglist>
     </member>
   </compound>
   <compound kind="page">

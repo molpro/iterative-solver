@@ -478,22 +478,22 @@ Variables</h2></td></tr>
 
 <p>Accelerated convergence of non-linear equations through the DIIS or related methods. Example of simplest use: </p>
 <div class="fragment"><div class="line"> </div>
-<div class="line"><span class="keyword">module</span> quasinewton_examples</div>
+<div class="line"><span class="keyword">module</span> <a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div>
 <div class="line">  <span class="keywordtype">implicit none</span></div>
 <div class="line">  <span class="keywordtype">private</span></div>
-<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: forced_t</div>
+<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: <a class="code hl_struct" href="structquasinewton__examples_1_1forced__t.html">forced_t</a></div>
 <div class="line">    <span class="keywordtype">integer</span> :: size</div>
 <div class="line">  <span class="keyword">contains</span></div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: residual =&gt; forced_residual</div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: diagonals =&gt; forced_diagonals</div>
-<div class="line">  <span class="keyword">end type </span>forced_t</div>
+<div class="line">  <span class="keyword">end type </span><a class="code hl_struct" href="structquasinewton__examples_1_1forced__t.html">forced_t</a></div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: quadratic_t</div>
+<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: <a class="code hl_struct" href="structquasinewton__examples_1_1quadratic__t.html">quadratic_t</a></div>
 <div class="line">  <span class="keyword">contains</span></div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: residual =&gt; quadratic_residual</div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: diagonals =&gt; quadratic_diagonals</div>
-<div class="line">  <span class="keyword">end type </span>quadratic_t</div>
+<div class="line">  <span class="keyword">end type </span><a class="code hl_struct" href="structquasinewton__examples_1_1quadratic__t.html">quadratic_t</a></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">contains</span></div>
 <div class="line"> </div>
@@ -544,11 +544,11 @@ Variables</h2></td></tr>
 <div class="line">    quadratic_diagonals = .true.</div>
 <div class="line">  <span class="keyword">end function </span>quadratic_diagonals</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">end module </span>quasinewton_examples</div>
+<div class="line"><span class="keyword">end module </span><a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">PROGRAM</span> quasinewton_example</div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a></div>
-<div class="line">  <span class="keywordtype">USE </span>quasinewton_examples</div>
+<div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line">  <span class="keywordtype">IMPLICIT NONE</span></div>
 <div class="line">  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">PARAMETER</span> :: n = 100, verbosity = 2</div>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION (n)</span> :: c, g</div>
@@ -578,7 +578,10 @@ Variables</h2></td></tr>
 <div class="line"><span class="keyword">END PROGRAM </span>quasinewton_example</div>
 <div class="ttc" id="anamespaceiterative__solver__problem_html"><div class="ttname"><a href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:1</div></div>
 <div class="ttc" id="anamespaceiterative__solver_html"><div class="ttname"><a href="namespaceiterative__solver.html">iterative_solver</a></div><div class="ttdoc">IterativeSolver Fortran binding.</div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:2</div></div>
+<div class="ttc" id="anamespacequasinewton__examples_html"><div class="ttname"><a href="namespacequasinewton__examples.html">quasinewton_examples</a></div><div class="ttdef"><b>Definition</b> NonLinearExampleF.F90:6</div></div>
 <div class="ttc" id="astructiterative__solver__problem_1_1problem_html"><div class="ttname"><a href="structiterative__solver__problem_1_1problem.html">iterative_solver_problem::problem</a></div><div class="ttdoc">Abstract class defining the problem-specific interface for the simplified solver interface to Iterati...</div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:9</div></div>
+<div class="ttc" id="astructquasinewton__examples_1_1forced__t_html"><div class="ttname"><a href="structquasinewton__examples_1_1forced__t.html">quasinewton_examples::forced_t</a></div><div class="ttdoc">objective function is (1/2) * c . m . c - sum(c) where m(i,j) = 1 + (3*i-1)*delta(i,...</div><div class="ttdef"><b>Definition</b> NonLinearExampleF.F90:11</div></div>
+<div class="ttc" id="astructquasinewton__examples_1_1quadratic__t_html"><div class="ttname"><a href="structquasinewton__examples_1_1quadratic__t.html">quasinewton_examples::quadratic_t</a></div><div class="ttdoc">objective function is (1/2) * c . m . c / c . c where m(i,j) = 1 + (3*i-1)*delta(i,...</div><div class="ttdef"><b>Definition</b> NonLinearExampleF.F90:19</div></div>
 </div><!-- fragment --> <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of parameter space </td></tr>
@@ -1038,16 +1041,16 @@ Variables</h2></td></tr>
 
 <p>Finds the solutions of linear equation systems using a generalisation of Davidson's method, i.e. preconditioned Lanczos Example of simplest use: </p>
 <div class="fragment"><div class="line"> </div>
-<div class="line"><span class="keyword">module</span> mod_linear_problem</div>
+<div class="line"><span class="keyword">module</span> <a class="code hl_namespace" href="namespacemod__linear__problem.html">mod_linear_problem</a></div>
 <div class="line">  <span class="keywordtype">use </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a></div>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">PARAMETER</span> :: alpha = 300</div>
-<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>) :: linear_problem</div>
+<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>) :: <a class="code hl_struct" href="structmod__linear__problem_1_1linear__problem.html">linear_problem</a></div>
 <div class="line">    <span class="keywordtype">integer</span> :: n, nroot</div>
 <div class="line">  <span class="keyword">contains</span></div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: action</div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: RHS</div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: diagonals</div>
-<div class="line">  <span class="keyword">end type </span>linear_problem</div>
+<div class="line">  <span class="keyword">end type </span><a class="code hl_struct" href="structmod__linear__problem_1_1linear__problem.html">linear_problem</a></div>
 <div class="line"><span class="keyword">contains</span></div>
 <div class="line">  <span class="keyword">subroutine </span>action(this, parameters, actions, range)</div>
 <div class="line">    <span class="keywordtype">class</span>(linear_problem), <span class="keywordtype">intent(in)</span> :: this</div>
@@ -1086,11 +1089,11 @@ Variables</h2></td></tr>
 <div class="line">      vector(i) = 1 / dble(i + instance - 1)</div>
 <div class="line"><span class="keywordflow">    end do</span></div>
 <div class="line">  <span class="keyword">end function </span>rhs</div>
-<div class="line"><span class="keyword">end module </span>mod_linear_problem</div>
+<div class="line"><span class="keyword">end module </span><a class="code hl_namespace" href="namespacemod__linear__problem.html">mod_linear_problem</a></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">PROGRAM</span> linear_equations_example</div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a></div>
-<div class="line">  <span class="keywordtype">USE </span>mod_linear_problem, <span class="keywordtype">only</span> : linear_problem</div>
+<div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespacemod__linear__problem.html">mod_linear_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structmod__linear__problem_1_1linear__problem.html">linear_problem</a></div>
 <div class="line">  <span class="keywordtype">IMPLICIT NONE</span></div>
 <div class="line">  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">PARAMETER</span> :: n = 30, nroot = 2</div>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION (n, nroot)</span> :: c, g</div>
@@ -1123,6 +1126,8 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordflow">  END DO</span></div>
 <div class="line">  <span class="keyword">CALL </span>mpi_finalize</div>
 <div class="line"><span class="keyword">END PROGRAM </span>linear_equations_example</div>
+<div class="ttc" id="anamespacemod__linear__problem_html"><div class="ttname"><a href="namespacemod__linear__problem.html">mod_linear_problem</a></div><div class="ttdef"><b>Definition</b> LinearEquationsExampleF.F90:5</div></div>
+<div class="ttc" id="astructmod__linear__problem_1_1linear__problem_html"><div class="ttname"><a href="structmod__linear__problem_1_1linear__problem.html">mod_linear_problem::linear_problem</a></div><div class="ttdef"><b>Definition</b> LinearEquationsExampleF.F90:8</div></div>
 </div><!-- fragment --><p> Example including use of P space: include LinearEquationsExampleF-Pspace.F90 </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of matrix </td></tr>
@@ -1234,22 +1239,22 @@ Variables</h2></td></tr>
 
 <p>Optimization through the L-BFGS or related methods. Example of simplest use: </p>
 <div class="fragment"><div class="line"> </div>
-<div class="line"><span class="keyword">module</span> quasinewton_examples</div>
+<div class="line"><span class="keyword">module</span> <a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div>
 <div class="line">  <span class="keywordtype">implicit none</span></div>
 <div class="line">  <span class="keywordtype">private</span></div>
-<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: forced_t</div>
+<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: <a class="code hl_struct" href="structquasinewton__examples_1_1forced__t.html">forced_t</a></div>
 <div class="line">    <span class="keywordtype">integer</span> :: size</div>
 <div class="line">  <span class="keyword">contains</span></div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: residual =&gt; forced_residual</div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: diagonals =&gt; forced_diagonals</div>
-<div class="line">  <span class="keyword">end type </span>forced_t</div>
+<div class="line">  <span class="keyword">end type </span><a class="code hl_struct" href="structquasinewton__examples_1_1forced__t.html">forced_t</a></div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: quadratic_t</div>
+<div class="line">  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">public</span> :: <a class="code hl_struct" href="structquasinewton__examples_1_1quadratic__t.html">quadratic_t</a></div>
 <div class="line">  <span class="keyword">contains</span></div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: residual =&gt; quadratic_residual</div>
 <div class="line">    <span class="keywordtype">procedure</span>, pass :: diagonals =&gt; quadratic_diagonals</div>
-<div class="line">  <span class="keyword">end type </span>quadratic_t</div>
+<div class="line">  <span class="keyword">end type </span><a class="code hl_struct" href="structquasinewton__examples_1_1quadratic__t.html">quadratic_t</a></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">contains</span></div>
 <div class="line"> </div>
@@ -1300,11 +1305,11 @@ Variables</h2></td></tr>
 <div class="line">    quadratic_diagonals = .true.</div>
 <div class="line">  <span class="keyword">end function </span>quadratic_diagonals</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">end module </span>quasinewton_examples</div>
+<div class="line"><span class="keyword">end module </span><a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">PROGRAM</span> quasinewton_example</div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a></div>
-<div class="line">  <span class="keywordtype">USE </span>quasinewton_examples</div>
+<div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line">  <span class="keywordtype">IMPLICIT NONE</span></div>
 <div class="line">  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">PARAMETER</span> :: n = 100, verbosity = 2</div>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION (n)</span> :: c, g</div>

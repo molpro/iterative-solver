@@ -1,5 +1,11 @@
 var annotated =
 [
+    [ "distributed_linear_module", "namespacedistributed__linear__module.html", [
+      [ "distributed_linear_problem", "structdistributed__linear__module_1_1distributed__linear__problem.html", "structdistributed__linear__module_1_1distributed__linear__problem" ]
+    ] ],
+    [ "distributed_matrix_module", "namespacedistributed__matrix__module.html", [
+      [ "distributed_matrix_problem", "structdistributed__matrix__module_1_1distributed__matrix__problem.html", "structdistributed__matrix__module_1_1distributed__matrix__problem" ]
+    ] ],
     [ "iterative_solver", "namespaceiterative__solver.html", [
       [ "iterative_solver_print_statistics", "interfaceiterative__solver_1_1iterative__solver__print__statistics.html", "interfaceiterative__solver_1_1iterative__solver__print__statistics" ],
       [ "iterative_solver_value", "interfaceiterative__solver_1_1iterative__solver__value.html", "interfaceiterative__solver_1_1iterative__solver__value" ],
@@ -17,6 +23,12 @@ var annotated =
     ] ],
     [ "iterative_solver_pspace", "namespaceiterative__solver__pspace.html", [
       [ "pspace", "structiterative__solver__pspace_1_1pspace.html", "structiterative__solver__pspace_1_1pspace" ]
+    ] ],
+    [ "mod_linear_problem", "namespacemod__linear__problem.html", [
+      [ "linear_problem", "structmod__linear__problem_1_1linear__problem.html", "structmod__linear__problem_1_1linear__problem" ]
+    ] ],
+    [ "mod_linear_qbuffer_problem", "namespacemod__linear__qbuffer__problem.html", [
+      [ "linear_problem", "structmod__linear__qbuffer__problem_1_1linear__problem.html", "structmod__linear__qbuffer__problem_1_1linear__problem" ]
     ] ],
     [ "molpro", null, [
       [ "linalg", "namespacemolpro_1_1linalg.html", [
@@ -214,5 +226,9 @@ var annotated =
         [ "real_type", "structmolpro_1_1linalg_1_1real__type.html", "structmolpro_1_1linalg_1_1real__type" ],
         [ "real_type< std::complex< T > >", "structmolpro_1_1linalg_1_1real__type_3_01std_1_1complex_3_01T_01_4_01_4.html", "structmolpro_1_1linalg_1_1real__type_3_01std_1_1complex_3_01T_01_4_01_4" ]
       ] ]
+    ] ],
+    [ "quasinewton_examples", "namespacequasinewton__examples.html", [
+      [ "forced_t", "structquasinewton__examples_1_1forced__t.html", "structquasinewton__examples_1_1forced__t" ],
+      [ "quadratic_t", "structquasinewton__examples_1_1quadratic__t.html", "structquasinewton__examples_1_1quadratic__t" ]
     ] ]
 ];

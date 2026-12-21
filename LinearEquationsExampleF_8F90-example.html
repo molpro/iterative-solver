@@ -98,19 +98,19 @@ $(document).ready(function(){initNavTree('LinearEquationsExampleF_8F90-example.h
   <div class="headertitle"><div class="title">LinearEquationsExampleF.F90</div></div>
 </div><!--header-->
 <div class="contents">
-<p>This is an examples of simplest use of the LinearEquations framework for iterative solution of linear equations.</p>
-<p>This is an examples of simplest use of the LinearEquations framework for iterative solution of linear equations</p>
+<p>This is an example of simplest use of the LinearEquations framework for iterative solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms. The matrix is symmetric positive definite, as PCG requires.</p>
+<p>This is an example of simplest use of the LinearEquations framework for iterative solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms. The matrix is symmetric positive definite, as PCG requires.</p>
 <div class="fragment"><div class="line"><span class="lineno">    1</span> </div>
-<div class="line"><span class="lineno">    5</span><span class="keyword">module</span> mod_linear_problem</div>
+<div class="line"><span class="lineno">    5</span><span class="keyword">module</span> <a class="code hl_namespace" href="namespacemod__linear__problem.html">mod_linear_problem</a></div>
 <div class="line"><span class="lineno">    6</span>  <span class="keywordtype">use </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a></div>
 <div class="line"><span class="lineno">    7</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">PARAMETER</span> :: alpha = 300</div>
-<div class="line"><span class="lineno">    8</span>  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>) :: linear_problem</div>
+<div class="line"><span class="lineno">    8</span>  <span class="keyword">type</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>) :: <a class="code hl_struct" href="structmod__linear__problem_1_1linear__problem.html">linear_problem</a></div>
 <div class="line"><span class="lineno">    9</span>    <span class="keywordtype">integer</span> :: n, nroot</div>
 <div class="line"><span class="lineno">   10</span>  <span class="keyword">contains</span></div>
 <div class="line"><span class="lineno">   11</span>    <span class="keywordtype">procedure</span>, pass :: action</div>
 <div class="line"><span class="lineno">   12</span>    <span class="keywordtype">procedure</span>, pass :: RHS</div>
 <div class="line"><span class="lineno">   13</span>    <span class="keywordtype">procedure</span>, pass :: diagonals</div>
-<div class="line"><span class="lineno">   14</span>  <span class="keyword">end type </span>linear_problem</div>
+<div class="line"><span class="lineno">   14</span>  <span class="keyword">end type </span><a class="code hl_struct" href="structmod__linear__problem_1_1linear__problem.html">linear_problem</a></div>
 <div class="line"><span class="lineno">   15</span><span class="keyword">contains</span></div>
 <div class="line"><span class="lineno">   16</span>  <span class="keyword">subroutine </span>action(this, parameters, actions, range)</div>
 <div class="line"><span class="lineno">   17</span>    <span class="keywordtype">class</span>(linear_problem), <span class="keywordtype">intent(in)</span> :: this</div>
@@ -149,11 +149,11 @@ $(document).ready(function(){initNavTree('LinearEquationsExampleF_8F90-example.h
 <div class="line"><span class="lineno">   50</span>      vector(i) = 1 / dble(i + instance - 1)</div>
 <div class="line"><span class="lineno">   51</span><span class="keywordflow">    end do</span></div>
 <div class="line"><span class="lineno">   52</span>  <span class="keyword">end function </span>rhs</div>
-<div class="line"><span class="lineno">   53</span><span class="keyword">end module </span>mod_linear_problem</div>
+<div class="line"><span class="lineno">   53</span><span class="keyword">end module </span><a class="code hl_namespace" href="namespacemod__linear__problem.html">mod_linear_problem</a></div>
 <div class="line"><span class="lineno">   54</span> </div>
 <div class="line"><span class="lineno">   55</span><span class="keyword">PROGRAM</span> linear_equations_example</div>
 <div class="line"><span class="lineno">   56</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a></div>
-<div class="line"><span class="lineno">   57</span>  <span class="keywordtype">USE </span>mod_linear_problem, <span class="keywordtype">only</span> : linear_problem</div>
+<div class="line"><span class="lineno">   57</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespacemod__linear__problem.html">mod_linear_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structmod__linear__problem_1_1linear__problem.html">linear_problem</a></div>
 <div class="line"><span class="lineno">   58</span>  <span class="keywordtype">IMPLICIT NONE</span></div>
 <div class="line"><span class="lineno">   59</span>  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">PARAMETER</span> :: n = 30, nroot = 2</div>
 <div class="line"><span class="lineno">   60</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION (n, nroot)</span> :: c, g</div>
@@ -190,7 +190,9 @@ $(document).ready(function(){initNavTree('LinearEquationsExampleF_8F90-example.h
 <div class="ttc" id="ainterfaceiterative__solver_1_1mpi__rank__global_html"><div class="ttname"><a href="interfaceiterative__solver_1_1mpi__rank__global.html">iterative_solver::mpi_rank_global</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:67</div></div>
 <div class="ttc" id="anamespaceiterative__solver__problem_html"><div class="ttname"><a href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:1</div></div>
 <div class="ttc" id="anamespaceiterative__solver_html"><div class="ttname"><a href="namespaceiterative__solver.html">iterative_solver</a></div><div class="ttdoc">IterativeSolver Fortran binding.</div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:2</div></div>
+<div class="ttc" id="anamespacemod__linear__problem_html"><div class="ttname"><a href="namespacemod__linear__problem.html">mod_linear_problem</a></div><div class="ttdef"><b>Definition</b> LinearEquationsExampleF.F90:5</div></div>
 <div class="ttc" id="astructiterative__solver__problem_1_1problem_html"><div class="ttname"><a href="structiterative__solver__problem_1_1problem.html">iterative_solver_problem::problem</a></div><div class="ttdoc">Abstract class defining the problem-specific interface for the simplified solver interface to Iterati...</div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:9</div></div>
+<div class="ttc" id="astructmod__linear__problem_1_1linear__problem_html"><div class="ttname"><a href="structmod__linear__problem_1_1linear__problem.html">mod_linear_problem::linear_problem</a></div><div class="ttdef"><b>Definition</b> LinearEquationsExampleF.F90:8</div></div>
 </div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
