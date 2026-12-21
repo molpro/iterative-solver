@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the version is taken from git tags
 
       - name: Configure CMake
         run: cmake -B ${{github.workspace}}/build
