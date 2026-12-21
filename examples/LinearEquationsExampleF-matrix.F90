@@ -1,8 +1,8 @@
 !> @example LinearEquationsExampleF-matrix.F90
-!> This is an examples of simplest use of the LinearEquations framework for iterative
-!> solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms.
-!> The matrix is symmetric positive definite, as PCG requires. Davidson additionally uses a P space, which PCG does not
-!> support.
+! This is an examples of simplest use of the LinearEquations framework for iterative
+! solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms.
+! The matrix is symmetric positive definite, as PCG requires. Davidson additionally uses a P space, which PCG does not
+! support.
 PROGRAM Linear_Equations_Example
   USE Iterative_Solver, only : mpi_finalize, mpi_rank_global, &
       Solve_Linear_Equations, Iterative_Solver_Print_Statistics, Iterative_Solver_Finalize, Iterative_Solver_Converged

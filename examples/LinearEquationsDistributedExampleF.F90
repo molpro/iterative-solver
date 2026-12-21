@@ -1,21 +1,21 @@
 !> @example LinearEquationsDistributedExampleF.F90
-!> This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, when the
-!> vectors that the client holds are distributed over the MPI processes, and the client chooses the distribution.
-!> Each process allocates only its own part of every vector, and supplies only that part of every right-hand side.
-!>
-!> The steps that differ from LinearEquationsExampleF.F90 are:
-!> - the problem is told the dimension of the whole space and that its vectors are distributed, with
-!>   `problem%set_distribution(n, distributed = .true.)`, which chooses the default distribution, the one that the
-!>   solver uses unless it is told otherwise; the solver then uses that distribution, and stops if it is asked to use
-!>   another;
-!> - the problem's methods get, and have to fill in, only the range of this process, `problem%local_range`, indexed
-!>   from 1;
-!> - the solver is told with `distributed_buffers = .true.`. It takes the dimension of the whole space, which the
-!>   buffers no longer show, from the problem.
-!>
-!> LinearEquationsQBufferExampleF.F90 shows how the client chooses the distribution instead.
-!> A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it
-!> from the pieces with Iterative_Solver_Gather().
+! This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, when the
+! vectors that the client holds are distributed over the MPI processes, and the client chooses the distribution.
+! Each process allocates only its own part of every vector, and supplies only that part of every right-hand side.
+!
+! The steps that differ from LinearEquationsExampleF.F90 are:
+! - the problem is told the dimension of the whole space and that its vectors are distributed, with
+!   `problem%set_distribution(n, distributed = .true.)`, which chooses the default distribution, the one that the
+!   solver uses unless it is told otherwise; the solver then uses that distribution, and stops if it is asked to use
+!   another;
+! - the problem's methods get, and have to fill in, only the range of this process, `problem%local_range`, indexed
+!   from 1;
+! - the solver is told with `distributed_buffers = .true.`. It takes the dimension of the whole space, which the
+!   buffers no longer show, from the problem.
+!
+! LinearEquationsQBufferExampleF.F90 shows how the client chooses the distribution instead.
+! A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it
+! from the pieces with Iterative_Solver_Gather().
 MODULE distributed_linear_module
   USE Iterative_Solver_Problem, only : Problem
   USE Iterative_Solver, only : Iterative_Solver_Gather

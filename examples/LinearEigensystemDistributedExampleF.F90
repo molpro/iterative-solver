@@ -1,18 +1,18 @@
 !> @example LinearEigensystemDistributedExampleF.F90
-!> This is an example of finding the lowest few eigensolutions of a large matrix when the solution and residual
-!> vectors that the client holds are distributed over the MPI processes, so that each process allocates only its own
-!> part of every vector, instead of the whole of it.
-!>
-!> The steps that differ from LinearEigensystemExampleF.F90 are:
-!> - the problem is told the dimension of the whole space and that its vectors are distributed, with
-!>   `problem%set_distribution(n, distributed = .true.)`, which chooses the default distribution, and its methods get,
-!>   and have to fill in, only the range of this process, `problem%local_range`;
-!> - the dimension of the buffers is the size of that range;
-!> - the solver is told with `distributed_buffers = .true.`. It takes the dimension of the whole space, which the
-!>   buffers no longer show, from the problem.
-!>
-!> A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it
-!> from the pieces with Iterative_Solver_Gather().
+! This is an example of finding the lowest few eigensolutions of a large matrix when the solution and residual
+! vectors that the client holds are distributed over the MPI processes, so that each process allocates only its own
+! part of every vector, instead of the whole of it.
+!
+! The steps that differ from LinearEigensystemExampleF.F90 are:
+! - the problem is told the dimension of the whole space and that its vectors are distributed, with
+!   `problem%set_distribution(n, distributed = .true.)`, which chooses the default distribution, and its methods get,
+!   and have to fill in, only the range of this process, `problem%local_range`;
+! - the dimension of the buffers is the size of that range;
+! - the solver is told with `distributed_buffers = .true.`. It takes the dimension of the whole space, which the
+!   buffers no longer show, from the problem.
+!
+! A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it
+! from the pieces with Iterative_Solver_Gather().
 MODULE distributed_matrix_module
   USE Iterative_Solver_Problem, only : Problem
   USE Iterative_Solver, only : Iterative_Solver_Gather
