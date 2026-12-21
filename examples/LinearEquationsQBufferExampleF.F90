@@ -1,21 +1,22 @@
 !> @example LinearEquationsQBufferExampleF.F90
-!> This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, with the
-!> preconditioned conjugate-gradient (PCG) algorithm, keeping the solver's own vectors in memory that the client
-!> provides, instead of in temporary files. See @ref TopicFortranQBuffer. The vectors are distributed over the MPI
-!> processes, as in LinearEquationsDistributedExampleF.F90, whose handling of the distribution is not repeated here.
-!>
-!> The additional steps are:
-!> - `q_buffer` is a rank-two array with one column, a slot, for each vector that the solver keeps: PCG keeps two for
-!>   each right-hand side, the solution and the residual, and never more, so the buffer here is exactly large enough.
-!>   The first dimension is the size of this process's range of a vector, `local_range`, which differs between the
-!>   processes because the distribution is uneven. The buffer has to stay allocated until Iterative_Solver_Finalize().
-!>   Iterative_Solver_Q_Slots_Used() reports how many slots were needed.
-!> - The search directions of PCG are held in the array of parameters, which the solver therefore needs to be left
-!>   alone. That is the case here because the problem does not provide diagonals(), which the solver would have to keep
-!>   in a Q vector, in a file, and hand over in the array of parameters. Instead, the problem overrides precondition(),
-!>   and computes the diagonal elements of A from its own data when it needs them.
-!> - Without diagonals() the solver cannot generate an initial guess, so the program gives it the unit vectors, of
-!>   which each process sets the elements in its own range.
+! This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, with the
+! preconditioned conjugate-gradient (PCG) algorithm, keeping the solver's own vectors in memory that the client
+! provides, instead of in temporary files. See "Keeping the Q vectors in memory in the Fortran interface" in the
+! documentation. The vectors are distributed over the MPI processes, as in LinearEquationsDistributedExampleF.F90,
+! whose handling of the distribution is not repeated here.
+!
+! The additional steps are:
+! - `q_buffer` is a rank-two array with one column, a slot, for each vector that the solver keeps: PCG keeps two for
+!   each right-hand side, the solution and the residual, and never more, so the buffer here is exactly large enough.
+!   The first dimension is the size of this process's range of a vector, `local_range`, which differs between the
+!   processes because the distribution is uneven. The buffer has to stay allocated until Iterative_Solver_Finalize().
+!   Iterative_Solver_Q_Slots_Used() reports how many slots were needed.
+! - The search directions of PCG are held in the array of parameters, which the solver therefore needs to be left
+!   alone. That is the case here because the problem does not provide diagonals(), which the solver would have to keep
+!   in a Q vector, in a file, and hand over in the array of parameters. Instead, the problem overrides precondition(),
+!   and computes the diagonal elements of A from its own data when it needs them.
+! - Without diagonals() the solver cannot generate an initial guess, so the program gives it the unit vectors, of
+!   which each process sets the elements in its own range.
 MODULE mod_linear_qbuffer_problem
   USE Iterative_Solver_Problem, ONLY : Problem
   USE Iterative_Solver, ONLY : Iterative_Solver_Gather

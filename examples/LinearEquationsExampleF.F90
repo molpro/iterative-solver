@@ -1,7 +1,7 @@
 !> @example LinearEquationsExampleF.F90
-!> This is an example of simplest use of the LinearEquations framework for iterative
-!> solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms.
-!> The matrix is symmetric positive definite, as PCG requires.
+! This is an example of simplest use of the LinearEquations framework for iterative
+! solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms.
+! The matrix is symmetric positive definite, as PCG requires.
 module mod_linear_problem
   use Iterative_Solver_Problem, only : Problem
   DOUBLE PRECISION, PARAMETER :: alpha = 300
