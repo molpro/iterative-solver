@@ -1,6 +1,6 @@
 module Iterative_Solver_Problem
   use Iterative_Solver_Pspace, only : PSpace
-  use iso_c_binding, only : c_int64_t
+  use iso_c_binding, only : c_int64_t, c_size_t
   implicit none
   private
 
@@ -21,7 +21,9 @@ module Iterative_Solver_Problem
     !> it is available to the Solve_... routines without their argument nq.
     integer :: nq = -1
   contains
-    procedure, pass :: set_distribution
+    procedure, pass :: set_distribution_borders
+    procedure, pass :: set_distribution_default
+    generic :: set_distribution => set_distribution_borders, set_distribution_default
     procedure, pass :: diagonals
     procedure, pass :: precondition
     procedure, pass :: residual
@@ -44,7 +46,7 @@ contains
   !> border is the dimension of the whole space, which is stored in nq.
   !> @param comm The MPI communicator over which the vectors are distributed. The default is the global communicator.
   !> @param distributed If present, sets the component distributed.
-  subroutine set_distribution(this, borders, comm, distributed)
+  subroutine set_distribution_borders(this, borders, comm, distributed)
     class(Problem), intent(inout) :: this !< the problem
     integer, dimension(:), intent(in) :: borders
     integer(c_int64_t), intent(in), optional :: comm
@@ -73,7 +75,48 @@ contains
     this%local_range = [borders(rank + 1), borders(rank + 2)]
     this%nq = borders(size(borders))
     if (present(distributed)) this%distributed = distributed
-  end subroutine set_distribution
+  end subroutine set_distribution_borders
+
+  !> @brief Tell the problem that the vectors are distributed in the default way, over the processes of a communicator,
+  !> and what the dimension of the whole space is. It is the same as calling set_distribution() with the borders of the
+  !> default distribution, which are those that the solver uses unless it is given a range, and it does not need a
+  !> solver, so that the buffers can be dimensioned from local_range before the solver is called, which then needs no
+  !> argument nq. The communicator has to be the one that the solver uses: pass the same comm as the argument mpicomm of
+  !> the solver, if it has one.
+  !> @param nq The dimension of the whole space, stored in nq.
+  !> @param comm The MPI communicator over which the vectors are distributed. The default is the global communicator.
+  !> @param distributed If present, sets the component distributed.
+  subroutine set_distribution_default(this, nq, comm, distributed)
+    class(Problem), intent(inout) :: this !< the problem
+    integer, intent(in) :: nq
+    integer(c_int64_t), intent(in), optional :: comm
+    logical, intent(in), optional :: distributed
+    interface
+      function IterativeSolver_mpicomm_global() bind(c, name = 'IterativeSolver_mpicomm_global')
+        import :: c_int64_t
+        integer(c_int64_t) :: IterativeSolver_mpicomm_global
+      end function IterativeSolver_mpicomm_global
+      function IterativeSolverDefaultBorders(n, fcomm, borders, capacity) bind(c, name = 'IterativeSolverDefaultBorders')
+        import :: c_int64_t, c_size_t
+        integer(c_size_t), value :: n, capacity
+        integer(c_int64_t), value :: fcomm
+        integer(c_size_t), dimension(*), intent(inout) :: borders
+        integer(c_size_t) :: IterativeSolverDefaultBorders
+      end function IterativeSolverDefaultBorders
+    end interface
+    integer(c_int64_t) :: comm_
+    integer(c_size_t), dimension(:), allocatable :: borders
+    integer(c_size_t) :: n_borders
+    if (nq.lt.0) error stop 'Problem%set_distribution: the dimension of the space must not be negative'
+    comm_ = IterativeSolver_mpicomm_global()
+    if (present(comm)) comm_ = comm
+    allocate(borders(1))
+    n_borders = IterativeSolverDefaultBorders(int(nq, c_size_t), comm_, borders, 0_c_size_t)
+    deallocate(borders)
+    allocate(borders(n_borders))
+    n_borders = IterativeSolverDefaultBorders(int(nq, c_size_t), comm_, borders, n_borders)
+    call this%set_distribution_borders(int(borders), comm_, distributed)
+  end subroutine set_distribution_default
 
   !> @brief Optionally provide the diagonal elements of the underlying kernel. If
   !> implemented and returning true, the provided diagonals will be used by

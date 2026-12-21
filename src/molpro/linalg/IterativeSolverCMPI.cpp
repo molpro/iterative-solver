@@ -277,6 +277,19 @@ extern "C" void IterativeSolverDefaultRange(size_t n, int64_t fcomm, size_t* ran
   std::tie(*range_begin, *range_end) = make_distribution_spread_remainder<size_t>(n, comm_size).range(mpi_rank);
 }
 
+extern "C" size_t IterativeSolverDefaultBorders(size_t n, int64_t fcomm, size_t* borders, size_t capacity) {
+  int comm_size;
+  MPI_Comm_size(MPI_Comm_f2c(fcomm), &comm_size);
+  const auto distribution = make_distribution_spread_remainder<size_t>(n, comm_size);
+  const size_t n_borders = distribution.size() + 1;
+  if (capacity >= n_borders) {
+    borders[0] = 0;
+    for (size_t r = 0; r < distribution.size(); ++r)
+      borders[r + 1] = distribution.range(r).second;
+  }
+  return n_borders;
+}
+
 extern "C" size_t IterativeSolverBorders(size_t* borders, size_t capacity) {
   require_instance();
   const auto& distribution = instances.top().distribution;
