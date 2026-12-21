@@ -1,7 +1,7 @@
 !> @example LinearEigensystemExampleF.F90
-!> This is an examples of use of the LinearEigensystem framework for iterative
-!> finding of the lowest few eigensolutions of a large matrix.
-!> Comparison is made of explicitly declaring a (bad) P-space, generating one automatically, or not using one
+! This is an examples of use of the LinearEigensystem framework for iterative
+! finding of the lowest few eigensolutions of a large matrix.
+! Comparison is made of explicitly declaring a (bad) P-space, generating one automatically, or not using one
 PROGRAM Linear_Eigensystem_Example
   USE Iterative_Solver, only : mpi_finalize, mpi_rank_global, &
       Solve_Linear_Eigensystem, Iterative_Solver_Print_Statistics, Iterative_Solver_Finalize, &

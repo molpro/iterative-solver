@@ -1,20 +1,20 @@
 !> @example LinearEquationsDistributedExampleF.F90
-!> This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, when the
-!> vectors that the client holds are distributed over the MPI processes, and the client chooses the distribution.
-!> Each process allocates only its own part of every vector, and supplies only that part of every right-hand side.
-!>
-!> The steps that differ from LinearEquationsExampleF.F90 are:
-!> - the client decides how the vectors are shared out, as a list of borders, and tells the problem with
-!>   Problem::set_distribution(); the solver then uses that distribution, and stops if it is asked to use another;
-!> - the problem declares `distributed = .true.`, and its methods get, and have to fill in, only the range of this
-!>   process, `local_range`, indexed from 1;
-!> - the solver is told with `distributed_buffers = .true.` and, since the buffers no longer tell it, `nq`, the
-!>   dimension of the whole space.
-!>
-!> The distribution is deliberately uneven, as the process that owns the most important or the most expensive part of
-!> the vectors in a real application might have a smaller share of them.
-!> A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it
-!> from the pieces with Iterative_Solver_Gather().
+! This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, when the
+! vectors that the client holds are distributed over the MPI processes, and the client chooses the distribution.
+! Each process allocates only its own part of every vector, and supplies only that part of every right-hand side.
+!
+! The steps that differ from LinearEquationsExampleF.F90 are:
+! - the client decides how the vectors are shared out, as a list of borders, and tells the problem with
+!   Problem::set_distribution(); the solver then uses that distribution, and stops if it is asked to use another;
+! - the problem declares `distributed = .true.`, and its methods get, and have to fill in, only the range of this
+!   process, `local_range`, indexed from 1;
+! - the solver is told with `distributed_buffers = .true.` and, since the buffers no longer tell it, `nq`, the
+!   dimension of the whole space.
+!
+! The distribution is deliberately uneven, as the process that owns the most important or the most expensive part of
+! the vectors in a real application might have a smaller share of them.
+! A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it
+! from the pieces with Iterative_Solver_Gather().
 MODULE distributed_linear_module
   USE Iterative_Solver_Problem, only : Problem
   USE Iterative_Solver, only : Iterative_Solver_Gather
