@@ -8,8 +8,9 @@
 !   Problem::set_distribution(); the solver then uses that distribution, and stops if it is asked to use another;
 ! - the problem declares `distributed = .true.`, and its methods get, and have to fill in, only the range of this
 !   process, `local_range`, indexed from 1;
-! - the solver is told with `distributed_buffers = .true.` and, since the buffers no longer tell it, `nq`, the
-!   dimension of the whole space.
+! - the solver is told with `distributed_buffers = .true.`. It takes the dimension of the whole space, which the
+!   buffers no longer show, from the problem, which was given it as the last border; otherwise the argument `nq` is
+!   needed.
 !
 ! The distribution is deliberately uneven, as the process that owns the most important or the most expensive part of
 ! the vectors in a real application might have a smaller share of them.
@@ -106,7 +107,7 @@ PROGRAM Linear_Equations_Distributed_Example
   ! This process's part of each vector is now problem%local_range, from which the buffers are dimensioned
   ALLOCATE(c(problem%local_range(2) - problem%local_range(1), nroot), g(problem%local_range(2) - problem%local_range(1), nroot))
   CALL Solve_Linear_Equations(c, g, problem, thresh = 1d-11, verbosity = 2, hermitian = .true., &
-      nq = n, distributed_buffers = .true.)
+      distributed_buffers = .true.)
   IF (rank .eq. 0) CALL Iterative_Solver_Print_Statistics
   IF (.NOT. Iterative_Solver_Converged()) ERROR STOP 'LinearEquationsDistributedExampleF: not converged'
   ! check the solution independently of the solver, using the whole of the vectors, which are assembled for the purpose

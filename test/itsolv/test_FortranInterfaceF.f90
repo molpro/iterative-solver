@@ -613,6 +613,10 @@ function test_distributed_given_distributionF() bind(C)
     borders(r + 1) = (n * r * r) / (np * np)
   end do
   call problem%set_distribution(borders, distributed = .true.)
+  if (problem%nq .ne. n) then
+    write (6, *) 'test_distributed_given_distributionF: dimension ', problem%nq, ' expected ', n
+    test_distributed_given_distributionF = 0
+  end if
   if (any(problem%local_range .ne. [borders(rank + 1), borders(rank + 2)]) .or. .not. problem%distributed) then
     write (6, *) 'test_distributed_given_distributionF: local range ', problem%local_range, ' expected ', &
         borders(rank + 1), borders(rank + 2)
@@ -620,7 +624,8 @@ function test_distributed_given_distributionF() bind(C)
   end if
   allocate(c(problem%local_range(2) - problem%local_range(1), nroot), &
       g(problem%local_range(2) - problem%local_range(1), nroot))
-  call Solve_Linear_Eigensystem(c, g, problem, nroot, thresh = 1d-10, hermitian = .true., nq = n, &
+  ! nq is not needed, since the problem knows the dimension from its distribution
+  call Solve_Linear_Eigensystem(c, g, problem, nroot, thresh = 1d-10, hermitian = .true., &
       distributed_buffers = .true.)
   call Iterative_Solver_Gather(c, full)
   if (.not. Iterative_Solver_Converged() .or. eigen_residual(full, Iterative_Solver_Eigenvalues()) .gt. 1d-8) then
@@ -628,7 +633,8 @@ function test_distributed_given_distributionF() bind(C)
     test_distributed_given_distributionF = 0
   end if
   call Iterative_Solver_Finalize
-  if (any(problem%local_range .ne. [borders(rank + 1), borders(rank + 2)])) test_distributed_given_distributionF = 0
+  if (any(problem%local_range .ne. [borders(rank + 1), borders(rank + 2)]) .or. problem%nq .ne. n) &
+      test_distributed_given_distributionF = 0
   ! with nothing given in advance, the problem is not left holding the solver's distribution
   unset_problem%distributed = .true.
   deallocate(c, g)
@@ -637,7 +643,7 @@ function test_distributed_given_distributionF() bind(C)
   call Solve_Linear_Eigensystem(c, g, unset_problem, nroot, thresh = 1d-10, hermitian = .true., nq = n, &
       distributed_buffers = .true.)
   call Iterative_Solver_Finalize
-  if (any(unset_problem%local_range .ne. [-1, -1])) test_distributed_given_distributionF = 0
+  if (any(unset_problem%local_range .ne. [-1, -1]) .or. unset_problem%nq .ne. -1) test_distributed_given_distributionF = 0
 end function test_distributed_given_distributionF
 
 !> Linear equations with distributed buffers: the right-hand sides come from Problem%RHS, or are passed distributed
