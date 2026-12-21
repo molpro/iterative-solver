@@ -52,6 +52,11 @@ extern "C" size_t IterativeSolverDimension();
 //! instance.
 extern "C" void IterativeSolverDefaultRange(size_t n, int64_t fcomm, size_t* range_begin, size_t* range_end);
 
+//! Borders of the default distribution of a space of dimension n over the communicator fcomm, as for
+//! IterativeSolverBorders(). @return the number of borders, the number of processes plus one. borders is written only if
+//! capacity is at least that. Needs no instance.
+extern "C" size_t IterativeSolverDefaultBorders(size_t n, int64_t fcomm, size_t* borders, size_t capacity);
+
 //! Local range [range_begin, range_end) on this process of the current instance
 extern "C" void IterativeSolverRange(size_t* range_begin, size_t* range_end);
 

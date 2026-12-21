@@ -31,8 +31,9 @@ Two arguments switch the mode on:
   (Solve_Linear_Eigensystem(), Solve_Linear_Equations(), Solve_Nonlinear_Equations(), Solve_Optimization()).
 - @c nq, an optional argument of the @c Solve_... routines, which has to be given with @c distributed_buffers because
   the buffers no longer show the dimension of the whole space, unless the client has called
-  Problem::set_distribution(), which stores it as @c problem%nq (and then @c nq, if given, has to agree). The
-  initialization routines take it as their first argument, as always.
+  Problem::set_distribution(), which stores it as @c problem%nq (and then @c nq, if given, has to agree), either with
+  the borders of the distribution or with just the dimension, for the default distribution. The initialization
+  routines take it as their first argument, as always.
 
 The Problem that the @c Solve_... routines call must declare the mode, `problem%distributed = .true.`, or by calling
 @c problem%set_distribution() with @c distributed = @c .true. The solver stops with an error if the problem and the
@@ -72,6 +73,11 @@ The client can instead choose the distribution, in either of two ways:
   The solver then uses that range, and stops with an error if it was given a different @c range.
 - by passing @c range to the @c Solve_... or initialization routines.
 
+For the default distribution, `call problem%set_distribution(n, distributed = .true.)` gives the problem the dimension
+@c n and the range of this process in the default distribution, without needing a solver, and the @c Solve_... routines
+then need no @c nq. It uses the global communicator unless @c comm is given, which has to be the communicator of the
+solver.
+
 The buffers have to be allocated for the range that is used, so the client typically chooses first, then dimensions
 its buffers from @c problem%local_range.
 
@@ -89,9 +95,12 @@ The solver's own vectors can also be kept in a buffer of the client, in either m
 
 @section TopicFortranDistributedExamples Examples
 
-- @c LinearEigensystemDistributedExampleF.F90 solves an eigenproblem with the default distribution.
-- @c LinearEquationsDistributedExampleF.F90 solves inhomogeneous linear equations with an uneven distribution that
-  the client specifies, and supplies the right-hand sides in pieces.
+- @c LinearEigensystemDistributedExampleF.F90 solves an eigenproblem with the default distribution, which the problem
+  is told by its dimension.
+- @c LinearEquationsDistributedExampleF.F90 solves inhomogeneous linear equations with the default distribution, which
+  the problem is told by its dimension, and supplies the right-hand sides in pieces.
+- @c LinearEquationsQBufferExampleF.F90 does the same with an uneven distribution that the client specifies, as
+  borders, and keeps the solver's vectors in a buffer, see @ref TopicFortranQBuffer.
 
 */
 }

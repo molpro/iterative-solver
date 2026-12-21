@@ -2,10 +2,13 @@
 ! This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, with the
 ! preconditioned conjugate-gradient (PCG) algorithm, keeping the solver's own vectors in memory that the client
 ! provides, instead of in temporary files. See "Keeping the Q vectors in memory in the Fortran interface" in the
-! documentation. The vectors are distributed over the MPI processes, as in LinearEquationsDistributedExampleF.F90,
-! whose handling of the distribution is not repeated here.
+! documentation. The vectors are distributed over the MPI processes, as in LinearEquationsDistributedExampleF.F90, but,
+! as this example chooses the distribution itself, not the default one.
 !
 ! The additional steps are:
+! - the client chooses an uneven distribution, as a list of borders, and tells the problem with
+!   `problem%set_distribution(borders, distributed = .true.)`. The last border is the dimension of the whole space,
+!   which the problem keeps, so that the solver needs no `nq`;
 ! - `q_buffer` is a rank-two array with one column, a slot, for each vector that the solver keeps: PCG keeps two for
 !   each right-hand side, the solution and the residual, and never more, so the buffer here is exactly large enough.
 !   The first dimension is the size of this process's range of a vector, `local_range`, which differs between the
@@ -119,7 +122,7 @@ PROGRAM Linear_Equations_QBuffer_Example
     IF (i .ge. 1 .and. i .le. nlocal) c(i, k) = 1
   END DO
   CALL Solve_Linear_Equations(c, g, problem, thresh = 1d-11, verbosity = 2, hermitian = .true., algorithm = 'PCG', &
-      generate_initial_guess = .false., nq = n, distributed_buffers = .true., q_buffer = q)
+      generate_initial_guess = .false., distributed_buffers = .true., q_buffer = q)
   IF (rank .eq. 0) PRINT *, 'convergence?', Iterative_Solver_Converged(), ', slots of q_buffer used: ', &
       Iterative_Solver_Q_Slots_Used(), ' of ', SIZE(q, 2)
   IF (.NOT. Iterative_Solver_Converged()) ERROR STOP 'LinearEquationsQBufferExampleF: not converged'

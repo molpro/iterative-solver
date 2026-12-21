@@ -644,6 +644,23 @@ function test_distributed_given_distributionF() bind(C)
       distributed_buffers = .true.)
   call Iterative_Solver_Finalize
   if (any(unset_problem%local_range .ne. [-1, -1]) .or. unset_problem%nq .ne. -1) test_distributed_given_distributionF = 0
+  ! the default distribution, given in advance by the dimension, is that of the solver, and needs no nq
+  call unset_problem%set_distribution(n, distributed = .true.)
+  if (any(unset_problem%local_range .ne. nlocal) .or. unset_problem%nq .ne. n) then
+    write (6, *) 'test_distributed_given_distributionF: default distribution ', unset_problem%local_range, &
+        ' expected ', nlocal, ' of ', n
+    test_distributed_given_distributionF = 0
+  end if
+  c = 0
+  call Solve_Linear_Eigensystem(c, g, unset_problem, nroot, thresh = 1d-10, hermitian = .true., &
+      distributed_buffers = .true.)
+  call Iterative_Solver_Gather(c, full)
+  if (.not. Iterative_Solver_Converged() .or. eigen_residual(full, Iterative_Solver_Eigenvalues()) .gt. 1d-8) then
+    write (6, *) 'test_distributed_given_distributionF: default distribution: not converged or wrong eigenvectors'
+    test_distributed_given_distributionF = 0
+  end if
+  call Iterative_Solver_Finalize
+  if (any(unset_problem%local_range .ne. nlocal) .or. unset_problem%nq .ne. n) test_distributed_given_distributionF = 0
 end function test_distributed_given_distributionF
 
 !> Linear equations with distributed buffers: the right-hand sides come from Problem%RHS, or are passed distributed

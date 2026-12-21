@@ -1,19 +1,19 @@
 !> @example LinearEquationsDistributedExampleF.F90
 ! This is an example of solving inhomogeneous linear equations A x = b, for several right-hand sides b, when the
-! vectors that the client holds are distributed over the MPI processes, and the client chooses the distribution.
+! vectors that the client holds are distributed over the MPI processes, in the default distribution.
 ! Each process allocates only its own part of every vector, and supplies only that part of every right-hand side.
 !
 ! The steps that differ from LinearEquationsExampleF.F90 are:
-! - the client decides how the vectors are shared out, as a list of borders, and tells the problem with
-!   Problem::set_distribution(); the solver then uses that distribution, and stops if it is asked to use another;
-! - the problem declares `distributed = .true.`, and its methods get, and have to fill in, only the range of this
-!   process, `local_range`, indexed from 1;
+! - the problem is told the dimension of the whole space and that its vectors are distributed, with
+!   `problem%set_distribution(n, distributed = .true.)`, which chooses the default distribution, the one that the
+!   solver uses unless it is told otherwise; the solver then uses that distribution, and stops if it is asked to use
+!   another;
+! - the problem's methods get, and have to fill in, only the range of this process, `problem%local_range`, indexed
+!   from 1;
 ! - the solver is told with `distributed_buffers = .true.`. It takes the dimension of the whole space, which the
-!   buffers no longer show, from the problem, which was given it as the last border; otherwise the argument `nq` is
-!   needed.
+!   buffers no longer show, from the problem.
 !
-! The distribution is deliberately uneven, as the process that owns the most important or the most expensive part of
-! the vectors in a real application might have a smaller share of them.
+! LinearEquationsQBufferExampleF.F90 shows how the client chooses the distribution instead.
 ! A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it
 ! from the pieces with Iterative_Solver_Gather().
 MODULE distributed_linear_module
@@ -79,7 +79,7 @@ CONTAINS
 END MODULE distributed_linear_module
 
 PROGRAM Linear_Equations_Distributed_Example
-  USE Iterative_Solver, only : mpi_finalize, mpi_rank_global, mpi_size_global, Solve_Linear_Equations, &
+  USE Iterative_Solver, only : mpi_finalize, mpi_rank_global, Solve_Linear_Equations, &
       Iterative_Solver_Finalize, Iterative_Solver_Converged, Iterative_Solver_Gather, Iterative_Solver_Print_Statistics
   USE distributed_linear_module, only : distributed_linear_problem, alpha
   USE iso_fortran_env, only : output_unit
@@ -90,20 +90,13 @@ PROGRAM Linear_Equations_Distributed_Example
   DOUBLE PRECISION, DIMENSION(n, n) :: a
   DOUBLE PRECISION :: error, b(n)
   TYPE(distributed_linear_problem) :: problem
-  INTEGER, DIMENSION(:), ALLOCATABLE :: borders
-  INTEGER :: nprocs, rank, i, j, k
+  INTEGER :: rank, i, j, k
   IF (mpi_rank_global() .gt. 0) close(output_unit)
-  nprocs = int(mpi_size_global())
   rank = int(mpi_rank_global())
-  ! Process r owns elements borders(r+1)+1 ... borders(r+2) of every vector, so that there are nprocs+1 borders, the
-  ! first of which is 0 and the last n. The shares here grow with the rank, to be uneven.
-  ALLOCATE(borders(nprocs + 1))
-  DO i = 0, nprocs
-    borders(i + 1) = (n * i * i) / (nprocs * nprocs)
-  END DO
   problem%n = n
   problem%nroot = nroot
-  CALL problem%set_distribution(borders, distributed = .true.)
+  ! The default distribution, which gives the problem its range and the dimension, so that the solver needs no nq
+  CALL problem%set_distribution(n, distributed = .true.)
   ! This process's part of each vector is now problem%local_range, from which the buffers are dimensioned
   ALLOCATE(c(problem%local_range(2) - problem%local_range(1), nroot), g(problem%local_range(2) - problem%local_range(1), nroot))
   CALL Solve_Linear_Equations(c, g, problem, thresh = 1d-11, verbosity = 2, hermitian = .true., &
@@ -126,6 +119,6 @@ PROGRAM Linear_Equations_Distributed_Example
   IF (rank .eq. 0) PRINT *, 'relative residual ', error
   IF (error .GT. 1d-8) ERROR STOP 'LinearEquationsDistributedExampleF: wrong solution'
   CALL Iterative_Solver_Finalize
-  DEALLOCATE(c, g, borders)
+  DEALLOCATE(c, g)
   CALL MPI_Finalize
 END PROGRAM Linear_Equations_Distributed_Example
