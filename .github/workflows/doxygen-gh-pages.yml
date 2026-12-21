@@ -7,9 +7,8 @@ on:
         description: "Container image tag to build in place of latest, such as a branch name that docker-publish.yml has published"
         required: false
         default: latest
-  push:
-    branches:
-      - master
+  release:
+    types: [published]
 
 # Overlapping runs race on pushing to gh-pages, so queue them instead
 concurrency:
@@ -44,7 +43,7 @@ jobs:
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
-        if: ${{ github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main' }}
+        if: ${{ github.event_name == 'release' || github.ref == 'refs/heads/master' }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./html
