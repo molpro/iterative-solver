@@ -169,22 +169,23 @@ $(document).ready(function(){initNavTree('LinearEquationsExampleF_8F90-example.h
 <div class="line"><span class="lineno">   70</span>  problem%nroot = nroot</div>
 <div class="line"><span class="lineno">   71</span>  <span class="keywordflow">DO</span> ialg = 1, <span class="keyword">SIZE</span>(algorithms)</div>
 <div class="line"><span class="lineno">   72</span>    print *, <span class="stringliteral">&#39;algorithm &#39;</span>, trim(algorithms(ialg))</div>
-<div class="line"><span class="lineno">   73</span>    <span class="keyword">CALL </span>solve_linear_equations(c, g, problem, thresh = 1d-11, verbosity = 2, hermitian = .true., algorithm = trim(algorithms(ialg)))</div>
-<div class="line"><span class="lineno">   74</span>    print*, <span class="stringliteral">&#39;convergence?&#39;</span>, iterative_solver_converged(), <span class="stringliteral">&#39;, residual length: &#39;</span>, norm2(g)</div>
-<div class="line"><span class="lineno">   75</span>    <span class="comment">! check the solution independently of the solver: relative residual of A x = b</span></div>
-<div class="line"><span class="lineno">   76</span>    <span class="keyword">CALL </span>problem%action(c, ax, [0, n])</div>
-<div class="line"><span class="lineno">   77</span>    error = 0</div>
-<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">DO</span> k = 1, nroot</div>
-<div class="line"><span class="lineno">   79</span>      <span class="keywordflow">IF</span> (.NOT. problem%RHS(b, k, [0, n])) error stop <span class="stringliteral">&#39;LinearEquationsExampleF: missing right-hand side&#39;</span></div>
-<div class="line"><span class="lineno">   80</span>      error = max(error, norm2(ax(:, k) - b) / norm2(b))</div>
-<div class="line"><span class="lineno">   81</span><span class="keywordflow">    END DO</span></div>
-<div class="line"><span class="lineno">   82</span>    print *, <span class="stringliteral">&#39;relative residual &#39;</span>, error</div>
-<div class="line"><span class="lineno">   83</span>    <span class="keywordflow">IF</span> (.NOT. iterative_solver_converged() .OR. error .GT. 1d-8) error stop <span class="stringliteral">&#39;LinearEquationsExampleF: wrong solution&#39;</span></div>
-<div class="line"><span class="lineno">   84</span>    <span class="keyword">CALL </span><a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a></div>
-<div class="line"><span class="lineno">   85</span>    <span class="keyword">CALL </span>iterative_solver_finalize</div>
-<div class="line"><span class="lineno">   86</span><span class="keywordflow">  END DO</span></div>
-<div class="line"><span class="lineno">   87</span>  <span class="keyword">CALL </span>mpi_finalize</div>
-<div class="line"><span class="lineno">   88</span><span class="keyword">END PROGRAM </span>linear_equations_example</div>
+<div class="line"><span class="lineno">   73</span>    <span class="keyword">CALL </span>solve_linear_equations(c, g, problem, thresh = 1d-11, verbosity = 2, hermitian = .true., &amp;</div>
+<div class="line"><span class="lineno">   74</span>         algorithm = trim(algorithms(ialg)))</div>
+<div class="line"><span class="lineno">   75</span>    print*, <span class="stringliteral">&#39;convergence?&#39;</span>, iterative_solver_converged(), <span class="stringliteral">&#39;, residual length: &#39;</span>, norm2(g)</div>
+<div class="line"><span class="lineno">   76</span>    <span class="comment">! check the solution independently of the solver: relative residual of A x = b</span></div>
+<div class="line"><span class="lineno">   77</span>    <span class="keyword">CALL </span>problem%action(c, ax, [0, n])</div>
+<div class="line"><span class="lineno">   78</span>    error = 0</div>
+<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">DO</span> k = 1, nroot</div>
+<div class="line"><span class="lineno">   80</span>      <span class="keywordflow">IF</span> (.NOT. problem%RHS(b, k, [0, n])) error stop <span class="stringliteral">&#39;LinearEquationsExampleF: missing right-hand side&#39;</span></div>
+<div class="line"><span class="lineno">   81</span>      error = max(error, norm2(ax(:, k) - b) / norm2(b))</div>
+<div class="line"><span class="lineno">   82</span><span class="keywordflow">    END DO</span></div>
+<div class="line"><span class="lineno">   83</span>    print *, <span class="stringliteral">&#39;relative residual &#39;</span>, error</div>
+<div class="line"><span class="lineno">   84</span>    <span class="keywordflow">IF</span> (.NOT. iterative_solver_converged() .OR. error .GT. 1d-8) error stop <span class="stringliteral">&#39;LinearEquationsExampleF: wrong solution&#39;</span></div>
+<div class="line"><span class="lineno">   85</span>    <span class="keyword">CALL </span><a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a></div>
+<div class="line"><span class="lineno">   86</span>    <span class="keyword">CALL </span>iterative_solver_finalize</div>
+<div class="line"><span class="lineno">   87</span><span class="keywordflow">  END DO</span></div>
+<div class="line"><span class="lineno">   88</span>  <span class="keyword">CALL </span>mpi_finalize</div>
+<div class="line"><span class="lineno">   89</span><span class="keyword">END PROGRAM </span>linear_equations_example</div>
 <div class="ttc" id="ainterfaceiterative__solver_1_1iterative__solver__print__statistics_html"><div class="ttname"><a href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver::iterative_solver_print_statistics</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:38</div></div>
 <div class="ttc" id="ainterfaceiterative__solver_1_1mpi__rank__global_html"><div class="ttname"><a href="interfaceiterative__solver_1_1mpi__rank__global.html">iterative_solver::mpi_rank_global</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:67</div></div>
 <div class="ttc" id="anamespaceiterative__solver__problem_html"><div class="ttname"><a href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:1</div></div>
