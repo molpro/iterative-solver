@@ -17,6 +17,9 @@ module Iterative_Solver_Problem
     !> The part of each vector owned by this process, as 0-based [begin, end), or [-1, -1] if not yet known. Set by
     !> set_distribution(), which the solver calls for you.
     integer, dimension(2) :: local_range = [-1, -1]
+    !> The dimension of the whole space, or -1 if not yet known. Set by set_distribution() to the last border, so that
+    !> it is available to the Solve_... routines without their argument nq.
+    integer :: nq = -1
   contains
     procedure, pass :: set_distribution
     procedure, pass :: diagonals
@@ -37,7 +40,8 @@ contains
   !> it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution
   !> that it is using. The solver stops if these differ.
   !> @param borders The full distribution: process r of the communicator owns the 0-based range
-  !> [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0.
+  !> [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. The last
+  !> border is the dimension of the whole space, which is stored in nq.
   !> @param comm The MPI communicator over which the vectors are distributed. The default is the global communicator.
   !> @param distributed If present, sets the component distributed.
   subroutine set_distribution(this, borders, comm, distributed)
@@ -67,6 +71,7 @@ contains
     if (any(borders(2:) .lt. borders(:size(borders) - 1))) error stop 'Problem%set_distribution: borders must not decrease'
     if (rank.ge.size(borders) - 1) error stop 'Problem%set_distribution: more borders are needed than processes'
     this%local_range = [borders(rank + 1), borders(rank + 2)]
+    this%nq = borders(size(borders))
     if (present(distributed)) this%distributed = distributed
   end subroutine set_distribution
 

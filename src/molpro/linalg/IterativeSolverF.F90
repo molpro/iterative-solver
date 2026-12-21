@@ -254,17 +254,24 @@ CONTAINS
   END FUNCTION Iterative_Solver_Q_Slots_Used
 
   !> @private
-  !> @brief Dimension of the whole space for the Solve_* functions: given, or the first dimension of the buffers
-  FUNCTION full_dimension(caller, parameters, nq, distributed_buffers)
+  !> @brief Dimension of the whole space for the Solve_* functions: given, or else the one that the problem was given
+  !> with its distribution, or else the first dimension of the buffers, which are then not distributed
+  FUNCTION full_dimension(caller, problem, parameters, nq, distributed_buffers)
     CHARACTER(len = *), INTENT(in) :: caller
+    CLASS(problem_class), INTENT(in) :: problem
     DOUBLE PRECISION, DIMENSION(..), INTENT(in) :: parameters
     INTEGER, INTENT(in), OPTIONAL :: nq
     LOGICAL, INTENT(in), OPTIONAL :: distributed_buffers
     INTEGER :: full_dimension
     IF (PRESENT(nq)) THEN
+      IF (problem%nq .GE. 0 .AND. problem%nq .NE. nq) ERROR STOP caller // ': nq differs from the dimension of the ' // &
+          'whole space that the problem was given with its distribution (Problem%set_distribution)'
       full_dimension = nq
+    ELSE IF (problem%nq .GE. 0 .AND. flag(distributed_buffers)) THEN
+      full_dimension = problem%nq
     ELSE IF (flag(distributed_buffers)) THEN
-      ERROR STOP caller // ': nq, the dimension of the whole space, is needed with distributed_buffers'
+      ERROR STOP caller // ': nq, the dimension of the whole space, is needed with distributed_buffers, unless the ' // &
+          'problem was given its distribution with Problem%set_distribution'
     ELSE
       full_dimension = INT(UBOUND(parameters, 1) - LBOUND(parameters, 1) + 1)
     END IF
@@ -435,7 +442,8 @@ CONTAINS
     INTEGER, DIMENSION(2), INTENT(inout), OPTIONAL :: range
     CHARACTER(*), INTENT(in), OPTIONAL :: options !< key1=value1, key2=value1,... to specify arbitrary options
     INTEGER, INTENT(in), OPTIONAL :: nq !< dimension of the whole space. Needed only if distributed_buffers, since then
-    !< the first dimension of parameters and actions is only the size of this process's range.
+    !< the first dimension of parameters and actions is only the size of this process's range, and unless
+    !< problem%set_distribution() has been called, which stores it in problem%nq. It must agree with that.
     !> If true, parameters and actions hold only this process's range of each vector, as given by range (or by
     !> problem%local_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and
     !> problem must have been declared distributed (Problem%distributed), so that its methods get ranges too. Their
@@ -451,7 +459,7 @@ CONTAINS
     integer, dimension(2) :: range_
     range_ = requested_range(problem, range)
     call Iterative_Solver_Linear_Eigensystem_Initialize( &
-        full_dimension('Solve_Linear_Eigensystem', parameters, nq, distributed_buffers), nroot, thresh, thresh_value, &
+        full_dimension('Solve_Linear_Eigensystem', problem, parameters, nq, distributed_buffers), nroot, thresh, thresh_value, &
         hermitian, verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers, q_buffer)
     if (present(range)) range = range_
     if (m_nroot.le.0) return
@@ -498,7 +506,8 @@ end select
     INTEGER, DIMENSION(2), INTENT(inout), OPTIONAL :: range
     CHARACTER(*), INTENT(in), OPTIONAL :: options !< key1=value1, key2=value1,... to specify arbitrary options
     INTEGER, INTENT(in), OPTIONAL :: nq !< dimension of the whole space. Needed only if distributed_buffers, since then
-    !< the first dimension of parameters and actions is only the size of this process's range.
+    !< the first dimension of parameters and actions is only the size of this process's range, and unless
+    !< problem%set_distribution() has been called, which stores it in problem%nq. It must agree with that.
     !> If true, parameters and actions hold only this process's range of each vector, as given by range (or by
     !> problem%local_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and
     !> problem must have been declared distributed (Problem%distributed), so that its methods get ranges too. Their
@@ -517,7 +526,7 @@ end select
     range_ = requested_range(problem, range)
     m_nroot = 0
     call Iterative_Solver_Linear_Equations_Initialize( &
-        full_dimension('Solve_Linear_Equations', parameters, nq, distributed_buffers), int(m_nroot), rhs, &
+        full_dimension('Solve_Linear_Equations', problem, parameters, nq, distributed_buffers), int(m_nroot), rhs, &
         augmented_hessian, thresh, thresh_value, &
         hermitian, verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers, q_buffer)
     if (present(range)) range = range_
@@ -564,7 +573,8 @@ end select
     INTEGER, DIMENSION(2), INTENT(inout), OPTIONAL :: range
     CHARACTER(*), INTENT(in), OPTIONAL :: options !< key1=value1, key2=value1,... to specify arbitrary options
     INTEGER, INTENT(in), OPTIONAL :: nq !< dimension of the whole space. Needed only if distributed_buffers, since then
-    !< the first dimension of parameters and actions is only the size of this process's range.
+    !< the first dimension of parameters and actions is only the size of this process's range, and unless
+    !< problem%set_distribution() has been called, which stores it in problem%nq. It must agree with that.
     !> If true, parameters and actions hold only this process's range of each vector, as given by range (or by
     !> problem%local_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and
     !> problem must have been declared distributed (Problem%distributed), so that its methods get ranges too. Their
@@ -579,7 +589,7 @@ end select
     integer, dimension(2) :: range_
     range_ = requested_range(problem, range)
     call Iterative_Solver_DIIS_Initialize( &
-        full_dimension('Solve_Nonlinear_Equations', parameters, nq, distributed_buffers), thresh, &
+        full_dimension('Solve_Nonlinear_Equations', problem, parameters, nq, distributed_buffers), thresh, &
         verbosity, pname, mpicomm, algorithm, range_, options, distributed_buffers, q_buffer)
     if (present(range)) range = range_
     m_nroot = 1
@@ -616,7 +626,8 @@ end select
     INTEGER, DIMENSION(2), INTENT(inout), OPTIONAL :: range
     CHARACTER(*), INTENT(in), OPTIONAL :: options !< key1=value1, key2=value1,... to specify arbitrary options
     INTEGER, INTENT(in), OPTIONAL :: nq !< dimension of the whole space. Needed only if distributed_buffers, since then
-    !< the first dimension of parameters and actions is only the size of this process's range.
+    !< the first dimension of parameters and actions is only the size of this process's range, and unless
+    !< problem%set_distribution() has been called, which stores it in problem%nq. It must agree with that.
     !> If true, parameters and actions hold only this process's range of each vector, as given by range (or by
     !> problem%local_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and
     !> problem must have been declared distributed (Problem%distributed), so that its methods get ranges too. Their
@@ -631,7 +642,7 @@ end select
     integer, dimension(2) :: range_
     range_ = requested_range(problem, range)
     call Iterative_Solver_Optimize_Initialize( &
-        full_dimension('Solve_Optimization', parameters, nq, distributed_buffers), thresh, &
+        full_dimension('Solve_Optimization', problem, parameters, nq, distributed_buffers), thresh, &
         verbosity, minimize, pname, mpicomm, algorithm, range_, thresh_value, options, distributed_buffers, q_buffer)
     if (present(range)) range = range_
     m_nroot = 1
@@ -1713,7 +1724,10 @@ end select
       reported = problem%report(-nwork, verbosity, Iterative_Solver_Errors())
     end if
     ! the distribution that the solver filled in is valid only for this solve, unlike one that the user gave in advance
-    if (.not. range_given) problem%local_range = [-1, -1]
+    if (.not. range_given) then
+      problem%local_range = [-1, -1]
+      problem%nq = -1
+    end if
   END SUBROUTINE Iterative_Solver_Solve
 
   FUNCTION Iterative_Solver_Converged()
