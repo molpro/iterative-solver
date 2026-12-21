@@ -97,8 +97,10 @@ The solver's own vectors can also be kept in a buffer of the client, in either m
 
 - @c LinearEigensystemDistributedExampleF.F90 solves an eigenproblem with the default distribution, which the problem
   is told by its dimension.
-- @c LinearEquationsDistributedExampleF.F90 solves inhomogeneous linear equations with an uneven distribution that
-  the client specifies, and supplies the right-hand sides in pieces.
+- @c LinearEquationsDistributedExampleF.F90 solves inhomogeneous linear equations with the default distribution, which
+  the problem is told by its dimension, and supplies the right-hand sides in pieces.
+- @c LinearEquationsQBufferExampleF.F90 does the same with an uneven distribution that the client specifies, as
+  borders, and keeps the solver's vectors in a buffer, see @ref TopicFortranQBuffer.
 
 */
 }
