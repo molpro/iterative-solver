@@ -70,7 +70,8 @@ PROGRAM Linear_Equations_Example
   problem%nroot = nroot
   DO ialg = 1, SIZE(algorithms)
     PRINT *, 'algorithm ', TRIM(algorithms(ialg))
-    CALL Solve_Linear_Equations(c, g, problem, thresh = 1d-11, verbosity = 2, hermitian = .true., algorithm = TRIM(algorithms(ialg)))
+    CALL Solve_Linear_Equations(c, g, problem, thresh = 1d-11, verbosity = 2, hermitian = .true., &
+         algorithm = TRIM(algorithms(ialg)))
     PRINT*, 'convergence?', Iterative_Solver_Converged(), ', residual length: ', norm2(g)
     ! check the solution independently of the solver: relative residual of A x = b
     CALL problem%action(c, ax, [0, n])

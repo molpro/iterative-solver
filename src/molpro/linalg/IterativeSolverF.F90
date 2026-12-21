@@ -235,7 +235,8 @@ CONTAINS
     r = Iterative_Solver_Range()
     nlocal = INT(r(2) - r(1), c_size_t)
     IF (RANK(q_buffer) .NE. 2) &
-        ERROR STOP caller // ': q_buffer must have two dimensions, the size of this process''s range of a vector and the number of slots'
+        ERROR STOP caller // ': q_buffer must have two dimensions, the size of this process''s range of a vector ' &
+            // 'and the number of slots'
     IF (.NOT. IS_CONTIGUOUS(q_buffer)) &
         ERROR STOP caller // ': q_buffer must be contiguous, since the solver keeps using it until it is finalized'
     SELECT RANK (q_buffer)
