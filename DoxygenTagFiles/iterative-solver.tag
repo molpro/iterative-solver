@@ -10850,10 +10850,31 @@
     <filename>structiterative__solver__problem_1_1problem.html</filename>
     <member kind="function">
       <type>procedure, pass</type>
+      <name>set_distribution_borders</name>
+      <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
+      <anchor>acc9d30a539101d5bda5229d512c7e150</anchor>
+      <arglist>(this, borders, comm, distributed)</arglist>
+    </member>
+    <member kind="function">
+      <type>procedure, pass</type>
+      <name>set_distribution_default</name>
+      <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
+      <anchor>a00d04753198ee31d20f0ee0d459ef95a</anchor>
+      <arglist>(this, nq, comm, distributed)</arglist>
+    </member>
+    <member kind="function">
+      <type>generic</type>
       <name>set_distribution</name>
       <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
-      <anchor>a00d683997b72ebdf2ad49de571b9192c</anchor>
+      <anchor>a91287894ff0347b76e97c18e12060da9</anchor>
       <arglist>(this, borders, comm, distributed)</arglist>
+    </member>
+    <member kind="function">
+      <type>generic</type>
+      <name>set_distribution</name>
+      <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
+      <anchor>a9296679176e766fbab47bf9302443444</anchor>
+      <arglist>(this, nq, comm, distributed)</arglist>
     </member>
     <member kind="function">
       <type>procedure, pass</type>
@@ -10937,6 +10958,13 @@
       <name>local_range</name>
       <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
       <anchor>a11cd91ad70659e4c1cfc709d7e7b9b7e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>integer</type>
+      <name>nq</name>
+      <anchorfile>structiterative__solver__problem_1_1problem.html</anchorfile>
+      <anchor>ab67fb42da4384dc576c8049ce038b695</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -14142,9 +14170,9 @@
     <class kind="type">iterative_solver_problem::problem</class>
     <member kind="function">
       <type>subroutine</type>
-      <name>set_distribution</name>
+      <name>set_distribution_borders</name>
       <anchorfile>namespaceiterative__solver__problem.html</anchorfile>
-      <anchor>a09a79e401d548cec95860ae24c62c369</anchor>
+      <anchor>af003af91fca3fe04a3773ae55647b34c</anchor>
       <arglist>(this, borders, comm, distributed)</arglist>
     </member>
   </compound>
@@ -14204,25 +14232,11 @@
       <anchor>a5031c414b69058a9e802d2bafde4b09c</anchor>
       <arglist>(this, parameters, actions, range)</arglist>
     </member>
-    <member kind="function">
-      <type>subroutine</type>
-      <name>precondition</name>
-      <anchorfile>namespacemod__linear__qbuffer__problem.html</anchorfile>
-      <anchor>a722f1fa334ac2c0ecad9a256b2ec4076</anchor>
-      <arglist>(this, action, shift, diagonals, range)</arglist>
-    </member>
-    <member kind="function">
-      <type>logical function</type>
-      <name>rhs</name>
-      <anchorfile>namespacemod__linear__qbuffer__problem.html</anchorfile>
-      <anchor>a24b29c929b39a65984a43f7af7eb21d2</anchor>
-      <arglist>(this, vector, instance, range)</arglist>
-    </member>
     <member kind="variable">
-      <type>double precision, parameter</type>
+      <type>double precision, parameter, public</type>
       <name>alpha</name>
       <anchorfile>namespacemod__linear__qbuffer__problem.html</anchorfile>
-      <anchor>a2d341465b4ab90484e20f25677f0afcd</anchor>
+      <anchor>a2d03d9b1eb23b6fc344e8b2658daac3f</anchor>
       <arglist></arglist>
     </member>
   </compound>

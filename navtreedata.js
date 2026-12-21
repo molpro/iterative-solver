@@ -126,11 +126,11 @@ var NAVTREEINDEX =
 "classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1PSpace.html#a5776c692fb930d06a6375fd2c500e4ba",
 "classmolpro_1_1linalg_1_1itsolv_1_1subspace_1_1XSpace.html#a81d56ef8bf19c9bb355ed7d75069485e",
 "namespaceiterative__solver.html#a43175fea7adfbbb9c1a10de1e8d32841",
-"namespacemolpro_1_1linalg_1_1itsolv.html#ab9b00441eeb544f8149282bc5e798ceb",
-"structiterative__solver__problem_1_1problem.html#ae523975636cab68ad489ce1c6b3f80a3",
-"structmolpro_1_1linalg_1_1array_1_1util_1_1OperationRegister.html#a91d2643100e88fafe2a373d4ba66f9b9",
-"structmolpro_1_1linalg_1_1itsolv_1_1detail_1_1eigenvalue__order.html",
-"structmolpro_1_1profiler_1_1Profiler_1_1Proxy.html"
+"namespacemolpro_1_1linalg_1_1itsolv.html#abc3987fd981eb1daed7856053a392fcb",
+"structiterative__solver__problem_1_1problem.html#ab67fb42da4384dc576c8049ce038b695",
+"structmolpro_1_1linalg_1_1array_1_1util_1_1OperationRegister.html",
+"structmolpro_1_1linalg_1_1itsolv_1_1detail_1_1MetricSolutions.html#a1f6280a4a2707052eaf7b028a1fcde13",
+"structmolpro_1_1linalg_1_1real__type.html#a9a5b61e0c546677e9c21a51288e6a8c6"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

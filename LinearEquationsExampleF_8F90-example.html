@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -98,9 +98,10 @@ $(document).ready(function(){initNavTree('LinearEquationsExampleF_8F90-example.h
   <div class="headertitle"><div class="title">LinearEquationsExampleF.F90</div></div>
 </div><!--header-->
 <div class="contents">
-<p>This is an example of simplest use of the LinearEquations framework for iterative solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms. The matrix is symmetric positive definite, as PCG requires.</p>
-<p>This is an example of simplest use of the LinearEquations framework for iterative solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms. The matrix is symmetric positive definite, as PCG requires.</p>
 <div class="fragment"><div class="line"><span class="lineno">    1</span> </div>
+<div class="line"><span class="lineno">    2</span><span class="comment">! This is an example of simplest use of the LinearEquations framework for iterative</span></div>
+<div class="line"><span class="lineno">    3</span><span class="comment">! solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms.</span></div>
+<div class="line"><span class="lineno">    4</span><span class="comment">! The matrix is symmetric positive definite, as PCG requires.</span></div>
 <div class="line"><span class="lineno">    5</span><span class="keyword">module</span> <a class="code hl_namespace" href="namespacemod__linear__problem.html">mod_linear_problem</a></div>
 <div class="line"><span class="lineno">    6</span>  <span class="keywordtype">use </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a></div>
 <div class="line"><span class="lineno">    7</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">PARAMETER</span> :: alpha = 300</div>

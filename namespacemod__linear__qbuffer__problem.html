@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -112,17 +112,13 @@ Data Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a5031c414b69058a9e802d2bafde4b09c" id="r_a5031c414b69058a9e802d2bafde4b09c"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemod__linear__qbuffer__problem.html#a5031c414b69058a9e802d2bafde4b09c">action</a> (this, parameters, actions, range)</td></tr>
+<tr class="memdesc:a5031c414b69058a9e802d2bafde4b09c"><td class="mdescLeft">&#160;</td><td class="mdescRight">parameters and actions are (size of this process's range, number of vectors), and row i of them is element range(1) + i of the whole vector.  <br /></td></tr>
 <tr class="separator:a5031c414b69058a9e802d2bafde4b09c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a722f1fa334ac2c0ecad9a256b2ec4076" id="r_a722f1fa334ac2c0ecad9a256b2ec4076"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemod__linear__qbuffer__problem.html#a722f1fa334ac2c0ecad9a256b2ec4076">precondition</a> (this, <a class="el" href="namespacemod__linear__qbuffer__problem.html#a5031c414b69058a9e802d2bafde4b09c">action</a>, shift, diagonals, range)</td></tr>
-<tr class="memdesc:a722f1fa334ac2c0ecad9a256b2ec4076"><td class="mdescLeft">&#160;</td><td class="mdescRight">Divides this process's range of each residual by the diagonal elements of A, which are calculated here.  <br /></td></tr>
-<tr class="separator:a722f1fa334ac2c0ecad9a256b2ec4076"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a24b29c929b39a65984a43f7af7eb21d2" id="r_a24b29c929b39a65984a43f7af7eb21d2"><td class="memItemLeft" align="right" valign="top">logical function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemod__linear__qbuffer__problem.html#a24b29c929b39a65984a43f7af7eb21d2">rhs</a> (this, vector, instance, range)</td></tr>
-<tr class="separator:a24b29c929b39a65984a43f7af7eb21d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a2d341465b4ab90484e20f25677f0afcd" id="r_a2d341465b4ab90484e20f25677f0afcd"><td class="memItemLeft" align="right" valign="top">double precision, parameter&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemod__linear__qbuffer__problem.html#a2d341465b4ab90484e20f25677f0afcd">alpha</a> = 300</td></tr>
-<tr class="separator:a2d341465b4ab90484e20f25677f0afcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d03d9b1eb23b6fc344e8b2658daac3f" id="r_a2d03d9b1eb23b6fc344e8b2658daac3f"><td class="memItemLeft" align="right" valign="top">double precision, parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemod__linear__qbuffer__problem.html#a2d03d9b1eb23b6fc344e8b2658daac3f">alpha</a> = 300</td></tr>
+<tr class="separator:a2d03d9b1eb23b6fc344e8b2658daac3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function/Subroutine Documentation</h2>
 <a id="a5031c414b69058a9e802d2bafde4b09c" name="a5031c414b69058a9e802d2bafde4b09c"></a>
@@ -163,105 +159,19 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="a722f1fa334ac2c0ecad9a256b2ec4076" name="a722f1fa334ac2c0ecad9a256b2ec4076"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a722f1fa334ac2c0ecad9a256b2ec4076">&#9670;&#160;</a></span>precondition()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine mod_linear_qbuffer_problem::precondition </td>
-          <td>(</td>
-          <td class="paramtype">class(<a class="el" href="structmod__linear__qbuffer__problem_1_1linear__problem.html">linear_problem</a>), intent(in)&#160;</td>
-          <td class="paramname"><em>this</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">double precision, dimension(:, :), intent(inout)&#160;</td>
-          <td class="paramname"><em>action</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">double precision, dimension(:), intent(in), optional&#160;</td>
-          <td class="paramname"><em>shift</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">double precision, dimension(:), intent(in), optional&#160;</td>
-          <td class="paramname"><em>diagonals</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, dimension(2), intent(in)&#160;</td>
-          <td class="paramname"><em>range</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Divides this process's range of each residual by the diagonal elements of A, which are calculated here. </p>
-
-</div>
-</div>
-<a id="a24b29c929b39a65984a43f7af7eb21d2" name="a24b29c929b39a65984a43f7af7eb21d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24b29c929b39a65984a43f7af7eb21d2">&#9670;&#160;</a></span>rhs()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">logical function mod_linear_qbuffer_problem::rhs </td>
-          <td>(</td>
-          <td class="paramtype">class(<a class="el" href="structmod__linear__qbuffer__problem_1_1linear__problem.html">linear_problem</a>), intent(in)&#160;</td>
-          <td class="paramname"><em>this</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">double precision, dimension(:), intent(inout)&#160;</td>
-          <td class="paramname"><em>vector</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)&#160;</td>
-          <td class="paramname"><em>instance</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, dimension(2), intent(in)&#160;</td>
-          <td class="paramname"><em>range</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
+<p>parameters and actions are (size of this process's range, number of vectors), and row i of them is element range(1) + i of the whole vector. </p>
 
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
-<a id="a2d341465b4ab90484e20f25677f0afcd" name="a2d341465b4ab90484e20f25677f0afcd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2d341465b4ab90484e20f25677f0afcd">&#9670;&#160;</a></span>alpha</h2>
+<a id="a2d03d9b1eb23b6fc344e8b2658daac3f" name="a2d03d9b1eb23b6fc344e8b2658daac3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d03d9b1eb23b6fc344e8b2658daac3f">&#9670;&#160;</a></span>alpha</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">double precision, parameter mod_linear_qbuffer_problem::alpha = 300</td>
+          <td class="memname">double precision, parameter, public mod_linear_qbuffer_problem::alpha = 300</td>
         </tr>
       </table>
 </div><div class="memdoc">

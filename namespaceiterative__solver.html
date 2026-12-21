@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -478,6 +478,10 @@ Variables</h2></td></tr>
 
 <p>Accelerated convergence of non-linear equations through the DIIS or related methods. Example of simplest use: </p>
 <div class="fragment"><div class="line"> </div>
+<div class="line"><span class="comment">! This is an example of use of either the Optimize (BFGS) or NonlinearEquations (DIIS) framework for iterative</span></div>
+<div class="line"><span class="comment">! minimisation of a non-linear function using the simplified driver.</span></div>
+<div class="line"><span class="comment">! The first example makes stationary a normalised quadratic form, so is equivalent to finding an eigenvector.</span></div>
+<div class="line"><span class="comment">! The second example makes stationary a quadratic form plus a linear force.</span></div>
 <div class="line"><span class="keyword">module</span> <a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div>
 <div class="line">  <span class="keywordtype">implicit none</span></div>
@@ -854,6 +858,9 @@ Variables</h2></td></tr>
 
 <p>Finds the lowest eigensolutions of a matrix. The default algorithm is Davidson's method, i.e. preconditioned Lanczos. Example of simplest use: </p>
 <div class="fragment"><div class="line"> </div>
+<div class="line"><span class="comment">! This is an examples of use of the LinearEigensystem framework for iterative</span></div>
+<div class="line"><span class="comment">! finding of the lowest few eigensolutions of a large matrix.</span></div>
+<div class="line"><span class="comment">! Comparison is made of explicitly declaring a (bad) P-space, generating one automatically, or not using one</span></div>
 <div class="line"><span class="keyword">PROGRAM</span> linear_eigensystem_example</div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a>, <span class="keywordtype">only</span> : mpi_finalize, <a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>, &amp;</div>
 <div class="line">      solve_linear_eigensystem, <a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a>, iterative_solver_finalize, &amp;</div>
@@ -1041,6 +1048,9 @@ Variables</h2></td></tr>
 
 <p>Finds the solutions of linear equation systems using a generalisation of Davidson's method, i.e. preconditioned Lanczos Example of simplest use: </p>
 <div class="fragment"><div class="line"> </div>
+<div class="line"><span class="comment">! This is an example of simplest use of the LinearEquations framework for iterative</span></div>
+<div class="line"><span class="comment">! solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms.</span></div>
+<div class="line"><span class="comment">! The matrix is symmetric positive definite, as PCG requires.</span></div>
 <div class="line"><span class="keyword">module</span> <a class="code hl_namespace" href="namespacemod__linear__problem.html">mod_linear_problem</a></div>
 <div class="line">  <span class="keywordtype">use </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a></div>
 <div class="line">  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">PARAMETER</span> :: alpha = 300</div>
@@ -1239,6 +1249,10 @@ Variables</h2></td></tr>
 
 <p>Optimization through the L-BFGS or related methods. Example of simplest use: </p>
 <div class="fragment"><div class="line"> </div>
+<div class="line"><span class="comment">! This is an example of use of either the Optimize (BFGS) or NonlinearEquations (DIIS) framework for iterative</span></div>
+<div class="line"><span class="comment">! minimisation of a non-linear function using the simplified driver.</span></div>
+<div class="line"><span class="comment">! The first example makes stationary a normalised quadratic form, so is equivalent to finding an eigenvector.</span></div>
+<div class="line"><span class="comment">! The second example makes stationary a quadratic form plus a linear force.</span></div>
 <div class="line"><span class="keyword">module</span> <a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line">  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div>
 <div class="line">  <span class="keywordtype">implicit none</span></div>
@@ -1777,7 +1791,7 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">algorithm</td><td>name of the algorithm to use</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range, and unless problemset_distribution() has been called, which stores it in problemnq. It must agree with that.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice.</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
@@ -1931,7 +1945,7 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">algorithm</td><td>algorithm: Davidson (default), or PCG (preconditioned conjugate gradients; needs hermitian = .true. and a positive-definite matrix)</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range, and unless problemset_distribution() has been called, which stores it in problemnq. It must agree with that.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice.</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
@@ -2057,7 +2071,7 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">algorithm</td><td>name of the algorithm to use</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range, and unless problemset_distribution() has been called, which stores it in problemnq. It must agree with that.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice.</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>
@@ -2197,7 +2211,7 @@ Variables</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">algorithm</td><td>name of the algorithm to use</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">range</td><td>Local range of the distributed vectors on this process, as 0-based [begin, end). If present on entry, requests that distribution: then every process must supply one, the ranges covering the whole space contiguously in rank order. To obtain the range in use without requesting one, pass range = -1. On exit, the range in use.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>key1=value1, key2=value1,... to specify arbitrary options</td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nq</td><td>dimension of the whole space. Needed only if distributed_buffers, since then the first dimension of parameters and actions is only the size of this process's range, and unless problemset_distribution() has been called, which stores it in problemnq. It must agree with that.</td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">distributed_buffers</td><td>If true, parameters and actions hold only this process's range of each vector, as given by range (or by problemlocal_range if it was set, or else the default distribution, see Iterative_Solver_Default_Range), and problem must have been declared distributed (Problemdistributed), so that its methods get ranges too. Their sizes are checked. Every process must make the same choice.</td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">q_buffer</td><td>A buffer for the solver to keep its Q vectors in, instead of in files: (size of this process's range of a vector, number of slots), contiguous, which has to stay allocated until Iterative_Solver_Finalize. The solver limits the size of its Q space to what the slots allow, and stops if there are too few for the algorithm. Iterative_Solver_Q_Slots_Used() reports how many were used. </td></tr>
   </table>

@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,7 +108,7 @@ Layout of the buffers</h1>
 Using it</h1>
 <p>Two arguments switch the mode on:</p><ul>
 <li><code>distributed_buffers</code> = <code></code>.true., an optional argument of every initialization routine (Iterative_Solver_Linear_Eigensystem_Initialize(), Iterative_Solver_Linear_Equations_Initialize(), Iterative_Solver_Optimize_Initialize(), Iterative_Solver_DIIS_Initialize()) and of the <code>Solve_</code>... routines (Solve_Linear_Eigensystem(), Solve_Linear_Equations(), Solve_Nonlinear_Equations(), Solve_Optimization()).</li>
-<li><code>nq</code>, an optional argument of the <code>Solve_</code>... routines, which has to be given with <code>distributed_buffers</code> because the buffers no longer show the dimension of the whole space. The initialization routines take it as their first argument, as always.</li>
+<li><code>nq</code>, an optional argument of the <code>Solve_</code>... routines, which has to be given with <code>distributed_buffers</code> because the buffers no longer show the dimension of the whole space, unless the client has called Problem::set_distribution(), which stores it as <code>problemnq</code> (and then <code>nq</code>, if given, has to agree), either with the borders of the distribution or with just the dimension, for the default distribution. The initialization routines take it as their first argument, as always.</li>
 </ul>
 <p>The Problem that the <code>Solve_</code>... routines call must declare the mode, <code>problemdistributed = .true.</code>, or by calling <code>problemset_distribution</code>() with <code>distributed</code> = <code></code>.true. The solver stops with an error if the problem and the solver disagree.</p>
 <p>In distributed mode a Problem's methods receive only the local range:</p><ul>
@@ -124,9 +124,10 @@ Using it</h1>
 Choosing the distribution</h1>
 <p>Without further ado the solver uses its default distribution, and <code>problemlocal_range</code> is filled in with this process's range, as 0-based [begin, end), when the solver starts, so that the Problem's methods can find it even without looking at the <code>range</code> argument. It is reset when the solve ends.</p>
 <p>The client can instead choose the distribution, in either of two ways:</p><ul>
-<li>by calling Problem::set_distribution() in advance, with the borders of all the processes, one more than there are processes, the first being 0 and the last the dimension of the space. The routine finds this process's own range itself, so the client does not need to look up its MPI rank, and stores it in <code>problemlocal_range</code>. It takes an optional <code>comm</code>, if the solver does not use the global communicator. The solver then uses that range, and stops with an error if it was given a different <code>range</code>.</li>
+<li>by calling Problem::set_distribution() in advance, with the borders of all the processes, one more than there are processes, the first being 0 and the last the dimension of the space. The routine finds this process's own range itself, so the client does not need to look up its MPI rank, and stores it in <code>problemlocal_range</code>, and the dimension of the space in <code>problemnq</code>, so that the <code>Solve_</code>... routines do not need <code>nq</code>. It takes an optional <code>comm</code>, if the solver does not use the global communicator. The solver then uses that range, and stops with an error if it was given a different <code>range</code>.</li>
 <li>by passing <code>range</code> to the <code>Solve_</code>... or initialization routines.</li>
 </ul>
+<p>For the default distribution, <code>call problemset_distribution(n, distributed = .true.)</code> gives the problem the dimension <code>n</code> and the range of this process in the default distribution, without needing a solver, and the <code>Solve_</code>... routines then need no <code>nq</code>. It uses the global communicator unless <code>comm</code> is given, which has to be the communicator of the solver.</p>
 <p>The buffers have to be allocated for the range that is used, so the client typically chooses first, then dimensions its buffers from <code>problemlocal_range</code>.</p>
 <h1><a class="anchor" id="TopicFortranDistributedChecks"></a>
 Checks on the buffers</h1>
@@ -137,8 +138,9 @@ The Q vectors</h1>
 <h1><a class="anchor" id="TopicFortranDistributedExamples"></a>
 Examples</h1>
 <ul>
-<li><code>LinearEigensystemDistributedExampleF.F90</code> solves an eigenproblem with the default distribution.</li>
-<li><code>LinearEquationsDistributedExampleF.F90</code> solves inhomogeneous linear equations with an uneven distribution that the client specifies, and supplies the right-hand sides in pieces. </li>
+<li><code>LinearEigensystemDistributedExampleF.F90</code> solves an eigenproblem with the default distribution, which the problem is told by its dimension.</li>
+<li><code>LinearEquationsDistributedExampleF.F90</code> solves inhomogeneous linear equations with the default distribution, which the problem is told by its dimension, and supplies the right-hand sides in pieces.</li>
+<li><code>LinearEquationsQBufferExampleF.F90</code> does the same with an uneven distribution that the client specifies, as borders, and keeps the solver's vectors in a buffer, see <a class="el" href="TopicFortranQBuffer.html">Keeping the Q vectors in memory in the Fortran interface</a>. </li>
 </ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

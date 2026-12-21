@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -142,9 +142,18 @@ Collaboration diagram for iterative_solver_problem::problem:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a00d683997b72ebdf2ad49de571b9192c" id="r_a00d683997b72ebdf2ad49de571b9192c"><td class="memItemLeft" align="right" valign="top">procedure, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#a00d683997b72ebdf2ad49de571b9192c">set_distribution</a> (this, borders, comm, <a class="el" href="structiterative__solver__problem_1_1problem.html#a647422fe350ed74aef609bba32f84492">distributed</a>)</td></tr>
-<tr class="memdesc:a00d683997b72ebdf2ad49de571b9192c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ.  <br /></td></tr>
-<tr class="separator:a00d683997b72ebdf2ad49de571b9192c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc9d30a539101d5bda5229d512c7e150" id="r_acc9d30a539101d5bda5229d512c7e150"><td class="memItemLeft" align="right" valign="top">procedure, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#acc9d30a539101d5bda5229d512c7e150">set_distribution_borders</a> (this, borders, comm, <a class="el" href="structiterative__solver__problem_1_1problem.html#a647422fe350ed74aef609bba32f84492">distributed</a>)</td></tr>
+<tr class="memdesc:acc9d30a539101d5bda5229d512c7e150"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ.  <br /></td></tr>
+<tr class="separator:acc9d30a539101d5bda5229d512c7e150"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00d04753198ee31d20f0ee0d459ef95a" id="r_a00d04753198ee31d20f0ee0d459ef95a"><td class="memItemLeft" align="right" valign="top">procedure, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#a00d04753198ee31d20f0ee0d459ef95a">set_distribution_default</a> (this, <a class="el" href="structiterative__solver__problem_1_1problem.html#ab67fb42da4384dc576c8049ce038b695">nq</a>, comm, <a class="el" href="structiterative__solver__problem_1_1problem.html#a647422fe350ed74aef609bba32f84492">distributed</a>)</td></tr>
+<tr class="memdesc:a00d04753198ee31d20f0ee0d459ef95a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell the problem that the vectors are distributed in the default way, over the processes of a communicator, and what the dimension of the whole space is. It is the same as calling <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a> with the borders of the default distribution, which are those that the solver uses unless it is given a range, and it does not need a solver, so that the buffers can be dimensioned from local_range before the solver is called, which then needs no argument nq. The communicator has to be the one that the solver uses: pass the same comm as the argument mpicomm of the solver, if it has one.  <br /></td></tr>
+<tr class="separator:a00d04753198ee31d20f0ee0d459ef95a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91287894ff0347b76e97c18e12060da9" id="r_a91287894ff0347b76e97c18e12060da9"><td class="memItemLeft" align="right" valign="top">generic&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9">set_distribution</a> (this, borders, comm, <a class="el" href="structiterative__solver__problem_1_1problem.html#a647422fe350ed74aef609bba32f84492">distributed</a>)</td></tr>
+<tr class="memdesc:a91287894ff0347b76e97c18e12060da9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ.  <br /></td></tr>
+<tr class="separator:a91287894ff0347b76e97c18e12060da9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9296679176e766fbab47bf9302443444" id="r_a9296679176e766fbab47bf9302443444"><td class="memItemLeft" align="right" valign="top">generic&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#a9296679176e766fbab47bf9302443444">set_distribution</a> (this, <a class="el" href="structiterative__solver__problem_1_1problem.html#ab67fb42da4384dc576c8049ce038b695">nq</a>, comm, <a class="el" href="structiterative__solver__problem_1_1problem.html#a647422fe350ed74aef609bba32f84492">distributed</a>)</td></tr>
+<tr class="memdesc:a9296679176e766fbab47bf9302443444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell the problem that the vectors are distributed in the default way, over the processes of a communicator, and what the dimension of the whole space is. It is the same as calling <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a> with the borders of the default distribution, which are those that the solver uses unless it is given a range, and it does not need a solver, so that the buffers can be dimensioned from local_range before the solver is called, which then needs no argument nq. The communicator has to be the one that the solver uses: pass the same comm as the argument mpicomm of the solver, if it has one.  <br /></td></tr>
+<tr class="separator:a9296679176e766fbab47bf9302443444"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae523975636cab68ad489ce1c6b3f80a3" id="r_ae523975636cab68ad489ce1c6b3f80a3"><td class="memItemLeft" align="right" valign="top">procedure, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#ae523975636cab68ad489ce1c6b3f80a3">diagonals</a> (this, d)</td></tr>
 <tr class="memdesc:ae523975636cab68ad489ce1c6b3f80a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optionally provide the diagonal elements of the underlying kernel. If implemented and returning true, the provided diagonals will be used by the base <a class="el" href="structiterative__solver__problem_1_1problem.html#afbf0076dd03e43ce0936cf61ee4a5804" title="Apply preconditioning to a residual vector in order to predict a step towards the solution....">precondition()</a> function for preconditioning (and therefore the <a class="el" href="structiterative__solver__problem_1_1problem.html#afbf0076dd03e43ce0936cf61ee4a5804" title="Apply preconditioning to a residual vector in order to predict a step towards the solution....">precondition()</a> function does not need to be reimplemented), and, in the case of linear problems, for selection of the P space. Otherwise, preconditioning will be done with <a class="el" href="structiterative__solver__problem_1_1problem.html#afbf0076dd03e43ce0936cf61ee4a5804" title="Apply preconditioning to a residual vector in order to predict a step towards the solution....">precondition()</a>, and any P space has to be provided manually.  <br /></td></tr>
 <tr class="separator:ae523975636cab68ad489ce1c6b3f80a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -178,11 +187,14 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a0ee091c82a63ba2ffe604fe5713c79eb" id="r_a0ee091c82a63ba2ffe604fe5713c79eb"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="structiterative__solver__pspace_1_1pspace.html">pspace</a>)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#a0ee091c82a63ba2ffe604fe5713c79eb">p_space</a></td></tr>
 <tr class="separator:a0ee091c82a63ba2ffe604fe5713c79eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a647422fe350ed74aef609bba32f84492" id="r_a647422fe350ed74aef609bba32f84492"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#a647422fe350ed74aef609bba32f84492">distributed</a> = .false.</td></tr>
-<tr class="memdesc:a647422fe350ed74aef609bba32f84492"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the parameter and action arrays that the solver passes to the methods of this class hold only the local range of each vector, instead of the full vectors. Must agree with the solver (see Iterative_Solver_Linear_Eigensystem_Initialize, argument distributed_buffers); the solver stops otherwise. Set it directly, or with <a class="el" href="structiterative__solver__problem_1_1problem.html#a00d683997b72ebdf2ad49de571b9192c" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a>.  <br /></td></tr>
+<tr class="memdesc:a647422fe350ed74aef609bba32f84492"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the parameter and action arrays that the solver passes to the methods of this class hold only the local range of each vector, instead of the full vectors. Must agree with the solver (see Iterative_Solver_Linear_Eigensystem_Initialize, argument distributed_buffers); the solver stops otherwise. Set it directly, or with <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a>.  <br /></td></tr>
 <tr class="separator:a647422fe350ed74aef609bba32f84492"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a11cd91ad70659e4c1cfc709d7e7b9b7e" id="r_a11cd91ad70659e4c1cfc709d7e7b9b7e"><td class="memItemLeft" align="right" valign="top">integer, dimension(2)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#a11cd91ad70659e4c1cfc709d7e7b9b7e">local_range</a> = [-1, -1]</td></tr>
-<tr class="memdesc:a11cd91ad70659e4c1cfc709d7e7b9b7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The part of each vector owned by this process, as 0-based [begin, end), or [-1, -1] if not yet known. Set by <a class="el" href="structiterative__solver__problem_1_1problem.html#a00d683997b72ebdf2ad49de571b9192c" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a>, which the solver calls for you.  <br /></td></tr>
+<tr class="memdesc:a11cd91ad70659e4c1cfc709d7e7b9b7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The part of each vector owned by this process, as 0-based [begin, end), or [-1, -1] if not yet known. Set by <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a>, which the solver calls for you.  <br /></td></tr>
 <tr class="separator:a11cd91ad70659e4c1cfc709d7e7b9b7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab67fb42da4384dc576c8049ce038b695" id="r_ab67fb42da4384dc576c8049ce038b695"><td class="memItemLeft" align="right" valign="top">integer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structiterative__solver__problem_1_1problem.html#ab67fb42da4384dc576c8049ce038b695">nq</a> = -1</td></tr>
+<tr class="memdesc:ab67fb42da4384dc576c8049ce038b695"><td class="mdescLeft">&#160;</td><td class="mdescRight">The dimension of the whole space, or -1 if not yet known. Set by <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a> to the last border, so that it is available to the Solve_... routines without their argument nq.  <br /></td></tr>
+<tr class="separator:ab67fb42da4384dc576c8049ce038b695"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function/Subroutine Documentation</h2>
 <a id="aef5d3998e0abc76947ff28b12e3fbb7f" name="aef5d3998e0abc76947ff28b12e3fbb7f"></a>
@@ -599,14 +611,14 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a00d683997b72ebdf2ad49de571b9192c" name="a00d683997b72ebdf2ad49de571b9192c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a00d683997b72ebdf2ad49de571b9192c">&#9670;&#160;</a></span>set_distribution()</h2>
+<a id="a91287894ff0347b76e97c18e12060da9" name="a91287894ff0347b76e97c18e12060da9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91287894ff0347b76e97c18e12060da9">&#9670;&#160;</a></span>set_distribution() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">procedure, pass iterative_solver_problem::problem::set_distribution </td>
+          <td class="memname">generic iterative_solver_problem::problem::set_distribution </td>
           <td>(</td>
           <td class="paramtype">class(<a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>), intent(inout)&#160;</td>
           <td class="paramname"><em>this</em>, </td>
@@ -640,7 +652,160 @@ Public Attributes</h2></td></tr>
 <p>Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir"></td><td class="paramname">borders</td><td>The full distribution: process r of the communicator owns the 0-based range [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">borders</td><td>The full distribution: process r of the communicator owns the 0-based range [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. The last border is the dimension of the whole space, which is stored in nq. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9296679176e766fbab47bf9302443444" name="a9296679176e766fbab47bf9302443444"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9296679176e766fbab47bf9302443444">&#9670;&#160;</a></span>set_distribution() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">generic iterative_solver_problem::problem::set_distribution </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>), intent(inout)&#160;</td>
+          <td class="paramname"><em>this</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)&#160;</td>
+          <td class="paramname"><em>nq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(c_int64_t), intent(in), optional&#160;</td>
+          <td class="paramname"><em>comm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in), optional&#160;</td>
+          <td class="paramname"><em>distributed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tell the problem that the vectors are distributed in the default way, over the processes of a communicator, and what the dimension of the whole space is. It is the same as calling <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a> with the borders of the default distribution, which are those that the solver uses unless it is given a range, and it does not need a solver, so that the buffers can be dimensioned from local_range before the solver is called, which then needs no argument nq. The communicator has to be the one that the solver uses: pass the same comm as the argument mpicomm of the solver, if it has one. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">nq</td><td>The dimension of the whole space, stored in nq. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acc9d30a539101d5bda5229d512c7e150" name="acc9d30a539101d5bda5229d512c7e150"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc9d30a539101d5bda5229d512c7e150">&#9670;&#160;</a></span>set_distribution_borders()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass iterative_solver_problem::problem::set_distribution_borders </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>), intent(inout)&#160;</td>
+          <td class="paramname"><em>this</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(in)&#160;</td>
+          <td class="paramname"><em>borders</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(c_int64_t), intent(in), optional&#160;</td>
+          <td class="paramname"><em>comm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in), optional&#160;</td>
+          <td class="paramname"><em>distributed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tell the problem how the vectors are distributed over the processes, so that it can find the part of each vector that belongs to this process without looking up its own MPI rank. The result is stored in local_range. It can be called by the user in advance, to declare the distribution that the solver is then required to use, and it is called by the solver, in every case, when the solver starts (Iterative_Solver_Solve), with the distribution that it is using. The solver stops if these differ. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">borders</td><td>The full distribution: process r of the communicator owns the 0-based range [borders(r+1), borders(r+2)), so there is one more border than there are processes, and the first is 0. The last border is the dimension of the whole space, which is stored in nq. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>the problem </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a00d04753198ee31d20f0ee0d459ef95a" name="a00d04753198ee31d20f0ee0d459ef95a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00d04753198ee31d20f0ee0d459ef95a">&#9670;&#160;</a></span>set_distribution_default()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass iterative_solver_problem::problem::set_distribution_default </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="structiterative__solver__problem_1_1problem.html">problem</a>), intent(inout)&#160;</td>
+          <td class="paramname"><em>this</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)&#160;</td>
+          <td class="paramname"><em>nq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(c_int64_t), intent(in), optional&#160;</td>
+          <td class="paramname"><em>comm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in), optional&#160;</td>
+          <td class="paramname"><em>distributed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tell the problem that the vectors are distributed in the default way, over the processes of a communicator, and what the dimension of the whole space is. It is the same as calling <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a> with the borders of the default distribution, which are those that the solver uses unless it is given a range, and it does not need a solver, so that the buffers can be dimensioned from local_range before the solver is called, which then needs no argument nq. The communicator has to be the one that the solver uses: pass the same comm as the argument mpicomm of the solver, if it has one. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">nq</td><td>The dimension of the whole space, stored in nq. </td></tr>
     <tr><td class="paramdir"></td><td class="paramname">comm</td><td>The MPI communicator over which the vectors are distributed. The default is the global communicator. </td></tr>
     <tr><td class="paramdir"></td><td class="paramname">distributed</td><td>If present, sets the component distributed. </td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">this</td><td>the problem </td></tr>
@@ -713,7 +878,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Whether the parameter and action arrays that the solver passes to the methods of this class hold only the local range of each vector, instead of the full vectors. Must agree with the solver (see Iterative_Solver_Linear_Eigensystem_Initialize, argument distributed_buffers); the solver stops otherwise. Set it directly, or with <a class="el" href="structiterative__solver__problem_1_1problem.html#a00d683997b72ebdf2ad49de571b9192c" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a>. </p>
+<p>Whether the parameter and action arrays that the solver passes to the methods of this class hold only the local range of each vector, instead of the full vectors. Must agree with the solver (see Iterative_Solver_Linear_Eigensystem_Initialize, argument distributed_buffers); the solver stops otherwise. Set it directly, or with <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a>. </p>
 
 </div>
 </div>
@@ -729,7 +894,23 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The part of each vector owned by this process, as 0-based [begin, end), or [-1, -1] if not yet known. Set by <a class="el" href="structiterative__solver__problem_1_1problem.html#a00d683997b72ebdf2ad49de571b9192c" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a>, which the solver calls for you. </p>
+<p>The part of each vector owned by this process, as 0-based [begin, end), or [-1, -1] if not yet known. Set by <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a>, which the solver calls for you. </p>
+
+</div>
+</div>
+<a id="ab67fb42da4384dc576c8049ce038b695" name="ab67fb42da4384dc576c8049ce038b695"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab67fb42da4384dc576c8049ce038b695">&#9670;&#160;</a></span>nq</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer iterative_solver_problem::problem::nq = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The dimension of the whole space, or -1 if not yet known. Set by <a class="el" href="structiterative__solver__problem_1_1problem.html#a91287894ff0347b76e97c18e12060da9" title="Tell the problem how the vectors are distributed over the processes, so that it can find the part of ...">set_distribution()</a> to the last border, so that it is available to the Solve_... routines without their argument nq. </p>
 
 </div>
 </div>

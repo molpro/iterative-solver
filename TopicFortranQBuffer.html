@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -130,7 +130,7 @@ How many slots</h1>
 <p>PCG needs its third slot for each equation, the search direction, only when the problem provides diagonals(). The solver keeps them in a file, and has to hand them to precondition() in the first column of the array of parameters, which is then not available to hold the search directions. The solver never allocates a vector of the size of the problem itself, so that the memory it uses is only what the caller provides. Without diagonals() the search directions are held in the parameters, and the problem's precondition() has to work from its own data: the solver cannot then generate an initial guess either, so the caller gives one, with <code>generate_initial_guess</code> = .false. . The parameters are then not to be used as scratch space between a call of the solver and the next, in particular in a stepwise interface that does the iterations itself, for which IterativeSolverPreserveParameters() makes the promise.</p>
 <h1><a class="anchor" id="TopicFortranQBufferExample"></a>
 Example</h1>
-<p><code>LinearEquationsQBufferExampleF.F90</code> solves linear equations with PCG, whose problem class preconditions from its own data instead of providing diagonals(), and a buffer of exactly two slots for each equation, and checks the use of the slots.</p>
+<p><code>LinearEquationsQBufferExampleF.F90</code> solves linear equations with PCG, with the vectors distributed unevenly over the MPI processes. Its problem class preconditions from its own data instead of providing diagonals(), and the buffer has exactly two slots for each equation, of the size of the range of each process. It checks the use of the slots.</p>
 <h1><a class="anchor" id="TopicFortranQBufferC"></a>
 C interface</h1>
 <p>IterativeSolverSetQBuffer() does the same for the C interface, after the <code>Initialize</code> function; the slots are in the same layout as above. <a class="el" href="TopicArrayHandlers.html#ArrayHandlersTempMemory">Q vectors in a buffer of the caller</a> describes the C++ classes. </p>

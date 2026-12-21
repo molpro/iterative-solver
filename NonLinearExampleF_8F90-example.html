@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -98,9 +98,11 @@ $(document).ready(function(){initNavTree('NonLinearExampleF_8F90-example.html','
   <div class="headertitle"><div class="title">NonLinearExampleF.F90</div></div>
 </div><!--header-->
 <div class="contents">
-<p>This is an example of use of either the Optimize (BFGS) or NonlinearEquations (DIIS) framework for iterative minimisation of a non-linear function using the simplified driver. The first example makes stationary a normalised quadratic form, so is equivalent to finding an eigenvector. The second example makes stationary a quadratic form plus a linear force.</p>
-<p>This is an example of use of either the Optimize (BFGS) or NonlinearEquations (DIIS) framework for iterative minimisation of a non-linear function using the simplified driver. The first example makes stationary a normalised quadratic form, so is equivalent to finding an eigenvector. The second example makes stationary a quadratic form plus a linear force.</p>
 <div class="fragment"><div class="line"><span class="lineno">    1</span> </div>
+<div class="line"><span class="lineno">    2</span><span class="comment">! This is an example of use of either the Optimize (BFGS) or NonlinearEquations (DIIS) framework for iterative</span></div>
+<div class="line"><span class="lineno">    3</span><span class="comment">! minimisation of a non-linear function using the simplified driver.</span></div>
+<div class="line"><span class="lineno">    4</span><span class="comment">! The first example makes stationary a normalised quadratic form, so is equivalent to finding an eigenvector.</span></div>
+<div class="line"><span class="lineno">    5</span><span class="comment">! The second example makes stationary a quadratic form plus a linear force.</span></div>
 <div class="line"><span class="lineno">    6</span><span class="keyword">module</span> <a class="code hl_namespace" href="namespacequasinewton__examples.html">quasinewton_examples</a></div>
 <div class="line"><span class="lineno">    7</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div>
 <div class="line"><span class="lineno">    8</span>  <span class="keywordtype">implicit none</span></div>

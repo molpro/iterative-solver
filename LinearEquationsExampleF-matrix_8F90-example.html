@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -98,9 +98,11 @@ $(document).ready(function(){initNavTree('LinearEquationsExampleF-matrix_8F90-ex
   <div class="headertitle"><div class="title">LinearEquationsExampleF-matrix.F90</div></div>
 </div><!--header-->
 <div class="contents">
-<p>This is an examples of simplest use of the LinearEquations framework for iterative solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms. The matrix is symmetric positive definite, as PCG requires. Davidson additionally uses a P space, which PCG does not support.</p>
-<p>This is an examples of simplest use of the LinearEquations framework for iterative solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms. The matrix is symmetric positive definite, as PCG requires. Davidson additionally uses a P space, which PCG does not support.</p>
 <div class="fragment"><div class="line"><span class="lineno">    1</span> </div>
+<div class="line"><span class="lineno">    2</span><span class="comment">! This is an examples of simplest use of the LinearEquations framework for iterative</span></div>
+<div class="line"><span class="lineno">    3</span><span class="comment">! solution of linear equations, with both the Davidson and the preconditioned conjugate-gradient (PCG) algorithms.</span></div>
+<div class="line"><span class="lineno">    4</span><span class="comment">! The matrix is symmetric positive definite, as PCG requires. Davidson additionally uses a P space, which PCG does not</span></div>
+<div class="line"><span class="lineno">    5</span><span class="comment">! support.</span></div>
 <div class="line"><span class="lineno">    6</span><span class="keyword">PROGRAM</span> linear_equations_example</div>
 <div class="line"><span class="lineno">    7</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a>, <span class="keywordtype">only</span> : mpi_finalize, <a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>, &amp;</div>
 <div class="line"><span class="lineno">    8</span>      solve_linear_equations, <a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a>, iterative_solver_finalize, iterative_solver_converged</div>

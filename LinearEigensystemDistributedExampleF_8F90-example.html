@@ -30,7 +30,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">iterative-solver<span id="projectnumber">&#160;0.0</span>
+   <div id="projectname">iterative-solver<span id="projectnumber">&#160;1.1</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -98,74 +98,79 @@ $(document).ready(function(){initNavTree('LinearEigensystemDistributedExampleF_8
   <div class="headertitle"><div class="title">LinearEigensystemDistributedExampleF.F90</div></div>
 </div><!--header-->
 <div class="contents">
-<p>This is an example of finding the lowest few eigensolutions of a large matrix when the solution and residual vectors that the client holds are distributed over the MPI processes, so that each process allocates only its own part of every vector, instead of the whole of it.</p>
-<p>This is an example of finding the lowest few eigensolutions of a large matrix when the solution and residual vectors that the client holds are distributed over the MPI processes, so that each process allocates only its own part of every vector, instead of the whole of it. The steps that differ from LinearEigensystemExampleF.F90 are:</p><ul>
-<li>the dimension of the buffers is the size of this process's range, from Iterative_Solver_Default_Range();</li>
-<li>the problem declares <code>distributed = .true.</code>, and its methods get, and have to fill in, only that range;</li>
-<li>the solver is told with <code>distributed_buffers = .true.</code> and, since the buffers no longer tell it, <code>nq</code>, the dimension of the whole space.</li>
-</ul>
-<p>A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it from the pieces with Iterative_Solver_Gather().</p>
 <div class="fragment"><div class="line"><span class="lineno">    1</span> </div>
-<div class="line"><span class="lineno">   14</span><span class="keyword">MODULE</span> <a class="code hl_namespace" href="namespacedistributed__matrix__module.html">distributed_matrix_module</a></div>
-<div class="line"><span class="lineno">   15</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a></div>
-<div class="line"><span class="lineno">   16</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a>, <span class="keywordtype">only</span> : iterative_solver_gather</div>
-<div class="line"><span class="lineno">   17</span>  <span class="keywordtype">IMPLICIT NONE</span></div>
-<div class="line"><span class="lineno">   18</span>  <span class="keywordtype">PRIVATE</span></div>
-<div class="line"><span class="lineno">   20</span>  <span class="keyword">TYPE</span>, <span class="keyword">EXTENDS</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">PUBLIC</span> :: <a class="code hl_struct" href="structdistributed__matrix__module_1_1distributed__matrix__problem.html">distributed_matrix_problem</a></div>
-<div class="line"><span class="lineno">   21</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">POINTER</span>, <span class="keywordtype">DIMENSION(:, :)</span> :: matrix</div>
-<div class="line"><span class="lineno">   22</span>  <span class="keyword">CONTAINS</span></div>
-<div class="line"><span class="lineno">   23</span>    <span class="keywordtype">PROCEDURE</span>, PASS :: action</div>
-<div class="line"><span class="lineno">   24</span>    <span class="keywordtype">PROCEDURE</span>, PASS :: diagonals</div>
-<div class="line"><span class="lineno">   25</span>  <span class="keyword">END TYPE </span><a class="code hl_struct" href="structdistributed__matrix__module_1_1distributed__matrix__problem.html">distributed_matrix_problem</a></div>
-<div class="line"><span class="lineno">   26</span><span class="keyword">CONTAINS</span></div>
-<div class="line"><span class="lineno">   29</span>  <span class="keyword">SUBROUTINE </span>action(this, parameters, actions, range)</div>
-<div class="line"><span class="lineno">   30</span>    <span class="keywordtype">CLASS</span>(distributed_matrix_problem), <span class="keywordtype">INTENT(in)</span> :: this</div>
-<div class="line"><span class="lineno">   31</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">INTENT(in)</span>, <span class="keywordtype">DIMENSION(:, :)</span> :: parameters</div>
-<div class="line"><span class="lineno">   32</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">INTENT(inout)</span>, <span class="keywordtype">DIMENSION(:, :)</span> :: actions</div>
-<div class="line"><span class="lineno">   33</span>    <span class="keywordtype">INTEGER</span>, <span class="keywordtype">DIMENSION(2)</span>, <span class="keywordtype">INTENT(in)</span> :: range</div>
-<div class="line"><span class="lineno">   34</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(size(this%matrix, 2), size(parameters, 2))</span> :: whole</div>
-<div class="line"><span class="lineno">   35</span>    <span class="keyword">CALL </span>iterative_solver_gather(parameters, whole) <span class="comment">! every process has to make this call</span></div>
-<div class="line"><span class="lineno">   36</span>    actions = matmul(this%matrix(range(1) + 1:range(2), :), whole)</div>
-<div class="line"><span class="lineno">   37</span>  <span class="keyword">END SUBROUTINE </span>action</div>
-<div class="line"><span class="lineno">   38</span> </div>
-<div class="line"><span class="lineno">   40</span>  <span class="keyword">LOGICAL </span><span class="keyword">FUNCTION </span>diagonals(this, d)</div>
-<div class="line"><span class="lineno">   41</span>    <span class="keywordtype">CLASS</span>(distributed_matrix_problem), <span class="keywordtype">INTENT(in)</span> :: this</div>
-<div class="line"><span class="lineno">   42</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">INTENT(inout)</span>, <span class="keywordtype">DIMENSION(:)</span> :: d</div>
-<div class="line"><span class="lineno">   43</span>    <span class="keywordtype">INTEGER</span> :: i</div>
-<div class="line"><span class="lineno">   44</span>    d(:this%local_range(2) - this%local_range(1)) = [(this%matrix(i, i), i = this%local_range(1) + 1, this%local_range(2))]</div>
-<div class="line"><span class="lineno">   45</span>    diagonals = .true.</div>
-<div class="line"><span class="lineno">   46</span>  <span class="keyword">END FUNCTION </span>diagonals</div>
-<div class="line"><span class="lineno">   47</span><span class="keyword">END MODULE </span><a class="code hl_namespace" href="namespacedistributed__matrix__module.html">distributed_matrix_module</a></div>
-<div class="line"><span class="lineno">   48</span> </div>
-<div class="line"><span class="lineno">   49</span><span class="keyword">PROGRAM</span> linear_eigensystem_distributed_example</div>
-<div class="line"><span class="lineno">   50</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a>, <span class="keywordtype">only</span> : mpi_finalize, <a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>, solve_linear_eigensystem, iterative_solver_finalize, &amp;</div>
-<div class="line"><span class="lineno">   51</span>      iterative_solver_eigenvalues, iterative_solver_converged, iterative_solver_default_range, &amp;</div>
-<div class="line"><span class="lineno">   52</span>      iterative_solver_gather, <a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a></div>
-<div class="line"><span class="lineno">   53</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespacedistributed__matrix__module.html">distributed_matrix_module</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structdistributed__matrix__module_1_1distributed__matrix__problem.html">distributed_matrix_problem</a></div>
-<div class="line"><span class="lineno">   54</span>  <span class="keywordtype">USE </span>iso_fortran_env, <span class="keywordtype">only</span> : output_unit</div>
-<div class="line"><span class="lineno">   55</span>  <span class="keywordtype">IMPLICIT NONE</span></div>
-<div class="line"><span class="lineno">   56</span>  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">PARAMETER</span> :: n = 300, nroot = 3</div>
-<div class="line"><span class="lineno">   57</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(:, :)</span>, <span class="keywordtype">ALLOCATABLE</span>, <span class="keywordtype">TARGET</span> :: m</div>
-<div class="line"><span class="lineno">   58</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(:, :)</span>, <span class="keywordtype">ALLOCATABLE</span> :: c, g</div>
-<div class="line"><span class="lineno">   59</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(n, nroot)</span> :: whole</div>
-<div class="line"><span class="lineno">   60</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(nroot)</span> :: eigenvalues</div>
-<div class="line"><span class="lineno">   61</span>  <span class="keywordtype">TYPE</span>(distributed_matrix_problem) :: problem</div>
-<div class="line"><span class="lineno">   62</span>  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">DIMENSION(2)</span> :: range</div>
-<div class="line"><span class="lineno">   63</span>  <span class="keywordtype">INTEGER</span> :: i, k</div>
-<div class="line"><span class="lineno">   64</span>  <span class="keywordflow">IF</span> (<a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>() .gt. 0) <span class="keyword">close</span>(output_unit)</div>
-<div class="line"><span class="lineno">   65</span>  <span class="keyword">ALLOCATE</span>(m(n, n))</div>
-<div class="line"><span class="lineno">   66</span>  m = 1</div>
-<div class="line"><span class="lineno">   67</span>  <span class="keywordflow">DO</span> i = 1, n</div>
-<div class="line"><span class="lineno">   68</span>    m(i, i) = 3 * (n + 1 - i)</div>
-<div class="line"><span class="lineno">   69</span><span class="keywordflow">  END DO</span></div>
-<div class="line"><span class="lineno">   70</span>  problem%matrix =&gt; m</div>
-<div class="line"><span class="lineno">   71</span>  problem%distributed = .true.</div>
-<div class="line"><span class="lineno">   72</span>  <span class="comment">! This process&#39;s part of each vector, according to the distribution that the solver uses unless it is given another</span></div>
-<div class="line"><span class="lineno">   73</span>  <span class="comment">! one, either by range= to Solve_Linear_Eigensystem or by problem%set_distribution() beforehand</span></div>
-<div class="line"><span class="lineno">   74</span>  range = iterative_solver_default_range(n)</div>
-<div class="line"><span class="lineno">   75</span>  <span class="keyword">ALLOCATE</span>(c(range(2) - range(1), nroot), g(range(2) - range(1), nroot))</div>
+<div class="line"><span class="lineno">    2</span><span class="comment">! This is an example of finding the lowest few eigensolutions of a large matrix when the solution and residual</span></div>
+<div class="line"><span class="lineno">    3</span><span class="comment">! vectors that the client holds are distributed over the MPI processes, so that each process allocates only its own</span></div>
+<div class="line"><span class="lineno">    4</span><span class="comment">! part of every vector, instead of the whole of it.</span></div>
+<div class="line"><span class="lineno">    5</span><span class="comment">!</span></div>
+<div class="line"><span class="lineno">    6</span><span class="comment">! The steps that differ from LinearEigensystemExampleF.F90 are:</span></div>
+<div class="line"><span class="lineno">    7</span><span class="comment">! - the problem is told the dimension of the whole space and that its vectors are distributed, with</span></div>
+<div class="line"><span class="lineno">    8</span><span class="comment">!   `problem%set_distribution(n, distributed = .true.)`, which chooses the default distribution, and its methods get,</span></div>
+<div class="line"><span class="lineno">    9</span><span class="comment">!   and have to fill in, only the range of this process, `problem%local_range`;</span></div>
+<div class="line"><span class="lineno">   10</span><span class="comment">! - the dimension of the buffers is the size of that range;</span></div>
+<div class="line"><span class="lineno">   11</span><span class="comment">! - the solver is told with `distributed_buffers = .true.`. It takes the dimension of the whole space, which the</span></div>
+<div class="line"><span class="lineno">   12</span><span class="comment">!   buffers no longer show, from the problem.</span></div>
+<div class="line"><span class="lineno">   13</span><span class="comment">!</span></div>
+<div class="line"><span class="lineno">   14</span><span class="comment">! A problem that needs the whole of a parameter vector, as the multiplication by a matrix does, has to assemble it</span></div>
+<div class="line"><span class="lineno">   15</span><span class="comment">! from the pieces with Iterative_Solver_Gather().</span></div>
+<div class="line"><span class="lineno">   16</span><span class="keyword">MODULE</span> <a class="code hl_namespace" href="namespacedistributed__matrix__module.html">distributed_matrix_module</a></div>
+<div class="line"><span class="lineno">   17</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver__problem.html">iterative_solver_problem</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a></div>
+<div class="line"><span class="lineno">   18</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a>, <span class="keywordtype">only</span> : iterative_solver_gather</div>
+<div class="line"><span class="lineno">   19</span>  <span class="keywordtype">IMPLICIT NONE</span></div>
+<div class="line"><span class="lineno">   20</span>  <span class="keywordtype">PRIVATE</span></div>
+<div class="line"><span class="lineno">   22</span>  <span class="keyword">TYPE</span>, <span class="keyword">EXTENDS</span>(<a class="code hl_struct" href="structiterative__solver__problem_1_1problem.html">problem</a>), <span class="keywordtype">PUBLIC</span> :: <a class="code hl_struct" href="structdistributed__matrix__module_1_1distributed__matrix__problem.html">distributed_matrix_problem</a></div>
+<div class="line"><span class="lineno">   23</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">POINTER</span>, <span class="keywordtype">DIMENSION(:, :)</span> :: matrix</div>
+<div class="line"><span class="lineno">   24</span>  <span class="keyword">CONTAINS</span></div>
+<div class="line"><span class="lineno">   25</span>    <span class="keywordtype">PROCEDURE</span>, PASS :: action</div>
+<div class="line"><span class="lineno">   26</span>    <span class="keywordtype">PROCEDURE</span>, PASS :: diagonals</div>
+<div class="line"><span class="lineno">   27</span>  <span class="keyword">END TYPE </span><a class="code hl_struct" href="structdistributed__matrix__module_1_1distributed__matrix__problem.html">distributed_matrix_problem</a></div>
+<div class="line"><span class="lineno">   28</span><span class="keyword">CONTAINS</span></div>
+<div class="line"><span class="lineno">   31</span>  <span class="keyword">SUBROUTINE </span>action(this, parameters, actions, range)</div>
+<div class="line"><span class="lineno">   32</span>    <span class="keywordtype">CLASS</span>(distributed_matrix_problem), <span class="keywordtype">INTENT(in)</span> :: this</div>
+<div class="line"><span class="lineno">   33</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">INTENT(in)</span>, <span class="keywordtype">DIMENSION(:, :)</span> :: parameters</div>
+<div class="line"><span class="lineno">   34</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">INTENT(inout)</span>, <span class="keywordtype">DIMENSION(:, :)</span> :: actions</div>
+<div class="line"><span class="lineno">   35</span>    <span class="keywordtype">INTEGER</span>, <span class="keywordtype">DIMENSION(2)</span>, <span class="keywordtype">INTENT(in)</span> :: range</div>
+<div class="line"><span class="lineno">   36</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(size(this%matrix, 2), size(parameters, 2))</span> :: whole</div>
+<div class="line"><span class="lineno">   37</span>    <span class="keyword">CALL </span>iterative_solver_gather(parameters, whole) <span class="comment">! every process has to make this call</span></div>
+<div class="line"><span class="lineno">   38</span>    actions = matmul(this%matrix(range(1) + 1:range(2), :), whole)</div>
+<div class="line"><span class="lineno">   39</span>  <span class="keyword">END SUBROUTINE </span>action</div>
+<div class="line"><span class="lineno">   40</span> </div>
+<div class="line"><span class="lineno">   42</span>  <span class="keyword">LOGICAL </span><span class="keyword">FUNCTION </span>diagonals(this, d)</div>
+<div class="line"><span class="lineno">   43</span>    <span class="keywordtype">CLASS</span>(distributed_matrix_problem), <span class="keywordtype">INTENT(in)</span> :: this</div>
+<div class="line"><span class="lineno">   44</span>    <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">INTENT(inout)</span>, <span class="keywordtype">DIMENSION(:)</span> :: d</div>
+<div class="line"><span class="lineno">   45</span>    <span class="keywordtype">INTEGER</span> :: i</div>
+<div class="line"><span class="lineno">   46</span>    d(:this%local_range(2) - this%local_range(1)) = [(this%matrix(i, i), i = this%local_range(1) + 1, this%local_range(2))]</div>
+<div class="line"><span class="lineno">   47</span>    diagonals = .true.</div>
+<div class="line"><span class="lineno">   48</span>  <span class="keyword">END FUNCTION </span>diagonals</div>
+<div class="line"><span class="lineno">   49</span><span class="keyword">END MODULE </span><a class="code hl_namespace" href="namespacedistributed__matrix__module.html">distributed_matrix_module</a></div>
+<div class="line"><span class="lineno">   50</span> </div>
+<div class="line"><span class="lineno">   51</span><span class="keyword">PROGRAM</span> linear_eigensystem_distributed_example</div>
+<div class="line"><span class="lineno">   52</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespaceiterative__solver.html">iterative_solver</a>, <span class="keywordtype">only</span> : mpi_finalize, <a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>, solve_linear_eigensystem, iterative_solver_finalize, &amp;</div>
+<div class="line"><span class="lineno">   53</span>      iterative_solver_eigenvalues, iterative_solver_converged, &amp;</div>
+<div class="line"><span class="lineno">   54</span>      iterative_solver_gather, <a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a></div>
+<div class="line"><span class="lineno">   55</span>  <span class="keywordtype">USE </span><a class="code hl_namespace" href="namespacedistributed__matrix__module.html">distributed_matrix_module</a>, <span class="keywordtype">only</span> : <a class="code hl_struct" href="structdistributed__matrix__module_1_1distributed__matrix__problem.html">distributed_matrix_problem</a></div>
+<div class="line"><span class="lineno">   56</span>  <span class="keywordtype">USE </span>iso_fortran_env, <span class="keywordtype">only</span> : output_unit</div>
+<div class="line"><span class="lineno">   57</span>  <span class="keywordtype">IMPLICIT NONE</span></div>
+<div class="line"><span class="lineno">   58</span>  <span class="keywordtype">INTEGER</span>, <span class="keywordtype">PARAMETER</span> :: n = 300, nroot = 3</div>
+<div class="line"><span class="lineno">   59</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(:, :)</span>, <span class="keywordtype">ALLOCATABLE</span>, <span class="keywordtype">TARGET</span> :: m</div>
+<div class="line"><span class="lineno">   60</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(:, :)</span>, <span class="keywordtype">ALLOCATABLE</span> :: c, g</div>
+<div class="line"><span class="lineno">   61</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(n, nroot)</span> :: whole</div>
+<div class="line"><span class="lineno">   62</span>  <span class="keywordtype">DOUBLE PRECISION</span>, <span class="keywordtype">DIMENSION(nroot)</span> :: eigenvalues</div>
+<div class="line"><span class="lineno">   63</span>  <span class="keywordtype">TYPE</span>(distributed_matrix_problem) :: problem</div>
+<div class="line"><span class="lineno">   64</span>  <span class="keywordtype">INTEGER</span> :: i, k</div>
+<div class="line"><span class="lineno">   65</span>  <span class="keywordflow">IF</span> (<a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>() .gt. 0) <span class="keyword">close</span>(output_unit)</div>
+<div class="line"><span class="lineno">   66</span>  <span class="keyword">ALLOCATE</span>(m(n, n))</div>
+<div class="line"><span class="lineno">   67</span>  m = 1</div>
+<div class="line"><span class="lineno">   68</span>  <span class="keywordflow">DO</span> i = 1, n</div>
+<div class="line"><span class="lineno">   69</span>    m(i, i) = 3 * (n + 1 - i)</div>
+<div class="line"><span class="lineno">   70</span><span class="keywordflow">  END DO</span></div>
+<div class="line"><span class="lineno">   71</span>  problem%matrix =&gt; m</div>
+<div class="line"><span class="lineno">   72</span>  <span class="comment">! the default distribution of a space of dimension n, which also tells the problem its range and the dimension</span></div>
+<div class="line"><span class="lineno">   73</span>  <span class="keyword">CALL </span>problem%set_distribution(n, distributed = .true.)</div>
+<div class="line"><span class="lineno">   74</span>  <span class="keyword">ALLOCATE</span>(c(problem%local_range(2) - problem%local_range(1), nroot), &amp;</div>
+<div class="line"><span class="lineno">   75</span>      g(problem%local_range(2) - problem%local_range(1), nroot))</div>
 <div class="line"><span class="lineno">   76</span>  <span class="keyword">CALL </span>solve_linear_eigensystem(c, g, problem, nroot, verbosity = 2, thresh = 1d-8, hermitian = .true., &amp;</div>
-<div class="line"><span class="lineno">   77</span>      nq = n, distributed_buffers = .true.)</div>
+<div class="line"><span class="lineno">   77</span>      distributed_buffers = .true.)</div>
 <div class="line"><span class="lineno">   78</span>  <span class="keywordflow">IF</span> (<a class="code hl_interface" href="interfaceiterative__solver_1_1mpi__rank__global.html">mpi_rank_global</a>() .eq. 0) <span class="keyword">CALL </span><a class="code hl_interface" href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver_print_statistics</a></div>
 <div class="line"><span class="lineno">   79</span>  <span class="comment">! check the solution independently of the solver, using the whole of the vectors, which are assembled for the purpose</span></div>
 <div class="line"><span class="lineno">   80</span>  <span class="keywordflow">IF</span> (.NOT. iterative_solver_converged()) error stop <span class="stringliteral">&#39;LinearEigensystemDistributedExampleF: not converged&#39;</span></div>
@@ -181,10 +186,10 @@ $(document).ready(function(){initNavTree('LinearEigensystemDistributedExampleF_8
 <div class="line"><span class="lineno">   90</span><span class="keyword">END PROGRAM </span>linear_eigensystem_distributed_example</div>
 <div class="ttc" id="ainterfaceiterative__solver_1_1iterative__solver__print__statistics_html"><div class="ttname"><a href="interfaceiterative__solver_1_1iterative__solver__print__statistics.html">iterative_solver::iterative_solver_print_statistics</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:38</div></div>
 <div class="ttc" id="ainterfaceiterative__solver_1_1mpi__rank__global_html"><div class="ttname"><a href="interfaceiterative__solver_1_1mpi__rank__global.html">iterative_solver::mpi_rank_global</a></div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:67</div></div>
-<div class="ttc" id="anamespacedistributed__matrix__module_html"><div class="ttname"><a href="namespacedistributed__matrix__module.html">distributed_matrix_module</a></div><div class="ttdef"><b>Definition</b> LinearEigensystemDistributedExampleF.F90:14</div></div>
+<div class="ttc" id="anamespacedistributed__matrix__module_html"><div class="ttname"><a href="namespacedistributed__matrix__module.html">distributed_matrix_module</a></div><div class="ttdef"><b>Definition</b> LinearEigensystemDistributedExampleF.F90:16</div></div>
 <div class="ttc" id="anamespaceiterative__solver__problem_html"><div class="ttname"><a href="namespaceiterative__solver__problem.html">iterative_solver_problem</a></div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:1</div></div>
 <div class="ttc" id="anamespaceiterative__solver_html"><div class="ttname"><a href="namespaceiterative__solver.html">iterative_solver</a></div><div class="ttdoc">IterativeSolver Fortran binding.</div><div class="ttdef"><b>Definition</b> IterativeSolverF.F90:2</div></div>
-<div class="ttc" id="astructdistributed__matrix__module_1_1distributed__matrix__problem_html"><div class="ttname"><a href="structdistributed__matrix__module_1_1distributed__matrix__problem.html">distributed_matrix_module::distributed_matrix_problem</a></div><div class="ttdoc">A matrix that every process stores in full, whose vectors are nevertheless distributed.</div><div class="ttdef"><b>Definition</b> LinearEigensystemDistributedExampleF.F90:20</div></div>
+<div class="ttc" id="astructdistributed__matrix__module_1_1distributed__matrix__problem_html"><div class="ttname"><a href="structdistributed__matrix__module_1_1distributed__matrix__problem.html">distributed_matrix_module::distributed_matrix_problem</a></div><div class="ttdoc">A matrix that every process stores in full, whose vectors are nevertheless distributed.</div><div class="ttdef"><b>Definition</b> LinearEigensystemDistributedExampleF.F90:22</div></div>
 <div class="ttc" id="astructiterative__solver__problem_1_1problem_html"><div class="ttname"><a href="structiterative__solver__problem_1_1problem.html">iterative_solver_problem::problem</a></div><div class="ttdoc">Abstract class defining the problem-specific interface for the simplified solver interface to Iterati...</div><div class="ttdef"><b>Definition</b> Iterative_Solver_Problem.F90:9</div></div>
 </div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
