@@ -51,6 +51,11 @@ int main(int argc, char* argv[]) {
       std::cout << bm;
       bm.profiler().dotgraph(bm.m_title + "." + std::to_string(length) + ".gv");
     }
+    if (true) {
+      auto bm = molpro::linalg::ArrayBenchmarkMapped("DistrArrayTemp-mapped", length, nSlow, nFast, false, 0.1);
+      bm.all();
+      std::cout << bm;
+    }
 #ifdef LINEARALGEBRA_ARRAY_HDF5
     if (true) {
       auto bm = molpro::linalg::ArrayBenchmarkDDisk<molpro::linalg::array::DistrArrayHDF5>("DistrArrayHDF5", length,

@@ -2,6 +2,7 @@
 #define LINEARALGEBRA_SRC_MOLPRO_LINALG_ARRAY_DISTRARRAYTEMP_H
 #include <molpro/linalg/array/DistrArrayDisk.h>
 #include <molpro/linalg/array/DistrArrayFile.h>
+#include <molpro/linalg/array/DistrArrayMapped.h>
 #include <molpro/linalg/array/DistrArraySlot.h>
 
 #include <memory>
@@ -10,11 +11,13 @@
 namespace molpro::linalg::array {
 
 /*!
- * @brief A temporary distributed array, whose values are either in a file, or in memory in a slot of a SlotPool
+ * @brief A temporary distributed array, whose values are in a file, in memory in a slot of a SlotPool, or in a file
+ * that is mapped into memory
  *
- * Which of the two is decided when the array is created, so that code that creates and uses many such arrays, as an
- * iterative solver does, can be given either. All operations are those of the array it holds: a file is paged
- * through, and a slot is addressed directly. A copy of the array is kept in the same way as the original.
+ * Which of the three is decided when the array is created, so that code that creates and uses many such arrays, as an
+ * iterative solver does, can be given any of them. All operations are those of the array it holds: a file is paged
+ * through, and a slot and a mapped file are addressed directly. A copy of the array is kept in the same way as the
+ * original.
  *
  * It is a DistrArrayDisk so that algorithms treat it as an array that may be on disk, and use disk_page_size() to
  * find out whether it is.
@@ -39,8 +42,15 @@ public:
   DistrArrayTemp& operator=(const DistrArrayTemp&) = delete;
   DistrArrayTemp& operator=(DistrArrayTemp&& source) noexcept;
 
+  //! Creates a copy of source in a file that is mapped into memory, as DistrArrayMapped, in directory or, if that is
+  //! empty, in the directory of the file of source if it is one, otherwise the current one. Where DistrArrayMapped is
+  //! not available, the copy is in an ordinary file.
+  static DistrArrayTemp CreateMappedCopy(const DistrArray& source, const std::string& directory = "");
+
   //! Whether the values are in a slot of a pool, rather than in a file
   [[nodiscard]] bool in_slot() const { return dynamic_cast<const DistrArraySlot*>(m_impl.get()) != nullptr; }
+  //! Whether the values are in a file that is mapped into memory
+  [[nodiscard]] bool in_mapped_file() const { return dynamic_cast<const DistrArrayMapped*>(m_impl.get()) != nullptr; }
   //! The directory of the file holding the array, or an empty string if it is in a slot
   [[nodiscard]] std::string file_directory() const override;
   //! Dummy, as for DistrArrayFile: a file is erased by the destructor

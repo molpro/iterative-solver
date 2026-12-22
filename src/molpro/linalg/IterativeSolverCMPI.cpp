@@ -60,7 +60,8 @@ using molpro::linalg::itsolv::wrap;
 // using Rvector = molpro::linalg::array::DistrArrayMPI3;
 using Rvector = molpro::linalg::array::DistrArraySpan;
 // Not LINEARALGEBRA_ARRAY_HDF5: see the note on the includes above. The Q space is held in flat files, or in memory in
-// a buffer provided by the caller (see IterativeSolverSetQBuffer), unless someone opts in to HDF5.
+// a buffer provided by the caller (see IterativeSolverSetQBuffer), or in mapped files (see IterativeSolverSetQMapped),
+// unless someone opts in to HDF5.
 #ifdef LINEARALGEBRA_Q_HDF5
 using Qvector = molpro::linalg::array::DistrArrayHDF5;
 #else
@@ -81,10 +82,18 @@ using molpro::linalg::itsolv::VecRef;
 // finalizes solvers in last-in-first-out order (the Fortran interface) never needs to select explicitly.
 
 namespace {
-//! Where new Q vectors are put: in the slots of a buffer of the caller if there is one, otherwise in files. It is
-//! shared with the array handlers of the solver, which create the Q vectors, so that it can be set after the solver.
+//! Where new Q vectors are put: in the slots of a buffer of the caller if there is one, otherwise in mapped files if
+//! so requested, otherwise in files. It is shared with the array handlers of the solver, which create the Q vectors, so
+//! that it can be set after the solver.
 struct QStorage {
   std::shared_ptr<molpro::linalg::array::SlotPool> pool;
+  bool mapped = false;
+#ifndef LINEARALGEBRA_Q_HDF5
+  //! A new Q vector with the values of source
+  Qvector create(const molpro::linalg::array::DistrArray& source) const {
+    return mapped ? Qvector::CreateMappedCopy(source) : Qvector::CreateTempCopy(pool, source);
+  }
+#endif
 };
 
 //! The array handlers of the solver, which create the Q vectors in storage
@@ -94,9 +103,9 @@ std::shared_ptr<ArrayHandlers<Rvector, Qvector, Pvector>> make_handlers(const st
 #else
   using namespace molpro::linalg::array;
   auto qq = std::make_shared<ArrayHandlerDDisk<Qvector, Qvector>>(
-      [storage](const Qvector& source) { return Qvector::CreateTempCopy(storage->pool, source); });
+      [storage](const Qvector& source) { return storage->create(source); });
   auto qr = std::make_shared<ArrayHandlerDDiskDistr<Qvector, Rvector>>(
-      [storage](const Rvector& source) { return Qvector::CreateTempCopy(storage->pool, source); });
+      [storage](const Rvector& source) { return storage->create(source); });
   return std::make_shared<ArrayHandlers<Rvector, Qvector, Pvector>>(
       ArrayHandlers<Rvector, Qvector, Pvector>::create().qq(qq).qr(qr).build());
 #endif
@@ -591,12 +600,26 @@ extern "C" void IterativeSolverSetQBuffer(double* buffer, size_t nslots) {
   auto& instance = instances.top();
   if (instance.q_storage->pool)
     throw std::logic_error("IterativeSolverSetQBuffer: the solver already has a buffer for its Q vectors");
+  if (instance.q_storage->mapped)
+    throw std::logic_error("IterativeSolverSetQBuffer: the solver has been told to keep its Q vectors in mapped files");
   int mpi_rank;
   MPI_Comm_rank(instance.comm, &mpi_rank);
   const auto range = instance.distribution.range(mpi_rank);
   const auto slot_size = range.second - range.first;
   instance.q_storage->pool =
       std::make_shared<molpro::linalg::array::SlotPool>(Span<double>(buffer, slot_size * nslots), slot_size, nslots);
+#endif
+}
+
+extern "C" void IterativeSolverSetQMapped(int mapped) {
+  require_instance();
+#ifdef LINEARALGEBRA_Q_HDF5
+  throw std::logic_error("IterativeSolverSetQMapped: not available when the Q space is held in HDF5 files");
+#else
+  auto& instance = instances.top();
+  if (mapped != 0 && instance.q_storage->pool)
+    throw std::logic_error("IterativeSolverSetQMapped: the solver has a buffer for its Q vectors");
+  instance.q_storage->mapped = mapped != 0;
 #endif
 }
 

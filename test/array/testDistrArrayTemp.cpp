@@ -7,6 +7,7 @@
 #include "parallel_util.h"
 
 #include <molpro/linalg/array/DistrArrayFile.h>
+#include <molpro/linalg/array/DistrArrayMapped.h>
 #include <molpro/linalg/array/DistrArraySlot.h>
 #include <molpro/linalg/array/DistrArraySpan.h>
 #include <molpro/linalg/array/DistrArrayTemp.h>
@@ -140,4 +141,30 @@ TEST_F(DistrArrayTemp_Fixture, slot_of_a_temp_gives_its_slot_back_when_the_temp_
     EXPECT_EQ(pool->in_use(), 1);
   }
   EXPECT_EQ(pool->in_use(), 0);
+}
+
+TEST_F(DistrArrayTemp_Fixture, temp_in_a_mapped_file_behaves_like_the_others) {
+  if (!molpro::linalg::array::DistrArrayMapped::available())
+    GTEST_SKIP() << "mapped files are not available on this platform";
+  auto mapped = DistrArrayTemp::CreateMappedCopy(*source);
+  DistrArrayTemp in_file(*source);
+  EXPECT_TRUE(mapped.in_mapped_file());
+  EXPECT_FALSE(mapped.in_slot());
+  EXPECT_FALSE(in_file.in_mapped_file());
+  EXPECT_EQ(mapped.disk_page_size(), 0);
+  EXPECT_EQ(mapped.get(lo, hi), in_file.get(lo, hi));
+  for (auto* a : {&in_file, &mapped}) {
+    a->axpy(2, *source);
+    a->scal(0.5);
+  }
+  EXPECT_THAT(mapped.get(lo, hi), ::testing::Pointwise(::testing::DoubleEq(), in_file.get(lo, hi)));
+  EXPECT_DOUBLE_EQ(in_file.dot(mapped), mapped.dot(in_file));
+  EXPECT_DOUBLE_EQ(mapped.dot(*source), in_file.dot(*source));
+  // a copy is kept in the same way, next to the original
+  DistrArrayTemp copy_of_mapped(mapped);
+  EXPECT_TRUE(copy_of_mapped.in_mapped_file());
+  EXPECT_EQ(copy_of_mapped.file_directory(), mapped.file_directory());
+  EXPECT_EQ(copy_of_mapped.get(lo, hi), mapped.get(lo, hi));
+  copy_of_mapped.scal(0);
+  EXPECT_NE(mapped.get(lo, hi), copy_of_mapped.get(lo, hi));
 }

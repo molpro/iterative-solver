@@ -4,6 +4,7 @@
 #ifdef HAVE_MPI_H
 #include <molpro/linalg/array/DistrArrayMPI3.h>
 #include <molpro/linalg/array/DistrArraySpan.h>
+#include <molpro/linalg/array/DistrArrayTemp.h>
 #include <molpro/linalg/array/util/Distribution.h>
 #endif
 #ifdef LINEARALGEBRA_ARRAY_GA
@@ -55,6 +56,27 @@ auto allocatev(size_t n, size_t nvec) {
   result.reserve(nvec);
   for (size_t i = 0; i < nvec; ++i) {
     result.emplace_back(n);
+    result.back().fill(1.0);
+  }
+  return result;
+}
+//! A DistrArrayTemp is created for the benchmark in a mapped file
+template <>
+inline auto allocate<array::DistrArrayTemp>(size_t n) {
+  auto prof = molpro::Profiler::single()->push("allocate()");
+  auto ptr = std::make_unique<array::DistrArrayTemp>(
+      array::DistrArrayTemp::CreateMappedCopy(array::DistrArrayFile(n, molpro::mpi::comm_global())));
+  ptr->fill(1.0);
+  return ptr;
+}
+template <>
+inline auto allocatev<array::DistrArrayTemp>(size_t n, size_t nvec) {
+  auto prof = molpro::Profiler::single()->push("allocatev()");
+  std::vector<array::DistrArrayTemp> result;
+  result.reserve(nvec);
+  const array::DistrArrayFile source(n, molpro::mpi::comm_global());
+  for (size_t i = 0; i < nvec; ++i) {
+    result.push_back(array::DistrArrayTemp::CreateMappedCopy(source));
     result.back().fill(1.0);
   }
   return result;
@@ -421,6 +443,18 @@ ArrayBenchmark<Slow> ArrayBenchmarkDDisk(std::string title, size_t n = 10000000,
   return ArrayBenchmark<Slow>(title, std::make_unique<array::ArrayHandlerDistrDDisk<Fast, Slow>>(),
                               std::make_unique<array::ArrayHandlerDDiskDistr<Slow, Fast>>(), n, n_Slow, n_Fast,
                               profile_individual, target_seconds);
+}
+
+//! Benchmark between arrays in memory and temporary arrays that are in files that are mapped into memory
+inline ArrayBenchmark<array::DistrArrayTemp> ArrayBenchmarkMapped(std::string title, size_t n = 10000000,
+                                                                  size_t n_Slow = 1, size_t n_Fast = 1,
+                                                                  bool profile_individual = false,
+                                                                  double target_seconds = 1) {
+  auto copy_to_mapped = [](const Fast& source) { return array::DistrArrayTemp::CreateMappedCopy(source); };
+  return ArrayBenchmark<array::DistrArrayTemp>(
+      title, std::make_unique<array::ArrayHandlerDistrDDisk<Fast, array::DistrArrayTemp>>(),
+      std::make_unique<array::ArrayHandlerDDiskDistr<array::DistrArrayTemp, Fast>>(copy_to_mapped), n, n_Slow, n_Fast,
+      profile_individual, target_seconds);
 }
 
 //! Benchmark between contiguous arrays (e.g. std::vector) holding all elements and disk arrays

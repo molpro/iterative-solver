@@ -23,7 +23,9 @@ extern "C" int test_q_buffer_too_few_slotsf();
 extern "C" int test_q_buffer_too_few_slots_pcgf();
 extern "C" int test_q_buffer_too_few_slots_leanf();
 extern "C" int test_q_buffer_leanf();
+extern "C" int test_q_mappedf();
 extern "C" int test_q_buffer_wrong_shapef();
+extern "C" int test_q_buffer_and_mappedf();
 extern "C" int test_q_buffer_exhaustedf();
 extern "C" int test_default_rangef();
 extern "C" int test_buffer_too_small_fullf();
@@ -43,6 +45,7 @@ TEST(FortranInterface, distributed_equations) { EXPECT_NE(test_distributed_equat
 TEST(FortranInterface, distributed_nonlinear) { EXPECT_NE(test_distributed_nonlinearf(), 0); }
 TEST(FortranInterface, q_buffer) { EXPECT_NE(test_q_bufferf(), 0); }
 TEST(FortranInterface, q_buffer_lean) { EXPECT_NE(test_q_buffer_leanf(), 0); }
+TEST(FortranInterface, q_mapped) { EXPECT_NE(test_q_mappedf(), 0); }
 TEST(FortranInterface, q_buffer_given_distribution) { EXPECT_NE(test_q_buffer_given_distributionf(), 0); }
 TEST(FortranInterface, default_range) { EXPECT_NE(test_default_rangef(), 0); }
 
@@ -95,6 +98,9 @@ TEST_F(FortranInterfaceDeathTest, q_buffer_too_few_slots_lean) {
 }
 TEST_F(FortranInterfaceDeathTest, q_buffer_wrong_shape) {
   EXPECT_DEATH(test_q_buffer_wrong_shapef(), "q_buffer holds");
+}
+TEST_F(FortranInterfaceDeathTest, q_buffer_and_mapped) {
+  EXPECT_DEATH(test_q_buffer_and_mappedf(), "q_buffer and q_mapped cannot be given together");
 }
 TEST_F(FortranInterfaceDeathTest, q_buffer_exhausted) {
   EXPECT_DEATH(aborting_on_exception(test_q_buffer_exhaustedf), "all 4 slots of the buffer are in use");

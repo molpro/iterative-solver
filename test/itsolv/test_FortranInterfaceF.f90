@@ -921,6 +921,74 @@ function test_q_buffer_given_distributionF() bind(C)
   call Iterative_Solver_Finalize
 end function test_q_buffer_given_distributionF
 
+!> The Q vectors in mapped files give the same results as those in files, for the eigensystem and the linear
+!> equations solvers, in full and in distributed buffers
+function test_q_mappedF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems
+  implicit none
+  integer(c_int) :: test_q_mappedF
+  integer, parameter :: nroot = 2
+  double precision :: reference(nroot), full(n, nroot), c_full(n, nroot), g_full(n, nroot), r(n)
+  double precision, allocatable :: c(:, :), g(:, :)
+  type(matrix_problem) :: problem
+  type(counting_problem) :: equations
+  type(distributed_matrix_problem) :: distributed_problem
+  integer :: nlocal(2), mode, algorithm, i, j, k
+  character(len = 8) :: algorithms(2) = [character(len = 8) :: 'Davidson', 'PCG']
+  test_q_mappedF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  call Solve_Linear_Eigensystem(c_full, g_full, problem, nroot, thresh = 1d-10, hermitian = .true.)
+  reference = Iterative_Solver_Eigenvalues()
+  call Iterative_Solver_Finalize
+  allocate(c(nlocal(2) - nlocal(1), nroot), g(nlocal(2) - nlocal(1), nroot))
+  distributed_problem%distributed = .true.
+  do mode = 1, 2
+    if (mode .eq. 1) then
+      call Solve_Linear_Eigensystem(c_full, g_full, problem, nroot, thresh = 1d-10, hermitian = .true., q_mapped = .true.)
+      full = c_full
+    else
+      call Solve_Linear_Eigensystem(c, g, distributed_problem, nroot, thresh = 1d-10, hermitian = .true., &
+          nq = n, distributed_buffers = .true., q_mapped = .true.)
+      call Iterative_Solver_Gather(c, full)
+    end if
+    if (.not. Iterative_Solver_Converged() .or. maxval(abs(Iterative_Solver_Eigenvalues() - reference)) .gt. 1d-8 &
+        .or. eigen_residual(full, Iterative_Solver_Eigenvalues()) .gt. 1d-8 .or. Iterative_Solver_Q_Slots_Used() .ne. 0) then
+      write (6, *) 'test_q_mappedF: eigensystem, mode ', mode, ' converged ', Iterative_Solver_Converged()
+      test_q_mappedF = 0
+    end if
+    call Iterative_Solver_Finalize
+  end do
+  do algorithm = 1, 2
+    do mode = 1, 2
+      if (mode .eq. 1) then
+        call Solve_Linear_Equations(c_full, g_full, equations, thresh = 1d-10, hermitian = .true., &
+            algorithm = trim(algorithms(algorithm)), q_mapped = .true.)
+        full = c_full
+      else
+        call Solve_Linear_Equations(c, g, distributed_problem, thresh = 1d-10, hermitian = .true., &
+            algorithm = trim(algorithms(algorithm)), nq = n, distributed_buffers = .true., q_mapped = .true.)
+        call Iterative_Solver_Gather(c, full)
+      end if
+      do k = 1, nroot
+        do i = 1, n
+          r(i) = sum([(matrix_element(i, j) * full(j, k), j = 1, n)]) - 1d0 / dble(i + k)
+        end do
+        if (norm2(r) .gt. 1d-8) then
+          write (6, *) 'test_q_mappedF: ', trim(algorithms(algorithm)), ' mode ', mode, ' root ', k, ' residual ', norm2(r)
+          test_q_mappedF = 0
+        end if
+      end do
+      if (.not. Iterative_Solver_Converged()) then
+        write (6, *) 'test_q_mappedF: ', trim(algorithms(algorithm)), ' mode ', mode, ' not converged'
+        test_q_mappedF = 0
+      end if
+      call Iterative_Solver_Finalize
+    end do
+  end do
+end function test_q_mappedF
+
 !> PCG without diagonals() keeps its search directions in the parameters, so needs two slots for each equation, in full
 !> and in distributed buffers
 function test_q_buffer_leanF() bind(C)
@@ -1076,6 +1144,23 @@ function test_q_buffer_wrong_shapeF() bind(C)
   allocate(q(nlocal(2) - nlocal(1) + 1, 40))
   call Solve_Linear_Eigensystem(c, g, problem, 2, hermitian = .true., q_buffer = q)
 end function test_q_buffer_wrong_shapeF
+
+!> A buffer and mapped files are alternatives
+function test_q_buffer_and_mappedF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n, matrix_problem
+  implicit none
+  integer(c_int) :: test_q_buffer_and_mappedF
+  double precision :: c(n, 2), g(n, 2)
+  double precision, allocatable :: q(:, :)
+  type(matrix_problem) :: problem
+  integer :: nlocal(2)
+  test_q_buffer_and_mappedF = 1
+  nlocal = Iterative_Solver_Default_Range(n)
+  allocate(q(nlocal(2) - nlocal(1), 40))
+  call Solve_Linear_Eigensystem(c, g, problem, 2, hermitian = .true., q_buffer = q, q_mapped = .true.)
+end function test_q_buffer_and_mappedF
 
 !> An algorithm whose use of Q vectors is not bounded runs out of slots
 function test_q_buffer_exhaustedF() bind(C)
