@@ -84,6 +84,17 @@ auto handlers = molpro::linalg::itsolv::ArrayHandlers<R, Q>::create()
 @endcode
 How many slots a solver uses is described in @ref TopicFortranQBuffer.
 
+@section ArrayHandlersTempMapped Q vectors in mapped files
+
+array::DistrArrayMapped is a distributed array whose local section is a temporary file that is mapped into memory,
+and is removed from the file system as soon as it has been created. It is addressed in place, like an array in a slot,
+through local_buffer(), so that no data are copied between the file and a buffer. When many processes use their
+files at the same time, as in an iterative solver, that avoids the serialisation of the file system calls that makes
+ordinary file access slow. The memory of the mapped pages belongs to the operating system's file cache, not to the
+program. A mapped file is not available on Windows, see array::DistrArrayMapped::available(). A DistrArrayTemp in a mapped
+file is created with array::DistrArrayTemp::CreateMappedCopy(), which uses an ordinary file where mapping is not
+available.
+
 */
 }
 }

@@ -52,8 +52,9 @@ Guidance for AI agents (and humans) working on the iterative-solver repository.
   when timings matter.
 - It measures the array-handler operations (`dot`, `axpy`, `scal`, `fill`, `copy`, inner/outer `gemm`, and their
   transposed / both-direction variants) between a fast in-memory container (`DistrArraySpan`, `std::vector`, `Span`)
-  and a slow one (`DistrArrayFile`, and `DistrArrayMPI3` / `DistrArrayHDF5` when enabled) for vector lengths from
-  500 to 10^6, plus generic STL-iterator access versus native access of distributed arrays.
+  and a slow one (`DistrArrayFile`, `DistrArrayTemp` in a mapped file, and `DistrArrayMPI3` / `DistrArrayHDF5` when
+  enabled) for vector lengths from 500 to 10^6, plus generic STL-iterator access versus native access of distributed
+  arrays.
 - The benchmark classes live in `benchmark/ArrayBenchmark.h` (`ArrayBenchmark` and factory functions such as
   `ArrayBenchmarkDDisk`, `ArrayBenchmarkIterableDDisk`). Each operation is repeated until it runs for roughly the
   given target time; results are reported via `molpro::Profiler` and printed to stdout, and some runs also write

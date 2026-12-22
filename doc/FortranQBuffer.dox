@@ -1,7 +1,7 @@
 namespace molpro{
 namespace linalg{
 /*!
-@page TopicFortranQBuffer Keeping the Q vectors in memory in the Fortran interface
+@page TopicFortranQBuffer Keeping the Q vectors in memory or in mapped files in the Fortran interface
 
 Besides the solution and action buffers that the caller passes, each solver keeps vectors of its own, the Q vectors,
 which are the parameters and actions of its subspace. By default they are held in temporary files, so that memory use
@@ -68,10 +68,27 @@ interface that does the iterations itself, for which IterativeSolverPreservePara
 MPI processes. Its problem class preconditions from its own data instead of providing diagonals(), and the buffer has
 exactly two slots for each equation, of the size of the range of each process. It checks the use of the slots.
 
+@section TopicFortranQBufferMapped Mapped files
+
+If memory for a buffer cannot be spared but the Q vectors should be faster than ordinary files, pass @c q_mapped = .true.
+instead of @c q_buffer. The solver then keeps them in temporary files, in the current directory, that it maps into memory
+and that are removed from the file system as soon as they have been created. The operating system holds the pages of the
+files in its file cache, which is not part of the memory of the program, and writes them to disk, or drops them, when it
+needs the room. Where there is room, the vectors are then used in place, with no copying between files and buffers,
+and without the system calls that every access to an ordinary file makes. This is much faster than ordinary files when
+many processes use their files at the same time, e.g. in the iterations of a parallel calculation, in which ordinary
+file access can be serialised by the file system.
+
+A mapped file is the size of this process's range of a vector, whose disk space is reserved when it is created, so
+that a full disk is reported then. They are for local disks: mapped files on a network file system are slow, and may not
+work. Some batch systems count the pages of mapped files in the memory of the job. @c q_mapped is not available on
+Windows, where ordinary files are used. It cannot be combined with @c q_buffer, and unlike @c q_buffer it does not limit
+the size of the Q space.
+
 @section TopicFortranQBufferC C interface
 
 IterativeSolverSetQBuffer() does the same for the C interface, after the @c Initialize function; the slots are in the
-same layout as above. @ref ArrayHandlersTempMemory describes the C++ classes.
+same layout as above. IterativeSolverSetQMapped() asks for mapped files, in the same way. @ref ArrayHandlersTempMemory describes the C++ classes.
 
 */
 }

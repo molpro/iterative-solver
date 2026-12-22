@@ -108,6 +108,17 @@ extern "C" int IterativeSolverDistributedBuffers();
 extern "C" void IterativeSolverSetQBuffer(double* buffer, size_t nslots);
 
 /*!
+ * @brief Keep the Q vectors of the current instance in temporary files that are mapped into memory, instead of in
+ * ordinary files. The files are created in the current directory.
+ *
+ * Mapped files are much faster than ordinary ones when there is room for them in the memory that the operating system
+ * uses for its file cache, which is not part of the memory of the program. Must be called before any vector is passed,
+ * and not together with IterativeSolverSetQBuffer(). Does nothing on Windows, where the files are ordinary files.
+ * @param mapped non-zero to use mapped files
+ */
+extern "C" void IterativeSolverSetQMapped(int mapped);
+
+/*!
  * @brief Promise that the parameters buffers are neither used as scratch space nor otherwise changed by the caller
  * from IterativeSolverAddVector() until the next IterativeSolverAddVector(), i.e. through EndIteration().
  *
