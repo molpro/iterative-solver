@@ -28,6 +28,7 @@ extern "C" int test_q_buffer_wrong_shapef();
 extern "C" int test_q_buffer_and_mappedf();
 extern "C" int test_q_buffer_exhaustedf();
 extern "C" int test_default_rangef();
+extern "C" int test_live_solverf();
 extern "C" int test_buffer_too_small_fullf();
 extern "C" int test_buffer_too_small_distributedf();
 extern "C" int test_problem_distribution_mismatchf();
@@ -61,10 +62,10 @@ int aborting_on_exception(F function) {
   }
 }
 
-// Misuse stops the program (ERROR STOP) with a message, so each case runs in a process of its own. The test binary is
-// run again for the purpose, because the solver's global state does not survive a fork. The new process would inherit
-// the environment of an MPI launcher and try to join its job, which can hang, so these tests are skipped when the
-// binary is started by one; ctest also runs each of them directly.
+// Misuse stops the program (ERROR STOP) with a message, and so does exit(), so each case runs in a process of its own.
+// The test binary is run again for the purpose, because the solver's global state does not survive a fork. The new
+// process would inherit the environment of an MPI launcher and try to join its job, which can hang, so these tests are
+// skipped when the binary is started by one; ctest also runs each of them directly.
 class FortranInterfaceDeathTest : public ::testing::Test {
 protected:
   void SetUp() override {
@@ -74,6 +75,9 @@ protected:
     GTEST_FLAG_SET(death_test_style, "threadsafe");
   }
 };
+TEST_F(FortranInterfaceDeathTest, exit_with_live_solver) {
+  EXPECT_EXIT((test_live_solverf(), std::exit(3)), ::testing::ExitedWithCode(3), "");
+}
 TEST_F(FortranInterfaceDeathTest, buffer_too_small_full) {
   EXPECT_DEATH(test_buffer_too_small_fullf(), "parameters holds .* but 2 vector");
 }
