@@ -169,7 +169,8 @@ private:
   int64_t m_current = -1;
   int64_t m_next_handle = 0; //!< handles are never reused, so a stale handle cannot select a different solver
 };
-InstanceRegistry instances;
+// Never destroyed: after exit() the statics that the solvers' destructors use may already be gone.
+InstanceRegistry& instances = *new InstanceRegistry;
 void require_instance();
 } // namespace
 

@@ -979,6 +979,17 @@ function test_q_buffer_leanF() bind(C)
   end do
 end function test_q_buffer_leanF
 
+!> Leaves a solver alive, as a program that stops with an error does
+function test_live_solverF() bind(C)
+  use iso_c_binding
+  use Iterative_Solver
+  use fortran_interface_test_problems, only : n
+  implicit none
+  integer(c_int) :: test_live_solverF
+  test_live_solverF = 1
+  call Iterative_Solver_Linear_Eigensystem_Initialize(n, 2)
+end function test_live_solverF
+
 !> Each of these is a misuse that has to stop with a message; they are run in a process of their own
 function test_buffer_too_small_fullF() bind(C)
   use iso_c_binding
