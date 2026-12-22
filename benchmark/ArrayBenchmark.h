@@ -16,8 +16,8 @@
 #include <molpro/linalg/array/ArrayHandlerDistr.h>
 #include <molpro/linalg/array/ArrayHandlerIterable.h>
 #include <molpro/linalg/array/DistrArrayFile.h>
-#include <molpro/linalg/array/DistrArrayTemp.h>
 #include <molpro/linalg/array/DistrArraySpan.h>
+#include <molpro/linalg/array/DistrArrayTemp.h>
 #ifdef LINEARALGEBRA_ARRAY_HDF5
 #include <molpro/linalg/array/DistrArrayHDF5.h>
 #include <molpro/linalg/array/PHDF5Handle.h>
