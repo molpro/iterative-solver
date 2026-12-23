@@ -413,7 +413,7 @@ public:
 };
 template <class Slow, class FastT>
 std::ostream& operator<<(std::ostream& os, ArrayBenchmark<Slow, FastT>& obj) {
-  os << obj.profiler();
+  os << obj.profiler().str(molpro::mpi::comm_global()) << std::endl;
   return os;
 }
 
@@ -534,8 +534,10 @@ void benchmarkIteratorVsNative(const std::string& title, size_t n, double target
     prof += n * native_repeat / mpi_size;
   }
 
+  // the report is a collective operation, so all processes must make it
+  const auto report = profiler->str(molpro::mpi::comm_global());
   if (molpro::mpi::rank_global() == 0)
-    std::cout << *profiler;
+    std::cout << report << std::endl;
 }
 
 } // namespace linalg
