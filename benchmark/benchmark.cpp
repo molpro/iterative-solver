@@ -29,7 +29,7 @@ int main(int argc, char* argv[]) {
           "DistrArrayMPI3", length, nSlow, nFast, false, 0.1);
       bm.all();
       std::cout << bm;
-      bm.profiler().dotgraph(bm.m_title + "." + std::to_string(length) + ".gv");
+      bm.profiler().dotgraph(bm.m_title + "." + std::to_string(length) + ".gv", molpro::mpi::comm_global(), 0);
     }
 #else
 #endif
@@ -49,7 +49,7 @@ int main(int argc, char* argv[]) {
                                                                                            nSlow, nFast, false, 0.1);
       bm.all();
       std::cout << bm;
-      bm.profiler().dotgraph(bm.m_title + "." + std::to_string(length) + ".gv");
+      bm.profiler().dotgraph(bm.m_title + "." + std::to_string(length) + ".gv", molpro::mpi::comm_global(), 0);
     }
     if (true) {
       auto bm = molpro::linalg::ArrayBenchmarkMapped("DistrArrayTemp-mapped", length, nSlow, nFast, false, 0.1);
@@ -62,7 +62,7 @@ int main(int argc, char* argv[]) {
                                                                                            nSlow, nFast, false, 0.01);
       bm.all();
       std::cout << bm;
-      bm.profiler().dotgraph(bm.m_title + "." + std::to_string(length) + ".gv");
+      bm.profiler().dotgraph(bm.m_title + "." + std::to_string(length) + ".gv", molpro::mpi::comm_global(), 0);
     }
 #endif
   }
