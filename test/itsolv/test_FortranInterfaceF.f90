@@ -373,6 +373,7 @@ function test_mpicommF() bind(C)
   double precision :: c(n, nroot), g(n, nroot)
   type(matrix_problem) :: problem
   integer :: range(2)
+  integer(mpicomm_kind) :: comm
   test_mpicommF = 1
   if (mpi_size_global() .lt. 1 .or. mpi_rank_global() .lt. 0 .or. mpi_rank_global() .ge. mpi_size_global()) &
       test_mpicommF = 0
@@ -388,6 +389,11 @@ function test_mpicommF() bind(C)
   call Iterative_Solver_Finalize
   call set_mpicomm_compute(mpicomm_global())
   if (mpicomm_compute() .ne. mpicomm_global()) test_mpicommF = 0
+  ! a communicator of kind mpicomm_kind is accepted wherever one of kind c_int64_t is expected
+  if (mpicomm_kind .ne. c_int64_t) test_mpicommF = 0
+  comm = mpicomm_self()
+  call problem%set_distribution([0, n], comm)
+  if (any(problem%local_range .ne. [0, n])) test_mpicommF = 0
 end function test_mpicommF
 
 !> generate_initial_guess=.false. starts from the supplied vectors, and max_iter limits the iterations

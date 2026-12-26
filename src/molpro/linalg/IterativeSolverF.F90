@@ -23,7 +23,7 @@ MODULE Iterative_Solver
   PUBLIC :: Iterative_Solver_Default_Range, Iterative_Solver_Gather, Iterative_Solver_Q_Slots_Used
   PUBLIC :: Iterative_Solver_Value
   PUBLIC :: Iterative_Solver_Verbosity
-  INTEGER, PUBLIC, PARAMETER :: mpicomm_kind = KIND(c_int64_t)
+  INTEGER, PUBLIC, PARAMETER :: mpicomm_kind = c_int64_t
   PUBLIC :: mpicomm_global, mpicomm_self, mpicomm_compute, mpi_init, mpi_finalize, mpi_rank_global, mpi_size_global
   PUBLIC :: set_mpicomm_compute
   INTEGER, PUBLIC :: Iterative_Solver_Iterations
@@ -39,11 +39,13 @@ MODULE Iterative_Solver
     END SUBROUTINE Iterative_Solver_Print_Statistics
 
     FUNCTION mpicomm_self() BIND(C, name = 'IterativeSolver_mpicomm_self')
-      INTEGER, PARAMETER :: mpicomm_kind = KIND(c_int64_t)
+      USE iso_c_binding, only : c_int64_t
+      INTEGER, PARAMETER :: mpicomm_kind = c_int64_t
       INTEGER(KIND = mpicomm_kind) :: mpicomm_self
     END FUNCTION mpicomm_self
     FUNCTION mpicomm_global() BIND(C, name = 'IterativeSolver_mpicomm_global')
-      INTEGER, PARAMETER :: mpicomm_kind = KIND(c_int64_t)
+      USE iso_c_binding, only : c_int64_t
+      INTEGER, PARAMETER :: mpicomm_kind = c_int64_t
       INTEGER(KIND = mpicomm_kind) :: mpicomm_global
     END FUNCTION mpicomm_global
     DOUBLE PRECISION FUNCTION Iterative_Solver_Value() BIND(C, name = 'IterativeSolverValue')
