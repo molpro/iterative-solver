@@ -1519,9 +1519,9 @@ end select
   !> \param solution On input, the current solution.
   !> \param residual On input, the residual for solution.
   !> \param indices On exit, the most important base vectors
-  !> \param threshold IterativeSolver vectors whose predicted contribution is less than
-  !> than this are not considered
-  !> \return The number of vectors suggested.
+  !> \param threshold Axes whose squared residual, the estimate this implementation ranks by,
+  !> is less than this are not considered. It stands in for the energy improvement a
+  !> curvature-aware estimate would use, as the interface has no operator.
   FUNCTION Iterative_Solver_Suggest_P(solution, residual, indices, threshold)
     INTEGER :: Iterative_Solver_Suggest_P
     DOUBLE PRECISION, DIMENSION(..), INTENT(in), TARGET :: solution
@@ -1540,7 +1540,7 @@ end select
         REAL(c_double), INTENT(in), VALUE :: threshold
       END FUNCTION IterativeSolverSuggestP
     END INTERFACE
-    REAL(C_double) :: thresholdC = 0
+    REAL(C_double) :: thresholdC
     INTEGER(c_size_t), DIMENSION(SIZE(indices)) :: indicesC
     INTEGER(c_size_t) :: maximumNumber
     DOUBLE PRECISION, DIMENSION(:), POINTER :: ps, pr
@@ -1555,6 +1555,7 @@ end select
     maximumNumber = INT(size(indices), c_size_t)
     !write (6,*) 'fortran suggestP, maximumNumber=',size(indices)
     !write (6,*) 'fortran suggestP, indices=',indices
+    thresholdC = 0
     IF (PRESENT(threshold)) thresholdC = threshold
     Iterative_Solver_Suggest_P = INT(&
         IterativeSolverSuggestP(ps, pr, maximumNumber, thresholdC, indicesC) &

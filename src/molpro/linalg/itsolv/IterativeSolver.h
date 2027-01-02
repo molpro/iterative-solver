@@ -655,9 +655,9 @@ public:
    * \param solution Current solution
    * \param residual Current residual
    * \param max_number Suggest no more than this number
-   * \param threshold Suggest only axes for which the current residual and update
-   * indicate an energy improvement in the next iteration of this amount or more.
-   * \return
+   * \param threshold Suggest only axes whose squared residual, the estimate this implementation
+   * ranks by, is at least this. The interface has no operator, so this stands in for the
+   * energy improvement a curvature-aware estimate would use.
    */
   virtual std::vector<size_t> suggest_p(const CVecRef<R>& solution, const CVecRef<R>& residual, size_t max_number,
                                         value_type_abs threshold) = 0;
