@@ -13,12 +13,16 @@
 #include <molpro/linalg/itsolv/wrap.h>
 #include <molpro/profiler/Profiler.h>
 
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <format>
 #include <iostream>
+#include <map>
 #include <optional>
+#include <ranges>
 #include <sstream>
+#include <utility>
 
 namespace molpro::linalg::itsolv {
 namespace detail {
@@ -305,10 +309,45 @@ public:
 
   void solution_params(R& parameters) override { return solution_params(std::vector<int>(1, 0), wrap_arg(parameters)); }
 
-  // TODO Implement this
+  //! Suggest parameter axes whose residual indicates the largest energy improvement.
+  /*!
+   * The interface receives the solution and the residual, one vector per root, and no operator, so the per-axis
+   * improvement of a steepest-descent-like step cannot include the curvature. The estimate that remains is the
+   * squared residual per axis, |r_p|^2, which the residual-residual handler's @c select_max_dot computes: for a
+   * complex value it returns @c |r_p * r_p| = |r_p|^2, which is real, and for a real value @c r_p * r_p.
+   *
+   * @c select_max_dot returns the axes of the largest such product for one pair of vectors, so it is applied per
+   * root. Merging the per-root selections by the largest score each axis reached over the roots reproduces the
+   * top-@c max_number axes of that per-axis maximum exactly; merging the scores by summing them would not, because
+   * a per-root selection can drop an axis whose summed score is high. The merged scores are then filtered by
+   * @p threshold and @c max_number, and an axis with a zero residual is never suggested.
+   */
   std::vector<size_t> suggest_p(const CVecRef<R>& solution, const CVecRef<R>& residual, size_t max_number,
                                 value_type_abs threshold) override {
-    return {};
+    (void)solution;
+    if (residual.empty() || max_number == 0)
+      return {};
+    auto& handler = m_handlers->rr();
+    std::map<size_t, value_type_abs> best;
+    for (const auto& r : residual) {
+      const auto& v = r.get();
+      for (const auto& selected : handler.select_max_dot(max_number, v, v)) {
+        auto& score = best[selected.first];
+        if (selected.second > score)
+          score = selected.second;
+      }
+    }
+    std::vector<std::pair<value_type_abs, size_t>> ranked;
+    ranked.reserve(best.size());
+    for (const auto& [index, score] : best)
+      if (score > 0 && score >= threshold)
+        ranked.emplace_back(score, index);
+    std::partial_sort(ranked.begin(), ranked.begin() + std::min(max_number, ranked.size()), ranked.end(),
+                      [](const auto& a, const auto& b) { return a.first > b.first; });
+    std::vector<size_t> result;
+    for (const auto& [score, index] : ranked | std::views::take(std::min(max_number, ranked.size())))
+      result.push_back(index);
+    return result;
   }
 
   const std::vector<int>& working_set() const override { return m_working_set; }
