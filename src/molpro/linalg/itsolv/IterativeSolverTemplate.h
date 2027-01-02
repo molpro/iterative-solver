@@ -1212,7 +1212,7 @@ protected:
     }
     std::vector<P> pspace;
     for (const auto& s : selectp)
-      pspace.emplace_back((P){{s.first, 1}});
+      pspace.emplace_back(P{{s.first, 1}});
     return pspace;
   }
 
